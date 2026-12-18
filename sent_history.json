@@ -1,8 +1,680 @@
 {
   "version": 2,
   "retention_days": 7,
-  "updated_at": "2026-12-18T23:47:38+08:00",
+  "updated_at": "2026-12-19T02:35:40+08:00",
   "entries": {
+    "0f3c940b0cca8a6686ac8c9a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "openai/plugins: OpenAI Plugins"
+    },
+    "757db763452749c307831c91": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "mattpocock/skills: Skills for Real Engineers. Straight from my .agents directory."
+    },
+    "744fa238915852fdfb864236": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "google-gemini/gemini-skills: Skills for the Gemini API, SDK and model/agent interactions"
+    },
+    "17285d0ea0c4b19fbbad664c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "commaai/openpilot: openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on"
+    },
+    "2be46195bb5fad73c2866adf": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Leonxlnx/cinetic: Cinematic launch films and motion design from code, directed by your coding agent."
+    },
+    "d4e2d3e40fb308bca332ed51": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "php/php-src: The PHP Interpreter"
+    },
+    "aa212b6212efb5624cd7bbab": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "unitycatalog/unitycatalog: Open, Multi-modal Catalog for Data & AI"
+    },
+    "7d1a64100f6e45d184bf9b4a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "shanraisshan/claude-code-best-practice: from vibe coding to agentic engineering - practice makes claude perfect"
+    },
+    "b9c90e3a8fc83597ecc57b79": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "obra/superpowers: An agentic skills framework & software development methodology that works."
+    },
+    "265f67ad4399f5fbc69ba30a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "The Path: How David Fajgenbaum saved his own life from a rare disease"
+    },
+    "ab3a5392bfefdcec67ff69c3": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "GTA 6 Is The Perfect Relationship Litmus Test"
+    },
+    "3a63c3db91014c4d037e95f6": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "DECIDE Benchmark: Decision Evaluation in Calls"
+    },
+    "25686be4bdaabaa02dfaa33a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation"
+    },
+    "7b03f7429ed6b3dbd2d1fd8a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Using Apple's foundation models in Wolfram Language sessions"
+    },
+    "4cad613023c27679d0df58e3": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Pixel 11a may have just been leaked by an Australian electronics store"
+    },
+    "1c03e28ec49891d40eb1d520": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "All Fortnite Winterfest 2026 presents and gifts list"
+    },
+    "bf21111241f8a71a8394d644": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "‘Torture is the norm’: Freed Ukrainian POWs reveal horrors endured behind Russian prison walls"
+    },
+    "a5f7a2f82fd8f494887204d5": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Ukraine attacks Crimean Bridge a week before US-negotiated holiday ceasefire"
+    },
+    "69e54070041065e3337abf7c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Eight nations discuss shipping security in Berlin"
+    },
+    "9a6d833e79e36f4ccdc1ab2c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214（image-text-to-text）"
+    },
+    "f32bebb6e759ed09a852085e": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "harness-hub/harness-leaderboard（docker）"
+    },
+    "04581331270023dd7accb1b4": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Anthropic wants to solve biology. It needs scientists’ help."
+    },
+    "47bd688ba1690f222d264f5c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen"
+    },
+    "06d8162b037bb150785ea445": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "ChatGPT's voice mode can see now too"
+    },
+    "951f609251f3f8db8e96d911": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Anthropic puts up $100 million for scientists to test possible AI biology discoveries"
+    },
+    "3904a66a913783ba431f1371": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "AI Agent Recovery Requires Restoring Agent State"
+    },
+    "10c22f71b2df34feb38bb0b3": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Anna's Archive Torrent Swarm Triage"
+    },
+    "558ed4bdc4c69dc8fd0f9464": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’"
+    },
+    "3813c47a0d2d40735812f8dc": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Ask HN: What is the point of LICENCE in AI age?"
+    },
+    "5569944f3bc545720a2da34e": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore"
+    },
+    "d26839f6b31ffc01b4c81207": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Can Specialized AI Models Cut Inference Costs? A Shopping Agent Offers a Test Case"
+    },
+    "d5c8b04a906149a2629e4be9": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Perplexity launches a coding agent that can swap AI models mid-task"
+    },
+    "38cefceba0ff1056689544c6": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Fintech bytes: Feathery's AI agent tackles the RIA portal problem"
+    },
+    "48a2a5e2658b47795b8f7d7d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "How we built Intelligent UI in ChatGPT"
+    },
+    "35a8a5176669a617af744257": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Palo Alto Up Its AI Agent Security Credentials By Acquiring Clutch. What This Means for PANW Stock."
+    },
+    "c0ba5c6fd8116abd1bf679e4": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Esri Brings Location Intelligence to AI Agents with MCP Support"
+    },
+    "f508fbdfad1ff341447d22c2": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Why The Most Powerful AI Models Aren’t Always The Best For Cybersecurity: Experts"
+    },
+    "f8bcca2aae8540c7f9b2f062": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Nasdaq Inclusion Won’t Spark an Anthropic Rally. Here’s Why."
+    },
+    "9d2114e03f85762f89141340": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Google drops AI version numbers, announces Gemini Helium as new lightweight option"
+    },
+    "d606d2e6192fff90702ac8d8": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Agent-to-Agent Authorization: Lessons From 2026 Incidents"
+    },
+    "9bf5b348ada63969f73feae1": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Anthropic's Rattle Language"
+    },
+    "9ed6914b193978cd6e9b21d2": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "What We Learned About Anthropic From Its 40 Buy Ratings"
+    },
+    "8bcb4c10560329ffd1b05903": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Introducing GPT-Live-1.2 with full-duplex video"
+    },
+    "5cc1f1305fbdaec521bbd70d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Perplexity's new coding agent outscores Claude Code and Antigravity on a leading coding benchmark"
+    },
+    "1b99dc3df59d57f7e8b13f60": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Google launches Gemini Helium AI model that can cut coding costs"
+    },
+    "19868a76fdf0b30e8078054a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Google rolls out a faster, cheaper Gemini model as the AI race shifts to price"
+    },
+    "b0c2f6504a2d9cc70982f51b": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Claude ‘conjectures’ some very weird biology"
+    },
+    "78ee4309109a2fdbe9d3d22c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "With a $33 billion net worth, Anthropic president Daniela Amodei is America's richest self-made woman"
+    },
+    "8803ff9f4a4d188cda27aafe": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Gemini 4 Helium begins rolling out in Gemini apps, TestingCatalog reports"
+    },
+    "fddc924f7e412d352432068d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "anthropics/rattle"
+    },
+    "f78c5fb11294f77ed38c1da0": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "jonathanmuller/NoModem: LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE"
+    },
+    "e566ae36697052f7eab62702": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "51bodila/awesome-chatgpt-trading: Two paths in one repo: learn quant trading from zero, or trade now with a team of AI t"
+    },
+    "d60881e053593460d564c9a1": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "cayden970207/nb3-pixel-character-craft: Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: "
+    },
+    "0e2059c6dfcd670d15be7e47": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "zhenbai123/GPT-code-video-skills: GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码"
+    },
+    "92ea0cdb557bf9346b6df811": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Benchmarking Embodied Fluid Intelligence"
+    },
+    "c9ba0d084a8c3ac41eedda6d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "FEAL: The First Exam for Agentic Laboratories"
+    },
+    "30ca3132958301f3de53f6b6": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies"
+    },
+    "78af754375a58b1105995ce6": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models"
+    },
+    "5c1d65fb9a8f2061826c68f7": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Qwen/Qwen4-35B-A3B（image-text-to-text）"
+    },
+    "d4ab6e2b16602fea1d970f25": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Cloudflare/clef-2（image-text-to-text）"
+    },
+    "acde79309a1f719e99de727a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "apple/FLiTo（image-to-3d）"
+    },
+    "e12cd2df05292228e87df635": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "ideogram-ai/ideogram-4.6（gradio）"
+    },
+    "ff1953cb029a1fbac161c6b9": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "kandinskylab/Kandinsky-ImageSR-2.0-Demo（gradio）"
+    },
+    "6623b2602b1eb0a1778a5be7": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "There's a Nintendo Direct about the Zelda movie scheduled for December 22"
+    },
+    "77a1e6de044123dba6ac6f4d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "5 cool 3D-printed gift ideas for DIYers"
+    },
+    "7c32c663134b8c0d1715cc06": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Reminder: Donate to win swag in our annual Charity Drive sweepstakes"
+    },
+    "497cd9adc8783378062a4a1d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "A new era of meaner, stealthier payment card skimming attacks is dawning"
+    },
+    "a9e6a7daeec86645141f572f": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "The Snap Specs are a disaster"
+    },
+    "0748ec920d78958d2df221bf": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "The first live-action Zelda movie footage is coming next week"
+    },
+    "c4850594f725183c71a26ed3": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "BBC Travel's favourite stories of 2026"
+    },
+    "e03dca5801f46d4f8906455e": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "IP address retention by ISPs approved in Germany"
+    },
+    "1937cf18a981db7c801d9fea": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Trees Before Trees: A Natural History of Billions of Years of Plant Evolution"
+    },
+    "e93a946b0e87f373c59cf4dc": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "My Favorite Stick Vac, the Levoit VortexIQ Pro, Is 50% Off"
+    },
+    "6ba661750179eb8618a4c0ab": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "Best Electric Bikes (2026): Commuting, Cargo Bikes, Mountain Biking"
+    },
+    "10a9cef7a44ad351ff4fd417": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Google is taking away a useful feature from third-party Android launchers"
+    },
+    "580c1e879b046460191f6e9f": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Review | The best video games of 2026"
+    },
+    "6718bd9c0efb695c698c0080": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Galaxy S23, S24 get December 2026 security update"
+    },
+    "1f29994ed8369a88491034f4": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Surprise find of pristine galaxy promises insights into first star formation"
+    },
+    "9d91e95d86ebe4ecca080b64": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "GTA 6 and Ocarina of Time boost US video game spending 31% to $7.14bn in November 2026"
+    },
+    "e7ca071d0298c75ee29b5b26": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Another Galaxy S27 Ultra leak that makes me worry about Samsung’s decisions"
+    },
+    "5386c8210658344b2c5ae000": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Drone swarm talks like dolphins to hide military comms while hunting subs"
+    },
+    "2c63e8c833160b93c92fcb4a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "How hot is too hot for a graphics card?"
+    },
+    "3cf91ad52e047326cdb53ca9": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "An attack with explosive drones in Colombia on Tuesday left more than 50 injured"
+    },
+    "be5809fa516cea5fccd65ad0": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Edible \"battery noodles\" used to power implants"
+    },
+    "573dfa31c0709c22662c096d": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Smartphones have been two-handed devices for years—wide foldables make it official"
+    },
+    "a0388a050a81d420595cd230": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "When is having two built-in drives better than one for your PC?"
+    },
+    "1fc52d65374bd201c36f3083": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Black man stopped by police nearly a dozen times wins landmark Canada court case"
+    },
+    "d834dec6474abdd761ae4f3b": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "At least 15 migrants dead as dinghy hits rocks off Italian island"
+    },
+    "8b01bce4690726f9cd7a25eb": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "Southeast Asians 'tricked' into fighting for Russia in Ukraine"
+    },
+    "c2593c37e46b7237ab4f6d97": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "Haiti: Gangs under pressure, residents still at their mercy"
+    },
+    "8b88cd159b89d3feb57ef8c1": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "Japan overhauls defence strategy citing 'strong sense of crisis'"
+    },
+    "02063ffd8d5d6d415ca45dcd": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "「洋流」掀「造神」爭議：台灣選民和學者怎麼看？"
+    },
+    "86fb2dd8389706238caf2bcd": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "黃仁勳遭參議院嚴厲質詢 美國科技巨頭的考驗或才剛開始"
+    },
+    "0d211d6ba9f3ed53163549d6": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Israeli military to remain in Gaza ‘a very long time’: Eisenkot"
+    },
+    "3fbc2c7d15928d3c9e6ab02c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "US farm bill passes Senate, heads to Trump for signature"
+    },
+    "d87a1c8ffde091bc94e3376e": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Jerusalem Daily: Gaza baby dies from extreme cold"
+    },
+    "94acd8555c81b8aa172dbb03": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars"
+    },
+    "486f80793f58302be22358e3": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Victoria Spartz tells fellow Republicans she might challenge Todd Young"
+    },
+    "f62aab2c3f4100ac6b5cae6a": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Japan announces record defence spending as it tells citizens to prepare for conflict"
+    },
+    "a7282a154b59b465be16b292": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Belgian forgery investigators seize thousands of artworks"
+    },
+    "1150ce9bb22cac599792a908": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Shootout in Glenville: Uncovered"
+    },
+    "0c8f462d542a5a3efb87ea65": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Israel returns Palestinian teenagers’ bodies after months of withholding"
+    },
+    "2003ece761b7ca81489a56da": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "UK mosques warned to stay vigilant after bomb threats: What we know"
+    },
+    "a3ed31eab77266738f59dcd0": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Aid groups say Gaza aid curbs persist under new Israeli government"
+    },
+    "18edaf7b40910eca261882ff": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "Water crisis in Namibia: Dwindling dams and El Nino push toward stricter rationing"
+    },
+    "c21675480d3cd92c9dbf7062": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "US Congress overrides Trump's Epstein veto in humiliating rebuke"
+    },
+    "eea13d41b612358a27da98e9": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "15 women and children drown as migrant boat hits rocks off Lampedusa"
+    },
+    "6d229ac7cf4a7f8d2df8d290": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "G7 urges 'de-escalation' after reported troop build-up on Ethiopia-Sudan border"
+    },
+    "08530513917540a93f6dfa20": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "The news stories we loved in 2026"
+    },
+    "87962f0fb63fd6f76082c37c": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "German states approves commission to explore legal grounds for banning the far-right AfD party"
+    },
+    "39404a74ec317804a0f16f93": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Magnitude 7.2 earthquake strikes off northern Japan"
+    },
+    "6eec30cccfe861b03d09667b": {
+      "ts": "2026-12-19T02:29:43+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Death toll at explosion-hit coal mine in eastern India rises to 42"
+    },
     "3efe5e010a9133aad36c9f2f": {
       "ts": "2026-12-18T23:45:23+08:00",
       "is_paywalled": false,
@@ -20,48 +692,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "新款 Galaxy S27 Ultra 泄密显示 4.56 毫米摄像头凸块覆盖了手机宽度的 91%"
-    },
-    "0f3c940b0cca8a6686ac8c9a": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "openai/插件：OpenAI 插件"
-    },
-    "757db763452749c307831c91": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "mattpocock/技能：真正工程师的技能。直接来自我的 .agents 目录。"
-    },
-    "744fa238915852fdfb864236": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "google-gemini/gemini-skills：Gemini API、SDK 和模型/代理交互的技能"
-    },
-    "17285d0ea0c4b19fbbad664c": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。"
-    },
-    "2be46195bb5fad73c2866adf": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "Leonxlnx/cinetic：由您的编码代理指导，通过代码进行电影发射影片和动作设计。"
-    },
-    "d4e2d3e40fb308bca332ed51": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "php/php-src：PHP 解释器"
-    },
-    "aa212b6212efb5624cd7bbab": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "unitycatalog/unitycatalog：数据和人工智能的开放式多模式目录"
     },
     "666be50c89ee02f720ca45ab": {
       "ts": "2026-12-18T23:45:23+08:00",
@@ -81,23 +711,11 @@
       "has_full_text": false,
       "title": "NVIDIA/Physicsnemo：PhysicsNeMo 是一个开源框架，用于研究、实施、训练和部署最先进的物理 AI 模型"
     },
-    "7d1a64100f6e45d184bf9b4a": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "shanraisshan/claude-code-best-practice：从氛围编码到代理工程 - 实践使克劳德变得完美"
-    },
     "db657bc9ba448345e49544e3": {
       "ts": "2026-12-18T23:45:23+08:00",
       "is_paywalled": false,
       "has_full_text": false,
       "title": "aquasecurity/trivy：查找容器、Kubernetes、代码存储库、云等中的漏洞、错误配置、秘密、SBOM"
-    },
-    "b9c90e3a8fc83597ecc57b79": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "obra/superpowers：有效的代理技能框架和软件开发方法。"
     },
     "1357dd760e1af05c3ee0519f": {
       "ts": "2026-12-18T23:45:23+08:00",
@@ -122,18 +740,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "PhyState：从 RGB 到基于物理的 4D 潜在世界模型"
-    },
-    "265f67ad4399f5fbc69ba30a": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "路径：大卫·法根鲍姆如何从罕见疾病中拯救自己的生命"
-    },
-    "ab3a5392bfefdcec67ff69c3": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "GTA 6 是完美关系的试金石"
     },
     "7fe69e13728266bc69886243": {
       "ts": "2026-12-18T23:45:23+08:00",
@@ -279,18 +885,6 @@
       "has_full_text": false,
       "title": "警惕人类库存？投资这 4 只 ETF"
     },
-    "3a63c3db91014c4d037e95f6": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "DECIDE 基准：通话中的决策评估"
-    },
-    "25686be4bdaabaa02dfaa33a": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "OctoPhys：并发事件的正交解开以生成物理上合理的视频"
-    },
     "5a6c59a06a52ca5ad5ffab92": {
       "ts": "2026-12-18T23:45:23+08:00",
       "is_paywalled": false,
@@ -363,18 +957,6 @@
       "has_full_text": true,
       "title": "康塔博被打败了。有多糟糕？他们也想知道"
     },
-    "7b03f7429ed6b3dbd2d1fd8a": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "在 Wolfram 语言会话中使用 Apple 的基础模型"
-    },
-    "4cad613023c27679d0df58e3": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Pixel 11a 可能刚刚被澳大利亚一家电子商店泄露"
-    },
     "dddabb0d9b3dd9730a38b375": {
       "ts": "2026-12-18T23:45:23+08:00",
       "is_paywalled": false,
@@ -422,12 +1004,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "通过自旋轨道耦合锁相硅中的核自旋"
-    },
-    "1c03e28ec49891d40eb1d520": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "所有 Fortnite Winterfest 2026 礼物和礼品清单"
     },
     "b773e084e465d2f93206a459": {
       "ts": "2026-12-18T23:45:23+08:00",
@@ -524,12 +1100,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "半岛电视台追踪以色列海外武器工厂的增长"
-    },
-    "bf21111241f8a71a8394d644": {
-      "ts": "2026-12-18T23:45:23+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "“酷刑是常态”：获释的乌克兰战俘揭露了俄罗斯监狱高墙后所遭受的恐怖"
     },
     "f75acabeab273a7437ad9f48": {
       "ts": "2026-12-18T23:45:23+08:00",
@@ -939,12 +1509,6 @@
       "has_full_text": true,
       "title": "被释放的俘虏离开以色列，理由是“内战”和“仇恨”"
     },
-    "a5f7a2f82fd8f494887204d5": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "乌克兰在美国谈判的假期停火前一周袭击了克里米亚大桥"
-    },
     "ef970c4106503495590abff0": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": true,
@@ -986,12 +1550,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "日本战后最大规模的军事集结抵达工厂和家庭"
-    },
-    "69e54070041065e3337abf7c": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "八国在柏林讨论航运安全"
     },
     "98801b7743c41664559a5faf": {
       "ts": "2026-12-18T21:07:37+08:00",
@@ -1280,12 +1838,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "替补：通过基于参考的早期审核和升级修复，实现文本到图像生成的免培训 IP 保护"
-    },
-    "9a6d833e79e36f4ccdc1ab2c": {
-      "ts": "2026-12-18T18:46:41+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214（图文转文本）"
     },
     "9d55fbfbbebf1ce6fa383bd9": {
       "ts": "2026-12-18T18:46:41+08:00",
@@ -2000,12 +2552,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "ACE-Music/ACE-Music-V1-Flash（文字转音频）"
-    },
-    "f32bebb6e759ed09a852085e": {
-      "ts": "2026-12-18T18:41:12+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "harness-hub/harness-leaderboard（docker）"
     },
     "4572e9a772c9c5b787576d8f": {
       "ts": "2026-12-18T18:41:12+08:00",
