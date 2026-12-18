@@ -2,7 +2,7 @@
 """QQ 邮箱定时新闻推送脚本（微博热搜紧凑风 · 三大品类 TOP 30 · 全中文直读）。
 
 特点：
-- 科技与 AI / 国际与时事政治 / 娱乐与八卦，各 TOP 30（目标共 90 条，国内外约 8:2）
+- 五大专区：AI 焦点 / GitHub 开源 / Hugging Face / 科技资讯（硬件≤20%）/ 国际与时事政治
 - TOP 1–10 展示醒目序号 + 热度徽章 + 右侧缩略图（无图自动满宽）+ 2–4 句完整中文正文
 - 11–30 展示超紧凑单行热搜标题榜（无图无正文，大幅压缩长度与 HTML 体积）
 - 零 API Key 默认全中文：优先中文国际源 + 免 Key 免费翻译接口（gtx 主用 / MyMemory 备选）
@@ -109,7 +109,7 @@ def is_paywalled(url: str, source: str = "") -> bool:
     except Exception:
         return False
 
-# 四大板块稳定 RSS 源（每板块目标 TOP 30：国外 24 / 国内 6 ≈ 8 : 2）
+# 三大新闻板块稳定 RSS 源（配合 GitHub 开源 & Hugging Face 专区，共 5 个专区）（每板块目标 TOP 30：国外 24 / 国内 6 ≈ 8 : 2）
 SECTIONS_CONFIG: list[dict[str, Any]] = [
     {
         "key": "ai_focus",
@@ -221,39 +221,6 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
             ),
         ],
     },
-    {
-        "key": "entertainment",
-        "title": "娱乐与八卦",
-        "accent": "#E11D48",
-        "accent_bg": "#FFF1F2",
-        "title_color": "#881337",
-        "meta_color": "#BE123C",
-        "intl_target": 24,
-        "domestic_target": 6,
-        "intl_feeds": [
-            ("BBC 娱乐", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"),
-            ("Variety", "https://variety.com/feed/"),
-            ("Deadline", "https://deadline.com/feed/"),
-            ("Hollywood Reporter", "https://www.hollywoodreporter.com/feed/"),
-            ("People", "https://people.com/feed/"),
-            ("TMZ", "https://www.tmz.com/rss.xml"),
-            ("Entertainment Weekly", "https://ew.com/feed/"),
-            (
-                "Google News 娱乐",
-                "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
-            ),
-        ],
-        "domestic_feeds": [
-            (
-                "Google News 中文娱乐",
-                "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-            (
-                "影视明星动态",
-                "https://news.google.com/rss/search?q=(电影+OR+电视剧+OR+明星+OR+综艺)+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-        ],
-    },
 ]
 
 # -------------------- 工具函数 --------------------
@@ -284,7 +251,7 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
         "date_str": f"{date_str} {weekday}",
         "time_str": time_str,
         "next_edition": next_edition,
-        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI·GitHub·HF·科技·政治·娱乐",
+        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI·GitHub·HF·科技·政治",
     }
 
 
@@ -1506,7 +1473,7 @@ def send_email(subject: str, html_body: str, qq_email: str, smtp_code: str, to_e
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="抓取四大品类（AI焦点/科技资讯/国际政治/娱乐八卦）TOP 30 新闻并通过 QQ 邮箱发送微博热搜风 HTML 简报")
+    parser = argparse.ArgumentParser(description="抓取五大专区（AI焦点/GitHub开源/Hugging Face/科技资讯/国际政治）并通过 QQ 邮箱发送微博热搜风 HTML 简报")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -1526,7 +1493,7 @@ def main() -> int:
     hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
     print(f"[INFO] GitHub 开源抓取: Trending {gh_stats['trending']} / SearchAPI {gh_stats['search_api']} / README {gh_stats['readme_ok']}，入刊 {len(gh_sec['items'])} 条")
     print(f"[INFO] Hugging Face 抓取: 论文 {hf_stats['papers']} / 模型 {hf_stats['models']} / Space {hf_stats['spaces']}，入刊 {len(hf_sec['items'])} 条")
-    # 顺序：AI 焦点 → GitHub 开源 → Hugging Face → 科技资讯 → 国际与时事政治 → 娱乐与八卦
+    # 顺序：AI 焦点 → GitHub 开源 → Hugging Face → 科技资讯 → 国际与时事政治
     if sections and sections[0]["key"] == "ai_focus":
         sections = [sections[0], gh_sec, hf_sec] + sections[1:]
     else:
