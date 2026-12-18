@@ -13,7 +13,7 @@
 
 2. **在 GitHub Secrets 填入邮箱凭据**
    打开仓库 **Settings → Secrets and variables → Actions → New repository secret**，添加：
-   - `QQ_EMAIL`：你的 QQ 邮箱（`762195407@qq.com`）
+   - `QQ_EMAIL`：你的 QQ 邮箱（`your-email@qq.com`）
    - `QQ_SMTP_CODE`：在 QQ 邮箱 **设置 → 账号与安全 → 安全设置** 中开启 POP3/IMAP/SMTP 服务后生成的 16 位授权码
 
    > 可选：日后若想自动将英文新闻翻译为中文并生成 1–2 句精炼摘要，再额外添加 `LLM_API_KEY`、`LLM_BASE_URL`（默认 `https://api.openai.com/v1`）、`LLM_MODEL`（默认 `gpt-4o-mini`）。

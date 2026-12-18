@@ -26,6 +26,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Restore existing gh-pages articles (14-day retention)
+        continue-on-error: true
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages:gh-pages
+            mkdir -p site_dist
+            git archive gh-pages | tar -x -C site_dist
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -35,15 +44,29 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch news and send QQ Mail digest
+      - name: Fetch news, build Chinese Pages, and send QQ Mail digest
         env:
           QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
           QQ_SMTP_CODE: ${{ secrets.QQ_SMTP_CODE }}
-          # 可选：日后如需开启 AI 精编润色翻译与摘要，在 Secrets 中配置即可
+          PAGES_BASE_URL: "https://uuei.github.io/qq-news-digest"
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python digest.py
+
+      - name: Deploy Chinese detail pages to gh-pages branch
+        run: |
+          if [ ! -d "site_dist" ]; then
+            echo "site_dist missing, skipping Pages deploy."
+            exit 0
+          fi
+          cd site_dist
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: publish Chinese digest pages [skip ci]"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
       - name: Commit updated sent_history.json
         run: |

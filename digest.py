@@ -33,6 +33,12 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 
 import feedparser
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None
+
+import pages_builder
 import requests
 
 # -------------------- 基础配置 --------------------
@@ -51,7 +57,56 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
 
-DEFAULT_QQ_EMAIL = "762195407@qq.com"
+DEFAULT_QQ_EMAIL = ""
+PAGES_BASE_URL = os.getenv("PAGES_BASE_URL", "https://uuei.github.io/qq-news-digest").strip().rstrip("/")
+PAGES_DIR = Path(os.getenv("PAGES_DIR", str(BASE_DIR / "site_dist")))
+PAGES_RETENTION_DAYS = 14
+ARTICLE_FETCH_WORKERS = 10
+
+PAYWALLED_DOMAINS: set[str] = {
+    "bloomberg.com",
+    "wsj.com",
+    "ft.com",
+    "nytimes.com",
+    "theinformation.com",
+    "economist.com",
+    "washingtonpost.com",
+    "barrons.com",
+    "seekingalpha.com",
+    "wired.com",
+    "businessinsider.com",
+    "forbes.com",
+    "newyorker.com",
+    "theatlantic.com",
+    "telegraph.co.uk",
+    "thetimes.com",
+    "times.co.uk",
+    "scmp.com",
+    "nikkei.com",
+    "hbr.org",
+    "medium.com",
+}
+
+_PAYWALL_SOURCE_HINTS = (
+    "bloomberg", "wall street journal", "wsj", "financial times",
+    "new york times", "nytimes", "the information", "economist",
+    "washington post", "barron", "seeking alpha", "business insider",
+    "new yorker", "the atlantic", "telegraph", "nikkei", "hbr",
+)
+
+
+def is_paywalled(url: str, source: str = "") -> bool:
+    """判断链接或来源是否属于常见付费墙站点。"""
+    src_low = (source or "").lower()
+    if any(h in src_low for h in _PAYWALL_SOURCE_HINTS):
+        return True
+    try:
+        host = (urlparse(url or "").netloc or "").lower().split(":")[0]
+        if host.startswith("www."):
+            host = host[4:]
+        return any(host == d or host.endswith("." + d) for d in PAYWALLED_DOMAINS)
+    except Exception:
+        return False
 
 # 四大板块稳定 RSS 源（每板块目标 TOP 30：国外 24 / 国内 6 ≈ 8 : 2）
 SECTIONS_CONFIG: list[dict[str, Any]] = [
@@ -591,6 +646,7 @@ def fetch_feed(source_name: str, url: str, region: str) -> list[dict[str, Any]]:
                 "img": img_url,
                 "ts": parse_entry_timestamp(entry),
                 "fp": make_fingerprint(title, link),
+                    "paywalled": is_paywalled(link, source_name),
             }
         )
     return items
@@ -682,19 +738,20 @@ def pick_balanced(
             tag = x.get("tech_tag", "general")
             tag_rank = 2 if tag == "ai_sw" else (1 if tag == "general" else 0)
             score = int(x.get("tech_score", 0)) if tag == "ai_sw" else 0
+            free_rank = 0 if x.get("paywalled") else 1
             if prefer_rich:
-                return (tag_rank, 1 if x["img"] else 0, 1 if len(x["summary"]) >= 45 else 0, min(score, 6), x["ts"])
-            return (tag_rank, min(score, 6), x["ts"])
+                return (free_rank, tag_rank, 1 if x["img"] else 0, 1 if len(x["summary"]) >= 45 else 0, min(score, 6), x["ts"])
+            return (free_rank, tag_rank, min(score, 6), x["ts"])
 
         sorted_items = sorted(candidates, key=_tech_priority, reverse=True)
     elif prefer_rich:
         sorted_items = sorted(
             candidates,
-            key=lambda x: (1 if x["img"] else 0, 1 if len(x["summary"]) >= 45 else 0, x["ts"]),
+            key=lambda x: (0 if x.get("paywalled") else 1, 1 if x["img"] else 0, 1 if len(x["summary"]) >= 45 else 0, x["ts"]),
             reverse=True,
         )
     else:
-        sorted_items = sorted(candidates, key=lambda x: x["ts"], reverse=True)
+        sorted_items = sorted(candidates, key=lambda x: (0 if x.get("paywalled") else 1, x["ts"]), reverse=True)
 
     selected: list[dict[str, Any]] = []
     per_source: dict[str, int] = {}
@@ -888,6 +945,7 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
         if is_tech:
             detail_items.sort(
                 key=lambda x: (
+                    0 if x.get("paywalled") else 1,
                     2 if x.get("tech_tag") == "ai_sw" else (1 if x.get("tech_tag") == "general" else 0),
                     1 if x["img"] else 0,
                     1 if x["region"] == "intl" else 0,
@@ -904,7 +962,7 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
                 )
             )
         else:
-            detail_items.sort(key=lambda x: (1 if x["img"] else 0, 1 if x["region"] == "intl" else 0, x["ts"]), reverse=True)
+            detail_items.sort(key=lambda x: (0 if x.get("paywalled") else 1, 1 if x["img"] else 0, 1 if x["region"] == "intl" else 0, x["ts"]), reverse=True)
             quick_items = combined[DETAIL_LIMIT:total_target]
             quick_items.sort(key=lambda x: (0 if x["region"] == "intl" else 1, -x["ts"]))
 
@@ -1232,7 +1290,7 @@ def render_html(
             safe_title = html.escape(item["title"])
             safe_summary = html.escape(clean_and_trim_summary(item.get("summary", ""), max_len=85))
             safe_source = html.escape(item["source"])
-            safe_url = html.escape(item["url"], quote=True)
+            safe_url = html.escape(item.get("detail_url") or item["url"], quote=True)
             img_url = item.get("img", "")
 
             r_color_hex = _rank_color(rank)
@@ -1247,7 +1305,7 @@ def render_html(
             )
             meta_html = (
                 f'<div style="font-size:11px;color:#9CA3AF;line-height:1.3;">'
-                f'{safe_source} · <a href="{safe_url}" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:600;">原文 &rarr;</a>'
+                f'{safe_source} · <a href="{safe_url}" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:600;">详情 &rarr;</a>'
                 f'</div>'
             )
 
@@ -1278,7 +1336,7 @@ def render_html(
                 r_bg = "#EEF2FF" if is_intl else "#ECFDF5"
                 safe_title = html.escape(item["title"])
                 safe_source = html.escape(item["source"][:12])
-                safe_url = html.escape(item["url"], quote=True)
+                safe_url = html.escape(item.get("detail_url") or item["url"], quote=True)
                 q_rows.append(
                     f"""<tr><td style="padding:4px 12px;border-bottom:1px solid #F3F4F6;font-size:12px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td width="20" valign="middle" style="width:20px;font-size:11px;font-weight:700;color:#9CA3AF;">{rank}</td><td valign="middle" style="padding:0 6px 0 2px;font-size:12px;line-height:1.35;"><a href="{safe_url}" target="_blank" style="color:#1F2937;text-decoration:none;font-weight:600;">{safe_title}</a><span style="display:inline-block;padding:0 3px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:2px;font-size:9.5px;font-weight:600;line-height:13px;">{r_label}</span></td><td width="72" align="right" valign="middle" style="width:72px;font-size:10px;color:#9CA3AF;white-space:nowrap;overflow:hidden;"><a href="{safe_url}" target="_blank" style="color:#6B7280;text-decoration:none;">{safe_source}</a></td></tr></table></td></tr>"""
                 )
@@ -1302,7 +1360,7 @@ def render_html(
 <td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:#F3F4F6;color:#374151;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">外{intl_pct}%:内{dom_pct}%</span></td>
 </tr>
 </table>
-<div style="margin:5px 0 0 0;font-size:11.5px;color:#6B7280;line-height:1.4;">{safe_date} 北京时间 · 共 {total_count} 条（国外 {intl_count} · 国内 {dom_count}）</div>
+<div style="margin:5px 0 0 0;font-size:11.5px;color:#6B7280;line-height:1.4;">{safe_date} 北京时间 · 共 {total_count} 条（国外 {intl_count} · 国内 {dom_count}） · <a href="{html.escape(PAGES_BASE_URL, quote=True)}/" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600;">网页总览 &rarr;</a></div>
 </td></tr>
 <tr><td style="padding:7px 12px;background-color:#FFF7ED;border-bottom:1px solid #FFEDD5;font-size:11px;color:#9A3412;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">{nav_pills}</td></tr>
 {"".join(section_blocks)}
@@ -1381,6 +1439,24 @@ def main() -> int:
     print(f"[INFO] 翻译后第二阶段同刊去重移除: {post_removed} 条")
     all_items = [item for sec in sections for item in sec["items"]]
     print(f"[INFO] 最终入刊合计: {len(all_items)} 条（翻译前 {pre_dedup_total} 条，译后去重 {post_removed} 条）")
+    for sec in sections:
+        pw_top = sum(1 for x in sec["items"][:DETAIL_LIMIT] if x.get("paywalled"))
+        pw_rest = sum(1 for x in sec["items"][DETAIL_LIMIT:] if x.get("paywalled"))
+        print(f"[INFO] 付费墙统计 [{sec['title']}]: Top10 付费墙 {pw_top} 条 / 11-30 付费墙 {pw_rest} 条")
+
+    body_stats = pages_builder.fetch_all_article_bodies(
+        sections, detail_limit=DETAIL_LIMIT, max_workers=ARTICLE_FETCH_WORKERS
+    )
+    print(f"[INFO] 正文抓取统计: 完整抓取 {body_stats['fetched_full']} 条 / RSS兜底 {body_stats['fallback_rss']} 条 / 付费墙或受限 {body_stats['paywalled_or_blocked']} 条")
+    trans_paras = pages_builder.translate_article_bodies(
+        sections, gtx_translate_batch, is_mostly_chinese, detail_limit=DETAIL_LIMIT
+    )
+    print(f"[INFO] 中文详情页正文翻译段落数: {trans_paras}")
+    written_pages, pruned_dirs = pages_builder.build_pages_site(
+        sections, edition, now, PAGES_DIR, PAGES_BASE_URL,
+        PAGES_RETENTION_DAYS, _prevent_auto_link, clean_and_trim_summary,
+    )
+    print(f"[INFO] 已生成 GitHub Pages 中文详情页: {written_pages} 篇（清理超期目录 {pruned_dirs} 个）")
     html_body = render_html(sections, edition, mode_label)
     print(f"[INFO] 渲染完成，HTML 大小: {len(html_body.encode('utf-8')) / 1024:.1f} KB")
 
@@ -1390,12 +1466,12 @@ def main() -> int:
         print(f"[INFO] dry-run 完成，已生成预览文件: {preview_path}")
         return 0
 
-    qq_email = os.getenv("QQ_EMAIL", DEFAULT_QQ_EMAIL).strip() or DEFAULT_QQ_EMAIL
+    qq_email = os.getenv("QQ_EMAIL", "").strip()
     smtp_code = os.getenv("QQ_SMTP_CODE", "").strip()
     to_email = os.getenv("TO_EMAIL", qq_email).strip() or qq_email
 
-    if not smtp_code:
-        print("[ERROR] 缺少环境变量 QQ_SMTP_CODE（QQ 邮箱 SMTP 授权码）。", file=sys.stderr)
+    if not qq_email or not smtp_code:
+        print("[ERROR] 缺少环境变量 QQ_EMAIL 或 QQ_SMTP_CODE。", file=sys.stderr)
         return 1
 
     send_email(edition["subject"], html_body, qq_email, smtp_code, to_email)
