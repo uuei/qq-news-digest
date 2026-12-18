@@ -9,6 +9,11 @@ on:
     # 北京时间 22:00（晚间新闻）= UTC 14:00
     - cron: "0 14 * * *"
   workflow_dispatch:
+    inputs:
+      skip_email:
+        description: "Rebuild Pages only without sending email"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -50,6 +55,7 @@ jobs:
           QQ_SMTP_CODE: ${{ secrets.QQ_SMTP_CODE }}
           PAGES_BASE_URL: "https://uuei.github.io/qq-news-digest"
           FORCE_DAILY_BOARDS: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          SKIP_EMAIL: ${{ inputs.skip_email && '1' || '0' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}

@@ -188,7 +188,7 @@ def translate_article_bodies(
     for sec in sections:
         for idx, item in enumerate(sec["items"]):
             paras = item.get("body_paras") or []
-            limit = 12 if idx < detail_limit else 5
+            limit = 16 if sec.get("key") == "github_os" else (12 if sec.get("key") == "huggingface" or idx < detail_limit else 5)
             for p_idx, p_txt in enumerate(paras[:limit]):
                 if p_txt and not is_mostly_chinese_fn(p_txt):
                     refs.append((item, p_idx, p_txt))
@@ -237,6 +237,21 @@ def _render_article_page(
     r_bg = "#EEF2FF" if is_intl else "#ECFDF5"
     r_color = "#3730A3" if is_intl else "#065F46"
     date_disp = html.escape(prevent_auto_link_fn(f"{edition['date_str']} {edition['time_str']}"))
+    cat_key = html.escape(sec.get("key", "all"), quote=True)
+
+    meta_pairs = item.get("tech_meta") or []
+    tech_meta_html = ""
+    if meta_pairs:
+        cells = "".join(
+            f'<div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;">'
+            f'<span style="color:#6B7280;min-width:68px;flex-shrink:0;">{html.escape(k)}</span>'
+            f'<span style="color:#111827;font-weight:600;word-break:break-word;">{html.escape(v)}</span></div>'
+            for k, v in meta_pairs
+        )
+        tech_meta_html = (
+            f'<div style="margin:12px 0 16px 0;padding:10px 14px;background:#F9FAFB;'
+            f'border:1px solid #E5E7EB;border-left:3px solid {sec["accent"]};border-radius:8px;">{cells}</div>'
+        )
 
     hero_html = ""
     if img_url:
@@ -247,11 +262,11 @@ def _render_article_page(
             f'</div>'
         )
 
-    paras = [p.strip() for p in (item.get("body_paras") or []) if p and p.strip()]
+    paras = [pt.strip() for pt in (item.get("body_paras") or []) if pt and pt.strip()]
     if paras:
         body_html = "".join(
-            f'<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">{html.escape(p)}</p>'
-            for p in paras
+            f'<p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">{html.escape(pt)}</p>'
+            for pt in paras
         )
     else:
         body_html = '<p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.75;color:#4B5563;">原网页正文未能公开抓取，请点击下方按钮查看原文。</p>'
@@ -265,6 +280,13 @@ def _render_article_page(
             '</div>'
         )
 
+    extra_btns = "".join(
+        f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener noreferrer" '
+        f'style="display:inline-block;padding:9px 14px;margin:0 0 0 8px;background:#F3F4F6;color:#1F2937;'
+        f'border:1px solid #D1D5DB;text-decoration:none;border-radius:8px;font-size:13.5px;font-weight:600;">{html.escape(lbl)} &rarr;</a>'
+        for lbl, u in (item.get("extra_links") or [])
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -276,28 +298,30 @@ def _render_article_page(
 <body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
 <div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
   <div style="margin-bottom:10px;">
-    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+    <a href="../../index.html#cat={cat_key}" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) {{ history.back(); return false; }}" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
   </div>
-  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid {sec['accent']};border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
     <div style="margin-bottom:10px;">
       <span style="display:inline-block;padding:2px 8px;background:{sec['accent_bg']};color:{sec['title_color']};border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">{html.escape(sec['title'])}</span>
       <span style="display:inline-block;padding:2px 7px;background:{r_bg};color:{r_color};border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">{r_label}</span>
       <span style="font-size:12px;color:#6B7280;">{source}</span>
     </div>
-    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">{title}</h1>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">{title}</h1>
     <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">{date_disp} 北京时间 · {html.escape(edition['slot'])}</div>
+    {tech_meta_html}
     {hero_html}
     {pw_note}
     <div style="margin-top:8px;">{body_html}</div>
     <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
-      <a href="{orig_url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
-      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="{orig_url}" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">{orig_url_text}</a></div>
+      <a href="{orig_url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>{extra_btns}
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="{orig_url}" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">{orig_url_text}</a></div>
     </div>
   </article>
   <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
 </div>
 </body>
 </html>"""
+
 
 def _render_index_page(
     sections: list[dict[str, Any]],
@@ -308,43 +332,137 @@ def _render_index_page(
 ) -> str:
     total = sum(len(s["items"]) for s in sections)
     date_disp = html.escape(prevent_auto_link_fn(f"{edition['date_str']} {edition['time_str']}"))
+
+    tabs_html = [
+        f'<button type="button" class="tab-btn active" data-cat="all">全部 <span class="tab-cnt">{total}</span></button>'
+    ]
     blocks: list[str] = []
     for sec in sections:
+        skey = html.escape(sec["key"], quote=True)
+        tabs_html.append(
+            f'<button type="button" class="tab-btn" data-cat="{skey}">{html.escape(sec["title"])} <span class="tab-cnt">{len(sec["items"])}</span></button>'
+        )
+        sum_lim = int(sec.get("summary_limit", 85))
+        sec_dl = int(sec.get("detail_limit", 10))
         rows = []
         for idx, it in enumerate(sec["items"], start=1):
-            rel = f"articles/{date_slug}/{it['fp'][:12]}.html"
+            aid = it["fp"][:12]
+            rel = f"articles/{date_slug}/{aid}.html"
             t = html.escape(it["title"])
-            src = html.escape(it["source"])
+            src_name = html.escape(it["source"])
             r_label = "外" if it["region"] == "intl" else "内"
-            pw_tag = '<span style="font-size:10px;color:#92400E;background:#FEF3C7;padding:0 4px;border-radius:3px;margin-left:4px;">付费墙</span>' if it.get("paywalled") else ""
+            mb = f'<span class="mbadge">{html.escape(it["meta_badge"])}</span>' if it.get("meta_badge") else ""
+            pw_tag = '<span class="pwbadge">付费墙</span>' if it.get("paywalled") else ""
             sub = ""
-            if idx <= 10:
-                sm = html.escape(clean_summary_fn(it.get("summary", ""), 85))
+            if idx <= sec_dl or sec["key"] in ("github_os", "huggingface"):
+                sm = html.escape(clean_summary_fn(it.get("summary", ""), sum_lim))
                 if sm:
-                    sub = f'<div style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-top:3px;">{sm}</div>'
+                    sub = f'<div class="item-sum">{sm}</div>'
             rows.append(
-                f'<li style="padding:10px 14px;border-bottom:1px solid #F3F4F6;list-style:none;">'
-                f'<a href="{rel}" style="color:#111827;text-decoration:none;font-weight:700;font-size:14.5px;line-height:1.4;">{idx}. {t}</a>'
-                f'<span style="font-size:10px;color:#3730A3;background:#EEF2FF;padding:0 4px;border-radius:3px;margin-left:5px;">{r_label}</span>'
-                f'{pw_tag}{sub}'
-                f'<div style="font-size:11px;color:#9CA3AF;margin-top:3px;">{src}</div></li>'
+                f'<li class="item-row" data-item-id="{aid}">'
+                f'<a class="item-link" href="{rel}" data-cat="{skey}" data-item-id="{aid}">'
+                f'<span class="rank">{idx}</span>{t}</a>'
+                f'<span class="rbadge">{r_label}</span>{mb}{pw_tag}{sub}'
+                f'<div class="item-meta">{src_name}</div></li>'
             )
         blocks.append(
-            f'<section style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;margin-bottom:14px;">'
-            f'<div style="padding:9px 14px;background:{sec["accent_bg"]};border-left:4px solid {sec["accent"]};font-weight:800;font-size:14px;color:{sec["title_color"]};">{html.escape(sec["title"])} ({len(sec["items"])})</div>'
-            f'<ul style="margin:0;padding:0;">{"".join(rows)}</ul></section>'
+            f'<section class="sec-card" data-cat="{skey}">'
+            f'<div class="sec-head" style="background:{sec["accent_bg"]};border-left:4px solid {sec["accent"]};color:{sec["title_color"]};">'
+            f'{html.escape(sec["title"])} <span style="opacity:0.75;font-weight:600;font-size:12px;">({len(sec["items"])})</span></div>'
+            f'<ul class="sec-list">{"".join(rows)}</ul></section>'
         )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{html.escape(edition['subject'])}</title></head>
-<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
-<div style="max-width:680px;margin:0 auto;padding:14px 12px 36px 12px;">
-  <header style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-    <div style="font-size:18px;font-weight:800;color:#111827;">每日热榜简报 · 中文阅读版</div>
-    <div style="font-size:12px;color:#6B7280;margin-top:4px;">{date_disp} 北京时间 · {html.escape(edition['slot'])} · 共 {total} 条</div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>{html.escape(edition['subject'])}</title>
+<style>
+  *{{box-sizing:border-box;}}
+  body{{margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;}}
+  .wrap{{max-width:680px;margin:0 auto;padding:12px 10px 40px 10px;}}
+  .masthead{{background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:10px;padding:12px 14px;margin-bottom:10px;}}
+  .tabs-bar{{position:sticky;top:0;z-index:20;background:rgba(243,244,246,0.95);backdrop-filter:blur(6px);padding:8px 0;margin:0 0 10px 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}}
+  .tabs-bar::-webkit-scrollbar{{display:none;}}
+  .tab-btn{{flex:0 0 auto;border:1px solid #E5E7EB;background:#FFFFFF;color:#374151;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;}}
+  .tab-btn.active{{background:#111827;color:#FFFFFF;border-color:#111827;}}
+  .tab-cnt{{font-size:11px;opacity:0.75;margin-left:2px;font-weight:600;}}
+  .sec-card{{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;margin-bottom:12px;}}
+  .sec-head{{padding:9px 14px;font-weight:800;font-size:14px;}}
+  .sec-list{{margin:0;padding:0;list-style:none;}}
+  .item-row{{padding:10px 14px;border-bottom:1px solid #F3F4F6;}}
+  .item-row:last-child{{border-bottom:none;}}
+  .item-link{{color:#111827;text-decoration:none;font-weight:700;font-size:14px;line-height:1.45;}}
+  .rank{{display:inline-block;min-width:18px;color:#9CA3AF;font-weight:800;font-size:12.5px;margin-right:4px;}}
+  .rbadge{{font-size:10px;color:#3730A3;background:#EEF2FF;padding:1px 4px;border-radius:3px;margin-left:5px;font-weight:600;}}
+  .mbadge{{font-size:10px;color:#374151;background:#F3F4F6;padding:1px 5px;border-radius:3px;margin-left:4px;font-weight:600;}}
+  .pwbadge{{font-size:10px;color:#92400E;background:#FEF3C7;padding:1px 4px;border-radius:3px;margin-left:4px;font-weight:600;}}
+  .item-sum{{font-size:12.5px;color:#4B5563;line-height:1.52;margin-top:4px;}}
+  .item-meta{{font-size:11px;color:#9CA3AF;margin-top:3px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div style="font-size:17px;font-weight:800;color:#111827;">每日热榜简报 · 中文阅读版</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">{date_disp} 北京时间 · {html.escape(edition['slot'])} · 共 {total} 条 · 100%海外</div>
   </header>
-  {"".join(blocks)}
+  <nav class="tabs-bar" id="tabsBar">{"".join(tabs_html)}</nav>
+  <main id="sectionsWrap">{"".join(blocks)}</main>
 </div>
+<script>
+(function(){{
+  var KEY = 'qq_digest_nav_state';
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec-card'));
+  var activeCat = 'all';
+  function applyCat(cat, updateHash) {{
+    activeCat = cat || 'all';
+    var matched = false;
+    btns.forEach(function(b) {{
+      var isOn = b.getAttribute('data-cat') === activeCat;
+      if (isOn) {{ matched = true; b.classList.add('active'); }} else {{ b.classList.remove('active'); }}
+    }});
+    if (!matched) {{
+      activeCat = 'all';
+      btns.forEach(function(b) {{ if (b.getAttribute('data-cat') === 'all') b.classList.add('active'); }});
+    }}
+    secs.forEach(function(s) {{
+      s.style.display = (activeCat === 'all' || s.getAttribute('data-cat') === activeCat) ? '' : 'none';
+    }});
+    if (updateHash && history.replaceState) {{
+      history.replaceState(null, '', activeCat === 'all' ? '#cat=all' : '#cat=' + activeCat);
+    }}
+  }}
+  function saveState(scrollY, itemId) {{
+    try {{ sessionStorage.setItem(KEY, JSON.stringify({{ tab: activeCat, scrollY: scrollY, itemId: itemId || '' }})); }} catch (e) {{}}
+  }}
+  function restoreState() {{
+    var saved = null;
+    try {{ saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); }} catch (e) {{}}
+    var m = (location.hash || '').match(/cat=([a-z0-9_]+)/i);
+    var cat = (saved && saved.tab) || (m ? m[1] : 'all');
+    applyCat(cat, false);
+    if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {{
+      requestAnimationFrame(function() {{ setTimeout(function() {{ window.scrollTo(0, saved.scrollY); }}, 40); }});
+    }}
+  }}
+  btns.forEach(function(b) {{
+    b.addEventListener('click', function() {{
+      applyCat(b.getAttribute('data-cat'), true);
+      saveState(0, '');
+      window.scrollTo(0, 0);
+    }});
+  }});
+  document.addEventListener('click', function(ev) {{
+    var a = ev.target && ev.target.closest ? ev.target.closest('a.item-link') : null;
+    if (a) {{ saveState(window.scrollY || window.pageYOffset || 0, a.getAttribute('data-item-id') || ''); }}
+  }}, true);
+  document.addEventListener('DOMContentLoaded', restoreState);
+  window.addEventListener('pageshow', function() {{ restoreState(); }});
+}})();
+</script>
 </body>
 </html>"""
 

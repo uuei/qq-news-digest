@@ -1131,7 +1131,7 @@ def translate_with_llm(sections: list[dict[str, Any]]) -> bool:
             prompt_detail = (
                 "你是专业中文新闻编辑。请把以下新闻整理成自然流畅的简体中文：\n"
                 "1. title_zh：简洁有热搜感的新闻中文标题（18–32字）；\n"
-                "2. summary_zh：1–2 句精炼中文摘要（55–85字），保留关键事实和数据，禁止“点击查看详情”等废话；\n"
+                "2. summary_zh：普通新闻 55–85 字精炼中文摘要；若为 GitHub 开源项目请用工程师视角提炼痛点、核心亮点、技术栈与适用场景（100–130字）；\n"
                 "3. 严格返回 JSON 对象：{\"items\": [{\"id\": 0, \"title_zh\": \"...\", \"summary_zh\": \"...\"}]}。\n\n"
                 f"{json.dumps(payload_detail, ensure_ascii=False)}"
             )
@@ -1437,6 +1437,7 @@ def main() -> int:
         action="store_true",
         help="强制包含 GitHub 开源与 Hugging Face 专区（默认仅早间版 07:00 包含）",
     )
+    parser.add_argument("--skip-email", action="store_true", help="仅抓取并生成 GitHub Pages，跳过发送邮件")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -1515,6 +1516,10 @@ def main() -> int:
     print(f"[INFO] 已生成 GitHub Pages 中文详情页: {written_pages} 篇（清理超期目录 {pruned_dirs} 个）")
     html_body = render_html(sections, edition, mode_label)
     print(f"[INFO] 渲染完成，HTML 大小: {len(html_body.encode('utf-8')) / 1024:.1f} KB")
+
+    if args.skip_email or os.getenv("SKIP_EMAIL", "").strip().lower() in ("1", "true", "yes"):
+        print("[INFO] SKIP_EMAIL 已开启，仅完成抓取与 GitHub Pages 生成，跳过发送邮件。")
+        return 0
 
     if args.dry_run:
         preview_path = BASE_DIR / "preview.html"
