@@ -205,15 +205,15 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
     weekday = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][now.weekday()]
     time_str = now.strftime("%H:%M")
 
-    if hour < 10:
+    if 5 <= hour < 11:
         slot = "早间版"
-        next_edition = "今日 12:00（午间版）"
-    elif hour < 17:
+        next_edition = "今日 12:17（午间版）"
+    elif 11 <= hour < 17:
         slot = "午间版"
-        next_edition = "今日 22:00（晚间版）"
+        next_edition = "今日 22:17（晚间版）"
     else:
         slot = "晚间版"
-        next_edition = "明日 07:00（早间版）"
+        next_edition = "明日 07:17（早间版）"
 
     return {
         "slot": slot,
@@ -287,7 +287,8 @@ def truncate_text(text: str, max_len: int = 240) -> str:
 
 _JUNK_SUMMARY_RE = re.compile(
     r"(点击右侧原文链接|查看详细内容|点击查看详情|查看详情|最新报道|阅读原文了解更多|请点击.*原文|"
-    r"click here to read|read the full article|view full coverage)",
+    r"click here to read|read the full article|view full coverage|"
+    r"^\s*(?:Article URL|Comments URL|Points|#\s*Comments)\s*:)",
     flags=re.I,
 )
 
@@ -308,6 +309,9 @@ def clean_and_trim_summary(text: str, max_len: int = 85) -> str:
     if not s:
         return ""
     if _JUNK_SUMMARY_RE.search(s):
+        return ""
+    s = re.sub(r"(?:Article URL|Comments URL)\s*:\s*\S+|Points\s*:\s*\d+|#\s*Comments\s*:\s*\d+", "", s, flags=re.I).strip(" |·-—,:：，;；")
+    if not s or re.fullmatch(r"(?:Comments?|Points?|Article|URL|\s)+", s, flags=re.I):
         return ""
     # 连续剥离开头套话
     for _ in range(3):
@@ -1015,98 +1019,136 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
 
 
 _TRANS_CACHE: dict[str, str] = {}
+_TRANS_STATS: dict[str, int] = {"gtx": 0, "clients5": 0, "google_m": 0, "mymemory": 0, "cache": 0, "skipped_zh": 0, "failed": 0}
+_TRANS_FAILS: dict[str, int] = {"gtx": 0, "clients5": 0, "google_m": 0, "mymemory": 0}
+_TRANS_DEAD: dict[str, float] = {"gtx": 0.0, "clients5": 0.0, "google_m": 0.0, "mymemory": 0.0}
+_GM_RE = re.compile(r'class="result-container"[^>]*>(.*?)</div', flags=re.S | re.I)
 
+def _prov_ok(n: str) -> bool: return time.time() >= _TRANS_DEAD.get(n, 0.0)
+def _mark_ok(n: str) -> None: _TRANS_FAILS[n] = 0; _TRANS_DEAD[n] = 0.0
+def _mark_fail(n: str, code: int = 0) -> None:
+    _TRANS_FAILS[n] = _TRANS_FAILS.get(n, 0) + 1
+    if code in (429, 403):
+        _TRANS_DEAD[n] = time.time() + 120.0
+        print(f"[WARN] 翻译源 [{n}] 限流/封禁 HTTP {code}，熔断 120s")
+    elif _TRANS_FAILS[n] >= 3:
+        _TRANS_DEAD[n] = time.time() + 90.0
+        print(f"[WARN] 翻译源 [{n}] 连续失败 {_TRANS_FAILS[n]} 次，熔断 90s")
+
+def _call_gtx(text: str, s: requests.Session, timeout: int = 8) -> str:
+    if not _prov_ok("gtx"): return ""
+    for att in range(2):
+        try:
+            r = s.get("https://translate.googleapis.com/translate_a/single", params={"client": "gtx", "sl": "auto", "tl": "zh-CN", "dt": "t", "q": text}, timeout=timeout)
+            if r.status_code == 200:
+                d = r.json()
+                if isinstance(d, list) and d and isinstance(d[0], list):
+                    v = "".join(pt[0] for pt in d[0] if pt and pt[0]).strip()
+                    if v: _mark_ok("gtx"); return v
+            if r.status_code in (429, 403): _mark_fail("gtx", r.status_code); return ""
+            if r.status_code >= 500 and att == 0: time.sleep(0.4); continue
+            _mark_fail("gtx", r.status_code); return ""
+        except Exception:
+            if att == 0: time.sleep(0.3); continue
+            _mark_fail("gtx", 0); return ""
+    return ""
+
+def _call_clients5(text: str, s: requests.Session, timeout: int = 8) -> str:
+    if not _prov_ok("clients5"): return ""
+    try:
+        r = s.post("https://clients5.google.com/translate_a/t", params={"client": "dict-chrome-ex", "sl": "auto", "tl": "zh-CN"}, data={"q": text}, timeout=timeout)
+        if r.status_code == 200:
+            d = r.json()
+            if isinstance(d, list) and d:
+                f = d[0]
+                v = f.strip() if isinstance(f, str) else (str(f[0]).strip() if isinstance(f, list) and f else "")
+                if v: _mark_ok("clients5"); return v
+        _mark_fail("clients5", r.status_code)
+    except Exception:
+        _mark_fail("clients5", 0)
+    return ""
+
+def _call_google_m(text: str, s: requests.Session, timeout: int = 8) -> str:
+    if not _prov_ok("google_m"): return ""
+    try:
+        r = s.get("https://translate.google.com/m", params={"sl": "auto", "tl": "zh-CN", "q": text[:1800]}, headers={"User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36"}, timeout=timeout)
+        if r.status_code == 200:
+            m = _GM_RE.search(r.text)
+            if m:
+                v = html.unescape(m.group(1)).strip()
+                if v: _mark_ok("google_m"); return v
+        _mark_fail("google_m", r.status_code)
+    except Exception:
+        _mark_fail("google_m", 0)
+    return ""
+
+def _call_mymemory(text: str, s: requests.Session, timeout: int = 8) -> str:
+    if not _prov_ok("mymemory"): return ""
+    try:
+        r = s.get("https://api.mymemory.translated.net/get", params={"q": text[:450], "langpair": "en|zh-CN"}, timeout=timeout)
+        if r.status_code == 200:
+            v = (r.json().get("responseData", {}).get("translatedText") or "").strip()
+            if v and "MYMEMORY WARNING" not in v.upper(): _mark_ok("mymemory"); return v
+            _mark_fail("mymemory", 429); return ""
+        _mark_fail("mymemory", r.status_code)
+    except Exception:
+        _mark_fail("mymemory", 0)
+    return ""
+
+def _valid_zh(src_t: str, dst_t: str) -> bool:
+    if not dst_t: return False
+    return is_mostly_chinese(dst_t) or (dst_t.strip() != src_t.strip() and bool(re.search(r"[\u4e00-\u9fff]", dst_t)))
 
 def gtx_translate_single(text: str, session: requests.Session) -> str:
     if not text or is_mostly_chinese(text):
-        return text
+        _TRANS_STATS["skipped_zh"] += 1; return text
     if text in _TRANS_CACHE:
-        return _TRANS_CACHE[text]
-
-    # 主用：Google Translate 免 Key gtx 接口
-    try:
-        r = session.get(
-            "https://translate.googleapis.com/translate_a/single",
-            params={"client": "gtx", "sl": "auto", "tl": "zh-CN", "dt": "t", "q": text},
-            timeout=8,
-        )
-        if r.status_code == 200:
-            data = r.json()
-            if isinstance(data, list) and data and isinstance(data[0], list):
-                translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-                if translated:
-                    _TRANS_CACHE[text] = translated
-                    return translated
-    except Exception:
-        pass
-
-    # 备选：MyMemory 免费接口
-    try:
-        r = session.get(
-            "https://api.mymemory.translated.net/get",
-            params={"q": text[:450], "langpair": "en|zh-CN"},
-            timeout=8,
-        )
-        if r.status_code == 200:
-            translated = (r.json().get("responseData", {}).get("translatedText") or "").strip()
-            if translated and "MYMEMORY WARNING" not in translated.upper():
-                _TRANS_CACHE[text] = translated
-                return translated
-    except Exception:
-        pass
-
+        _TRANS_STATS["cache"] += 1; return _TRANS_CACHE[text]
+    for name, fn in (("gtx", _call_gtx), ("clients5", _call_clients5), ("google_m", _call_google_m), ("mymemory", _call_mymemory)):
+        v = fn(text, session, timeout=8)
+        if _valid_zh(text, v):
+            _TRANS_CACHE[text] = v; _TRANS_STATS[name] += 1; return v
+    _TRANS_STATS["failed"] += 1
     return text
 
-
 def gtx_translate_batch(texts: list[str], session: requests.Session) -> list[str]:
-    """将多段文本用分隔符拼接批量翻译，大幅减少请求次数。"""
-    if not texts:
-        return []
-    need_idx = [i for i, t in enumerate(texts) if t and not is_mostly_chinese(t)]
-    if not need_idx:
-        return texts
-
-    results = list(texts)
+    if not texts: return []
+    res = list(texts); need = []
+    for i, t in enumerate(texts):
+        if not t or is_mostly_chinese(t): _TRANS_STATS["skipped_zh"] += 1
+        elif t in _TRANS_CACHE: res[i] = _TRANS_CACHE[t]; _TRANS_STATS["cache"] += 1
+        else: need.append(i)
+    if not need: return res
     sep = "\n[[[SEP]]]\n"
-    chunk_size = 10
-
-    for start in range(0, len(need_idx), chunk_size):
-        idxs = need_idx[start : start + chunk_size]
+    for st in range(0, len(need), 8):
+        idxs = need[st:st+8]
         joined = sep.join(texts[i] for i in idxs)
-        if len(joined) > 3500:
-            for i in idxs:
-                results[i] = gtx_translate_single(texts[i], session)
-            continue
-
         ok = False
-        try:
-            r = session.get(
-                "https://translate.googleapis.com/translate_a/single",
-                params={"client": "gtx", "sl": "auto", "tl": "zh-CN", "dt": "t", "q": joined},
-                timeout=12,
-            )
-            if r.status_code == 200:
-                data = r.json()
-                full = "".join(part[0] for part in data[0] if part and part[0])
+        if len(joined) <= 2800:
+            for name, fn in (("gtx", _call_gtx), ("clients5", _call_clients5), ("google_m", _call_google_m)):
+                if not _prov_ok(name): continue
+                full = fn(joined, session, timeout=12)
+                if not full: continue
                 parts = re.split(r"\s*\[\[\[SEP\]\]\]\s*", full)
-                if len(parts) == len(idxs):
-                    for i, zh in zip(idxs, parts):
-                        val = zh.strip()
-                        if val:
-                            results[i] = val
-                            _TRANS_CACHE[texts[i]] = val
-                    ok = True
-        except Exception:
-            pass
-
+                if len(parts) == len(idxs) and all(x.strip() for x in parts):
+                    hits = sum(1 for i, x in zip(idxs, parts) if _valid_zh(texts[i], x.strip()))
+                    if hits >= max(1, len(idxs) // 2):
+                        for i, z in zip(idxs, parts):
+                            val = z.strip()
+                            if _valid_zh(texts[i], val): res[i] = val; _TRANS_CACHE[texts[i]] = val; _TRANS_STATS[name] += 1
+                            else: res[i] = gtx_translate_single(texts[i], session)
+                        ok = True; break
         if not ok:
-            # 批量切分失败则逐条降级翻译
-            for i in idxs:
-                results[i] = gtx_translate_single(texts[i], session)
-        time.sleep(0.15)
+            for i in idxs: res[i] = gtx_translate_single(texts[i], session)
+        time.sleep(0.12)
+    return res
 
-    return results
-
+def log_translation_stats(sections: list[dict[str, Any]]) -> None:
+    tot = sum(len(sc.get("items", [])) for sc in sections)
+    zh = sum(1 for sc in sections for it in sc.get("items", []) if re.search(r"[\u4e00-\u9fff]", it.get("title", "")))
+    pct = (zh / tot * 100.0) if tot else 0.0
+    print(f"[INFO] 翻译源统计: gtx={_TRANS_STATS['gtx']} / clients5={_TRANS_STATS['clients5']} / google_m={_TRANS_STATS['google_m']} / mymemory={_TRANS_STATS['mymemory']} / 缓存={_TRANS_STATS['cache']} / 跳过中文={_TRANS_STATS['skipped_zh']} / 失败={_TRANS_STATS['failed']}")
+    print(f"[INFO] 最终标题中文率: {zh}/{tot} ({pct:.1f}%)")
 
 def translate_with_llm(sections: list[dict[str, Any]]) -> bool:
     api_key = os.getenv("LLM_API_KEY", "").strip()
@@ -1223,6 +1265,7 @@ def localize_to_chinese(sections: list[dict[str, Any]]) -> str:
                 item["summary"] = clean_and_trim_summary(item.get("summary", ""), max_len=85)
 
     print(f"[INFO] 免费翻译完成：标题 {len(title_refs)} 条，详情正文 {len(summary_refs)} 条。")
+    log_translation_stats(sections)
     return "全中文直读"
 
 
