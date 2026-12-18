@@ -78,5 +78,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sent_history.json
+          if git diff --cached --quiet; then
+            echo "No staged changes, skipping commit."
+            exit 0
+          fi
           git commit -m "chore: update sent_history.json [skip ci]"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "git push failed (attempt $i/3), retrying..."
+            sleep 3
+          done
+          exit 1
