@@ -264,6 +264,148 @@ def truncate_text(text: str, max_len: int = 240) -> str:
     return cut + ("" if cut.endswith(("。", "！", "？")) else "…")
 
 
+
+_JUNK_SUMMARY_RE = re.compile(
+    r"(点击右侧原文链接|查看详细内容|点击查看详情|查看详情|最新报道|阅读原文了解更多|请点击.*原文|"
+    r"click here to read|read the full article|view full coverage)",
+    flags=re.I,
+)
+
+_LEAD_BOILERPLATE_RE = re.compile(
+    r"^(?:"
+    r"IT之家\s*\d+\s*月\s*\d+\s*日消息[，,：:\s]*(?:(?:当地时间|据[^，,。]{1,12}消息)\s*[\d年月日\s]*[，,：:\s]*)?"
+    r"|据[一-鿿A-Za-z0-9·]{2,14}(?:报道|消息|透露|称)[，,：:\s]*"
+    r"|(?:独家报道|独家|剧透警告|最新消息|快讯|突发|重磅|综合报道)[：:\s]*"
+    r"|(?:新浪科技|腾讯科技|快科技|观察者网|澎湃新闻|第一财经|界面新闻)\s*\d*\s*月?\s*\d*\s*日?(?:消息|讯)[，,：:\s]*"
+    r")+",
+    flags=re.I,
+)
+
+
+def clean_and_trim_summary(text: str, max_len: int = 85) -> str:
+    """清洗新闻套话与占位废话，统一裁剪至 1–2 句精炼摘要（<=85字），无实质内容返回空串。"""
+    s = strip_html(text)
+    if not s:
+        return ""
+    if _JUNK_SUMMARY_RE.search(s):
+        return ""
+    # 连续剥离开头套话
+    for _ in range(3):
+        ns = _LEAD_BOILERPLATE_RE.sub("", s).strip(" ，,：:；;-—")
+        if ns == s:
+            break
+        s = ns
+    if not s or len(s) < 12 or _JUNK_SUMMARY_RE.search(s):
+        return ""
+    if len(s) <= max_len:
+        return s
+
+    # 优先取前 1–2 句，不超过 max_len
+    parts = re.split(r"(?<=[。！？!?])", s)
+    acc = ""
+    for part in parts:
+        part = part.strip()
+        if not part:
+            continue
+        if not acc:
+            if len(part) <= max_len:
+                acc = part
+            else:
+                break
+        elif len(acc) + len(part) <= max_len:
+            acc += part
+        else:
+            break
+    if len(acc) >= 30:
+        return acc
+
+    cut = s[:max_len].rstrip()
+    for sep in ("。", "！", "？", "；", "，", ". ", "! ", "? ", " "):
+        idx = cut.rfind(sep)
+        if idx >= 42:
+            cut = cut[: idx + (1 if sep in ("。", "！", "？") else 0)].rstrip(" ,，;；:：-—")
+            break
+    return cut + ("" if cut.endswith(("。", "！", "？")) else "…")
+
+
+_EN_STOPWORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "has", "have", "had",
+    "are", "was", "were", "will", "would", "could", "should", "about", "after",
+    "over", "into", "onto", "under", "says", "said", "say", "new", "now", "out",
+    "how", "why", "what", "who", "when", "where", "all", "its", "his", "her",
+    "their", "you", "your", "our", "can", "not", "more", "most", "just", "one",
+    "two", "three", "year", "years", "day", "days", "week", "month", "first",
+    "last", "get", "gets", "got", "may", "might", "also", "been", "being",
+    "here", "there", "than", "then", "them", "they", "but", "off", "via",
+    "back", "amid", "as", "on", "in", "at", "to", "of", "by", "is", "it", "be",
+}
+
+
+def _title_tokens(title: str) -> tuple[set[str], set[str], set[str]]:
+    """返回 (英文实词集合, 中文二元组集合, 书名号作品名集合)。"""
+    t = (title or "").lower()
+    en_words = {
+        w for w in re.findall(r"[a-z0-9]{3,}", t)
+        if w not in _EN_STOPWORDS
+    }
+    cjk_chars = "".join(re.findall(r"[一-鿿]+", title or ""))
+    cjk_bigrams = {cjk_chars[i : i + 2] for i in range(max(0, len(cjk_chars) - 1))}
+    quotes = {
+        q.strip()
+        for q in re.findall(r"《([^》]{3,20})》", title or "")
+        if q.strip()
+    }
+    return en_words, cjk_bigrams, quotes
+
+
+def titles_are_similar(title_a: str, title_b: str) -> bool:
+    """判断两条标题是否报道同一事件（支持英文原标题与中文译题）。"""
+    en_a, zh_a, q_a = _title_tokens(title_a)
+    en_b, zh_b, q_b = _title_tokens(title_b)
+
+    # 共享书名号中的核心作品名（例如《复仇者联盟：世界末日》）
+    if q_a and q_b:
+        if q_a & q_b:
+            return True
+        for qa in q_a:
+            for qb in q_b:
+                if len(qa) >= 4 and len(qb) >= 4 and (qa in qb or qb in qa):
+                    return True
+
+    # 英文词重叠（Jaccard 或 >=3 个实词重叠）
+    if en_a and en_b:
+        inter = en_a & en_b
+        union = en_a | en_b
+        jac = len(inter) / len(union) if union else 0.0
+        min_len = min(len(en_a), len(en_b))
+        if jac >= 0.40:
+            return True
+        if len(inter) >= 3 and len(inter) / max(1, min_len) >= 0.50:
+            return True
+
+    # 中文二元组重叠（解决“克里米亚大桥”“杜特尔特”等跨源重复）
+    if zh_a and zh_b:
+        inter_z = zh_a & zh_b
+        union_z = zh_a | zh_b
+        jac_z = len(inter_z) / len(union_z) if union_z else 0.0
+        min_z = min(len(zh_a), len(zh_b))
+        if jac_z >= 0.36:
+            return True
+        if len(inter_z) >= 4 and len(inter_z) / max(1, min_z) >= 0.42:
+            return True
+        if len(inter_z) >= 6 and len(inter_z) / max(1, min_z) >= 0.35:
+            return True
+
+    return False
+
+
+def _is_similar_to_any(title: str, existing_titles: list[str]) -> bool:
+    for ex in existing_titles:
+        if titles_are_similar(title, ex):
+            return True
+    return False
+
+
 def extract_image_url(entry: Any, raw_summary: str) -> str:
     """尽量从 media:thumbnail / media:content / enclosure / 正文首图提取 HTTPS 缩略图。"""
     candidates: list[str] = []
@@ -499,6 +641,7 @@ def pick_balanced(
     tech_mode: bool = False,
     hw_cap: int | None = None,
     hw_used_ref: list[int] | None = None,
+    seen_titles: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     if tech_mode:
         for item in candidates:
@@ -535,19 +678,28 @@ def pick_balanced(
             return True
         return hw_used_ref[0] < hw_cap
 
+    def _is_dup_event(item: dict[str, Any]) -> bool:
+        if seen_titles is None:
+            return False
+        return _is_similar_to_any(item["title"], seen_titles)
+
     def _mark_taken(item: dict[str, Any]) -> None:
         selected.append(item)
         seen_fps.add(item["fp"])
         seen_urls.add(item["url"])
+        if seen_titles is not None:
+            seen_titles.append(item["title"])
         per_source[item["source"]] = per_source.get(item["source"], 0) + 1
         if tech_mode and hw_used_ref is not None and item.get("tech_tag") == "hardware":
             hw_used_ref[0] += 1
 
-    # 第一轮：同时满足来源限额与硬件上限
+    # 第一轮：同时满足来源限额、事件去重与硬件上限
     for item in sorted_items:
         if len(selected) >= target:
             break
         if item["fp"] in seen_fps or item["url"] in seen_urls:
+            continue
+        if _is_dup_event(item):
             continue
         if per_source.get(item["source"], 0) >= max_per_source:
             continue
@@ -555,23 +707,27 @@ def pick_balanced(
             continue
         _mark_taken(item)
 
-    # 第二轮：放宽来源限额，但仍严守硬件 <= 20% 上限
+    # 第二轮：放宽来源限额，仍严守事件去重与硬件 <= 20% 上限
     if len(selected) < target:
         for item in sorted_items:
             if len(selected) >= target:
                 break
             if item["fp"] in seen_fps or item["url"] in seen_urls:
+                continue
+            if _is_dup_event(item):
                 continue
             if not _can_take_hw(item):
                 continue
             _mark_taken(item)
 
-    # 兜底第三轮：若非硬件候选实在不足，才用硬件补足，避免开天窗
+    # 兜底第三轮：若候选实在不足，才允许硬件补足（仍尽量跳过明显重复事件）
     if len(selected) < target:
         for item in sorted_items:
             if len(selected) >= target:
                 break
             if item["fp"] in seen_fps or item["url"] in seen_urls:
+                continue
+            if _is_dup_event(item):
                 continue
             _mark_taken(item)
 
@@ -615,17 +771,20 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
         is_tech = sec["key"] == "tech_ai"
         hw_top_ref = [0]
         hw_top_cap = TECH_HW_MAX_TOP10 if is_tech else None
+        sec_seen_titles: list[str] = []
 
-        # 为 TOP 10 优先挑带图且正文充实的条目（维持 8:2 比例：8 外 + 2 内；科技板块 AI/软件优先、硬件 <= 2）
+        # 为 TOP 10 优先挑带图且正文充实的条目（维持 8:2 比例：8 外 + 2 内；科技板块 AI/软件优先、硬件 <= 2；同刊事件去重）
         top_intl = pick_balanced(
             intl_pool, 8, seen_fps, seen_urls,
             max_per_source=3, prefer_rich=True,
             tech_mode=is_tech, hw_cap=hw_top_cap, hw_used_ref=hw_top_ref,
+            seen_titles=sec_seen_titles,
         )
         top_dom = pick_balanced(
             dom_pool, 2, seen_fps, seen_urls,
             max_per_source=2, prefer_rich=True,
             tech_mode=is_tech, hw_cap=hw_top_cap, hw_used_ref=hw_top_ref,
+            seen_titles=sec_seen_titles,
         )
         top_items = top_intl + top_dom
 
@@ -640,10 +799,11 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
                 tech_mode=is_tech,
                 hw_cap=hw_top_cap,
                 hw_used_ref=hw_top_ref,
+                seen_titles=sec_seen_titles,
             )
             top_items.extend(extra_top)
 
-        # 剩余 20 条（11–30）：科技板块 AI/软件优先、总硬件 <= 6（20%）
+        # 剩余 20 条（11–30）：科技板块 AI/软件优先、总硬件 <= 6（20%），且不与 Top 10 重复同一事件
         hw_total_ref = [hw_top_ref[0]]
         hw_total_cap = TECH_HW_MAX_TOTAL if is_tech else None
         rem_intl_target = max(0, sec["intl_target"] - sum(1 for x in top_items if x["region"] == "intl"))
@@ -651,10 +811,12 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
         rest_intl = pick_balanced(
             intl_pool, rem_intl_target, seen_fps, seen_urls,
             max_per_source=5, tech_mode=is_tech, hw_cap=hw_total_cap, hw_used_ref=hw_total_ref,
+            seen_titles=sec_seen_titles,
         )
         rest_dom = pick_balanced(
             dom_pool, rem_dom_target, seen_fps, seen_urls,
             max_per_source=5, tech_mode=is_tech, hw_cap=hw_total_cap, hw_used_ref=hw_total_ref,
+            seen_titles=sec_seen_titles,
         )
         rest_items = rest_intl + rest_dom
 
@@ -664,6 +826,7 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
             extra = pick_balanced(
                 intl_pool + dom_pool, shortage, seen_fps, seen_urls,
                 max_per_source=10, tech_mode=is_tech, hw_cap=hw_total_cap, hw_used_ref=hw_total_ref,
+                seen_titles=sec_seen_titles,
             )
             combined.extend(extra)
 
@@ -828,7 +991,7 @@ def translate_with_llm(sections: list[dict[str, Any]]) -> bool:
             prompt_detail = (
                 "你是专业中文新闻编辑。请把以下新闻整理成自然流畅的简体中文：\n"
                 "1. title_zh：简洁有热搜感的新闻中文标题（18–32字）；\n"
-                "2. summary_zh：2–3 句完整可读的中文正文要点（60–130字），保留关键事实和数据；\n"
+                "2. summary_zh：1–2 句精炼中文摘要（55–85字），保留关键事实和数据，禁止“点击查看详情”等废话；\n"
                 "3. 严格返回 JSON 对象：{\"items\": [{\"id\": 0, \"title_zh\": \"...\", \"summary_zh\": \"...\"}]}。\n\n"
                 f"{json.dumps(payload_detail, ensure_ascii=False)}"
             )
@@ -851,7 +1014,7 @@ def translate_with_llm(sections: list[dict[str, Any]]) -> bool:
                     if obj.get("title_zh"):
                         detail[i]["title"] = str(obj["title_zh"]).strip()
                     if obj.get("summary_zh"):
-                        detail[i]["summary"] = str(obj["summary_zh"]).strip()
+                        detail[i]["summary"] = clean_and_trim_summary(str(obj["summary_zh"]), max_len=85)
 
             # 11–30：只翻译标题
             quick = items[DETAIL_LIMIT:]
@@ -911,13 +1074,13 @@ def localize_to_chinese(sections: list[dict[str, Any]]) -> str:
 
     translated_summaries = gtx_translate_batch([s for _, s in summary_refs], session)
     for (item, _), zh in zip(summary_refs, translated_summaries):
-        item["summary"] = zh
+        item["summary"] = clean_and_trim_summary(zh, max_len=85)
 
     # 兜底：若 TOP 1–10 正文为空，给简短可读中文提示
     for sec in sections:
         for item in sec["items"][:DETAIL_LIMIT]:
             if not item["summary"]:
-                item["summary"] = f"来源 {item['source']} 最新报道，点击右侧原文链接查看详细内容。"
+                item["summary"] = clean_and_trim_summary(item.get("summary", ""), max_len=85)
 
     print(f"[INFO] 免费翻译完成：标题 {len(title_refs)} 条，详情正文 {len(summary_refs)} 条。")
     return "全中文直读"
@@ -946,6 +1109,31 @@ def _rank_color(rank: int) -> str:
     return "#9CA3AF"
 
 
+def dedup_sections_post_translation(sections: list[dict[str, Any]]) -> int:
+    """翻译后第二阶段同刊事件去重：防止英文/中文不同措辞撞车。"""
+    removed = 0
+    seen_titles: list[str] = []
+    for sec in sections:
+        kept: list[dict[str, Any]] = []
+        for item in sec["items"]:
+            title = (item.get("title") or "").strip()
+            if title and _is_similar_to_any(title, seen_titles):
+                removed += 1
+                continue
+            if title:
+                seen_titles.append(title)
+            kept.append(item)
+        sec["items"] = kept
+    return removed
+
+
+def _prevent_auto_link(text: str) -> str:
+    """在日期/时间数字与分隔符间插入零宽字符，防止 QQ 邮箱自动识别为蓝色超链接。"""
+    zwsp = "\u200b"
+    out = text.replace("-", f"-{zwsp}").replace("/", f"/{zwsp}").replace(":", f":{zwsp}")
+    return re.sub(r"(?<=\d)(?=\d)", zwsp, out)
+
+
 def render_html(
     sections: list[dict[str, Any]],
     edition: dict[str, str],
@@ -963,6 +1151,9 @@ def render_html(
         for sec in sections
     )
 
+    safe_date = html.escape(_prevent_auto_link(f"{edition['date_str']} {edition['time_str']}"))
+    safe_next = html.escape(_prevent_auto_link(edition["next_edition"]))
+
     section_blocks: list[str] = []
     for s_idx, sec in enumerate(sections):
         items = sec["items"]
@@ -974,13 +1165,11 @@ def render_html(
         top_border = "border-top:6px solid #F2F3F5;" if s_idx > 0 else ""
 
         rows: list[str] = []
-
-        # 品类细色标横条
         rows.append(
-            f"""<tr><td style="padding:7px 14px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">共 {len(items)} 条 · 前{len(detail_items)}详解 · {DETAIL_LIMIT + 1}–{len(items)}速览</td></tr></table></td></tr>"""
+            f"""<tr><td style="padding:7px 12px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">共 {len(items)} 条 · 前{len(detail_items)}详解 · {DETAIL_LIMIT + 1}–{len(items)}折叠速览</td></tr></table></td></tr>"""
         )
 
-        # TOP 1–10 精选详情区
+        # TOP 1–10 手机端上下两段排版
         for rank, item in enumerate(detail_items, start=1):
             is_intl = item["region"] == "intl"
             r_label = "外" if is_intl else "内"
@@ -988,7 +1177,7 @@ def render_html(
             r_color = "#3730A3" if is_intl else "#065F46"
 
             safe_title = html.escape(item["title"])
-            safe_summary = html.escape(item["summary"])
+            safe_summary = html.escape(clean_and_trim_summary(item.get("summary", ""), max_len=85))
             safe_source = html.escape(item["source"])
             safe_url = html.escape(item["url"], quote=True)
             img_url = item.get("img", "")
@@ -997,22 +1186,38 @@ def render_html(
             r_weight = "900" if rank <= 3 else "800"
             r_size = "15px" if rank <= 3 else "13.5px"
             heat = _heat_badge(rank)
-            pad_right = "padding-right:10px;" if img_url else ""
 
-            img_td = ""
+            summary_html = (
+                f'<div style="font-size:12.5px;line-height:1.5;color:#4B5563;margin:0 0 3px 0;">{safe_summary}</div>'
+                if safe_summary
+                else ""
+            )
+            meta_html = (
+                f'<div style="font-size:11px;color:#9CA3AF;line-height:1.3;">'
+                f'{safe_source} · <a href="{safe_url}" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:600;">原文 &rarr;</a>'
+                f'</div>'
+            )
+
             if img_url:
                 safe_img = html.escape(img_url, quote=True)
-                img_td = f'<td width="92" valign="top" style="width:92px;padding-top:2px;"><img src="{safe_img}" width="92" height="62" alt="" style="display:block;width:92px;height:62px;object-fit:cover;border-radius:6px;border:1px solid #E5E7EB;"></td>'
+                second_row = (
+                    f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;margin-top:4px;">'
+                    f'<tr><td valign="top" style="padding-right:10px;">{summary_html}{meta_html}</td>'
+                    f'<td width="92" valign="top" style="width:92px;padding-top:1px;">'
+                    f'<a href="{safe_url}" target="_blank" style="text-decoration:none;display:block;">'
+                    f'<img src="{safe_img}" width="92" height="58" alt="" style="display:block;width:92px;height:58px;object-fit:cover;border-radius:6px;border:1px solid #E5E7EB;">'
+                    f'</a></td></tr></table>'
+                )
+            else:
+                second_row = f'<div style="margin-top:4px;">{summary_html}{meta_html}</div>'
 
             rows.append(
-                f"""<tr><td style="padding:9px 14px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td width="22" valign="top" style="width:22px;padding-top:1px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};line-height:1.3;">{rank}</td><td valign="top" style="padding-left:4px;{pad_right}"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0 0 3px 0;"><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span></div><div style="font-size:12.5px;line-height:1.55;color:#4B5563;margin:0 0 3px 0;">{safe_summary}</div><div style="font-size:11px;color:#9CA3AF;">{safe_source} · <a href="{safe_url}" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:600;">原文 &rarr;</a></div></td>{img_td}</tr></table></td></tr>"""
+                f"""<tr><td style="padding:9px 12px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0;"><span style="display:inline-block;min-width:18px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};margin-right:3px;">{rank}</span><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;font-weight:700;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span></div>{second_row}</td></tr>"""
             )
 
-        # 11–30 超紧凑单行热搜速览榜（无图、无多行正文）
+        # 11–30 默认收起的 <details> 超紧凑速览榜
         if quick_items:
-            rows.append(
-                f"""<tr><td style="padding:5px 14px;background-color:#F9FAFB;border-bottom:1px solid #EEF0F3;font-size:10.5px;font-weight:700;color:#6B7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">热搜速览榜（{DETAIL_LIMIT + 1}–{len(items)}）</td></tr>"""
-            )
+            q_rows: list[str] = []
             for rank, item in enumerate(quick_items, start=DETAIL_LIMIT + 1):
                 is_intl = item["region"] == "intl"
                 r_label = "外" if is_intl else "内"
@@ -1021,34 +1226,36 @@ def render_html(
                 safe_title = html.escape(item["title"])
                 safe_source = html.escape(item["source"][:12])
                 safe_url = html.escape(item["url"], quote=True)
-
-                rows.append(
-                    f"""<tr><td style="padding:5px 14px;border-bottom:1px solid #F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td width="22" valign="middle" style="width:22px;font-size:11.5px;font-weight:700;color:#9CA3AF;">{rank}</td><td valign="middle" style="padding:0 6px 0 3px;font-size:12.5px;line-height:1.38;"><a href="{safe_url}" target="_blank" style="color:#1F2937;text-decoration:none;font-weight:600;">{safe_title}</a><span style="display:inline-block;padding:0 3px;margin-left:4px;background-color:{r_bg};color:{r_color};border-radius:2px;font-size:9.5px;font-weight:600;line-height:14px;">{r_label}</span></td><td width="76" align="right" valign="middle" style="width:76px;font-size:10.5px;color:#9CA3AF;white-space:nowrap;overflow:hidden;"><a href="{safe_url}" target="_blank" style="color:#6B7280;text-decoration:none;">{safe_source}</a></td></tr></table></td></tr>"""
+                q_rows.append(
+                    f"""<tr><td style="padding:4px 12px;border-bottom:1px solid #F3F4F6;font-size:12px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td width="20" valign="middle" style="width:20px;font-size:11px;font-weight:700;color:#9CA3AF;">{rank}</td><td valign="middle" style="padding:0 6px 0 2px;font-size:12px;line-height:1.35;"><a href="{safe_url}" target="_blank" style="color:#1F2937;text-decoration:none;font-weight:600;">{safe_title}</a><span style="display:inline-block;padding:0 3px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:2px;font-size:9.5px;font-weight:600;line-height:13px;">{r_label}</span></td><td width="72" align="right" valign="middle" style="width:72px;font-size:10px;color:#9CA3AF;white-space:nowrap;overflow:hidden;"><a href="{safe_url}" target="_blank" style="color:#6B7280;text-decoration:none;">{safe_source}</a></td></tr></table></td></tr>"""
                 )
+            rows.append(
+                f"""<tr><td style="padding:0;background-color:#FAFAFA;border-bottom:1px solid #EEF0F3;"><details style="margin:0;padding:0;"><summary style="padding:6px 12px;font-size:11.5px;font-weight:700;color:#4B5563;background-color:#F9FAFB;cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">&#9656; 展开热搜速览榜（{DETAIL_LIMIT + 1}–{len(items)}）· 共 {len(quick_items)} 条</summary><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#FFFFFF;">{"".join(q_rows)}</table></details></td></tr>"""
+            )
 
         section_blocks.append("".join(rows))
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>{html.escape(edition['subject'])}</title></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="format-detection" content="date=no,telephone=no,address=no,email=no"><title>{html.escape(edition['subject'])}</title></head>
 <body style="margin:0;padding:0;background-color:#F2F3F5;-webkit-font-smoothing:antialiased;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#F2F3F5;">
 <tr><td align="center" style="padding:10px 8px 24px 8px;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;border-collapse:collapse;background-color:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;">
-<tr><td style="padding:12px 14px;background-color:#18181B;background-image:linear-gradient(90deg,#18181B 0%,#27272A 65%,#7C2D12 100%);border-bottom:3px solid #FF5500;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;border-collapse:collapse;background-color:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:10px;overflow:hidden;">
+<tr><td style="padding:12px 12px 10px 12px;background-color:#FFFFFF;border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">
 <tr>
-<td align="left" valign="middle"><span style="display:inline-block;padding:1px 6px;margin-right:6px;background-color:#FF5500;color:#FFFFFF;border-radius:3px;font-size:11px;font-weight:800;vertical-align:middle;">热榜</span><span style="font-size:17px;font-weight:800;color:#FFFFFF;vertical-align:middle;">每日新闻简报</span><span style="font-size:12px;color:#FDBA74;font-weight:600;margin-left:5px;vertical-align:middle;">{html.escape(edition['slot'])}</span></td>
-<td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:rgba(255,255,255,0.14);color:#F3F4F6;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">外{intl_pct}%:内{dom_pct}%</span></td>
+<td align="left" valign="middle"><span style="display:inline-block;padding:1px 6px;margin-right:6px;background-color:#FF5500;color:#FFFFFF;border-radius:3px;font-size:11px;font-weight:800;vertical-align:middle;">热榜</span><span style="font-size:17px;font-weight:800;color:#111827;vertical-align:middle;">每日新闻简报</span><span style="font-size:12px;color:#EA580C;font-weight:700;margin-left:5px;vertical-align:middle;">{html.escape(edition['slot'])}</span></td>
+<td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:#F3F4F6;color:#374151;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">外{intl_pct}%:内{dom_pct}%</span></td>
 </tr>
 </table>
-<div style="margin:5px 0 0 0;font-size:11.5px;color:#D4D4D8;line-height:1.4;">{html.escape(edition['date_str'])} {html.escape(edition['time_str'])} 北京时间 · 共 {total_count} 条（国外 {intl_count} · 国内 {dom_count}）</div>
+<div style="margin:5px 0 0 0;font-size:11.5px;color:#6B7280;line-height:1.4;">{safe_date} 北京时间 · 共 {total_count} 条（国外 {intl_count} · 国内 {dom_count}）</div>
 </td></tr>
-<tr><td style="padding:7px 14px;background-color:#FFF7ED;border-bottom:1px solid #FFEDD5;font-size:11px;color:#9A3412;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">{nav_pills}</td></tr>
+<tr><td style="padding:7px 12px;background-color:#FFF7ED;border-bottom:1px solid #FFEDD5;font-size:11px;color:#9A3412;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">{nav_pills}</td></tr>
 {"".join(section_blocks)}
-<tr><td style="padding:12px 14px;background-color:#FAFAFA;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
-<div style="font-size:12px;color:#374151;font-weight:600;margin:0 0 3px 0;">下期推送时间：{html.escape(edition['next_edition'])}（北京时间）</div>
-<div style="font-size:10.5px;color:#9CA3AF;margin:0;">微博热搜分层直读版 · 前10带图详解 + 11–30单行速览 · 7天自动去重</div>
+<tr><td style="padding:12px 12px;background-color:#FAFAFA;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="font-size:12px;color:#374151;font-weight:600;margin:0 0 3px 0;">下期推送时间：{safe_next}（北京时间）</div>
+<div style="font-size:10.5px;color:#9CA3AF;margin:0;">微博热搜分层直读版 · 手机端上下两段卡片 + 11–30折叠速览 · 双阶段同刊去重</div>
 </td></tr>
 </table>
 </td></tr>
@@ -1096,6 +1303,7 @@ def main() -> int:
 
     sections = collect_news(history_entries)
     all_items = [item for sec in sections for item in sec["items"]]
+    pre_dedup_total = len(all_items)
 
     for sec in sections:
         it_cnt = len(sec["items"])
@@ -1116,6 +1324,10 @@ def main() -> int:
         return 0
 
     mode_label = localize_to_chinese(sections)
+    post_removed = dedup_sections_post_translation(sections)
+    print(f"[INFO] 翻译后第二阶段同刊去重移除: {post_removed} 条")
+    all_items = [item for sec in sections for item in sec["items"]]
+    print(f"[INFO] 最终入刊合计: {len(all_items)} 条（翻译前 {pre_dedup_total} 条，译后去重 {post_removed} 条）")
     html_body = render_html(sections, edition, mode_label)
     print(f"[INFO] 渲染完成，HTML 大小: {len(html_body.encode('utf-8')) / 1024:.1f} KB")
 
