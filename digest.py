@@ -53,11 +53,48 @@ USER_AGENT = (
 
 DEFAULT_QQ_EMAIL = "762195407@qq.com"
 
-# 扩充后的三大板块稳定 RSS 源（每板块目标 TOP 30：国外 24 / 国内 6 ≈ 8 : 2）
+# 四大板块稳定 RSS 源（每板块目标 TOP 30：国外 24 / 国内 6 ≈ 8 : 2）
 SECTIONS_CONFIG: list[dict[str, Any]] = [
     {
-        "key": "tech_ai",
-        "title": "科技与 AI",
+        "key": "ai_focus",
+        "title": "AI 焦点",
+        "accent": "#6366F1",
+        "accent_bg": "#EEF2FF",
+        "title_color": "#312E81",
+        "meta_color": "#4338CA",
+        "intl_target": 24,
+        "domestic_target": 6,
+        "intl_feeds": [
+            (
+                "Google News AI",
+                "https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Gemini+OR+Claude+OR+LLM+OR+DeepSeek)+when:2d&hl=en-US&gl=US&ceid=US:en",
+            ),
+            (
+                "Google News AI Agent",
+                "https://news.google.com/rss/search?q=(AI+agent+OR+MCP+OR+coding+agent+OR+Cursor+OR+LangChain+OR+Windsurf)+when:2d&hl=en-US&gl=US&ceid=US:en",
+            ),
+            (
+                "Google News 开源AI",
+                "https://news.google.com/rss/search?q=(Hugging+Face+OR+Llama+OR+Qwen+OR+Mistral+OR+AI+startup+funding+OR+reasoning+model)+when:2d&hl=en-US&gl=US&ceid=US:en",
+            ),
+            ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
+            ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+            ("MIT Tech Review", "https://www.technologyreview.com/feed/"),
+        ],
+        "domestic_feeds": [
+            (
+                "Google News 中文AI",
+                "https://news.google.com/rss/search?q=(人工智能+OR+大模型+OR+DeepSeek+OR+通义+OR+豆包+OR+智谱+OR+Kimi)+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            ),
+            (
+                "Google News 中文Agent",
+                "https://news.google.com/rss/search?q=(AI+Agent+OR+智能体+OR+MCP+OR+编程助手+OR+开源模型+OR+AI应用)+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            ),
+        ],
+    },
+    {
+        "key": "tech_info",
+        "title": "科技资讯",
         "accent": "#2563EB",
         "accent_bg": "#EFF6FF",
         "title_color": "#1E3A8A",
@@ -70,16 +107,7 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
             ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
             ("Wired", "https://www.wired.com/feed/rss"),
             ("Engadget", "https://www.engadget.com/rss.xml"),
-            ("MIT Tech Review", "https://www.technologyreview.com/feed/"),
             ("Hacker News", "https://hnrss.org/frontpage?count=30"),
-            (
-                "Google News AI",
-                "https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Gemini+OR+Claude+OR+LLM+OR+DeepSeek)+when:2d&hl=en-US&gl=US&ceid=US:en",
-            ),
-            (
-                "Google News AI Agent",
-                "https://news.google.com/rss/search?q=(AI+agent+OR+MCP+OR+coding+agent+OR+Cursor+OR+open-source+AI+OR+LangChain)+when:2d&hl=en-US&gl=US&ceid=US:en",
-            ),
             (
                 "Google News 科技",
                 "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
@@ -200,7 +228,7 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
         "date_str": f"{date_str} {weekday}",
         "time_str": time_str,
         "next_edition": next_edition,
-        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} 全球三大品类 TOP 30",
+        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI焦点·科技·政治·娱乐 TOP 30",
     }
 
 
@@ -738,6 +766,7 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
     seen_fps = set(history_entries.keys())
     seen_urls: set[str] = set()
     sections_result: list[dict[str, Any]] = []
+    cross_ai_tech_titles: list[str] = []
 
     # 一次性并发抓取所有 feed
     tasks: list[tuple[str, str, str, str]] = []
@@ -768,10 +797,34 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
         dom_pool = pools[sec["key"]]["domestic"]
         total_target = sec["intl_target"] + sec["domestic_target"]
 
-        is_tech = sec["key"] == "tech_ai"
+        is_ai = sec["key"] == "ai_focus"
+        is_tech = sec["key"] == "tech_info"
+        if is_ai:
+            # 将 tech_info 池中强相关的 AI 条目也共享到 AI 焦点候选池（取用后会通过全局去重避免重复出现在科技资讯）
+            tech_intl_ai = [x for x in pools["tech_info"]["intl"] if classify_tech_item(x)[0] == "ai_sw"]
+            tech_dom_ai = [x for x in pools["tech_info"]["domestic"] if classify_tech_item(x)[0] == "ai_sw"]
+            intl_pool = intl_pool + tech_intl_ai
+            dom_pool = dom_pool + tech_dom_ai
+            for x in intl_pool + dom_pool:
+                tag, score = classify_tech_item(x)
+                x["tech_tag"] = tag
+                x["tech_score"] = score
+        elif is_tech:
+            # 科技资讯优先非 AI 焦点条目（软件工程/开发工具/云与安全/大厂动态），避免与 AI 焦点撞题
+            for x in intl_pool + dom_pool:
+                if "tech_tag" not in x:
+                    tag, score = classify_tech_item(x)
+                    x["tech_tag"] = tag
+                    x["tech_score"] = score
+            non_ai_intl = [x for x in intl_pool if x.get("tech_tag") != "ai_sw"]
+            non_ai_dom = [x for x in dom_pool if x.get("tech_tag") != "ai_sw"]
+            if len(non_ai_intl) >= 24:
+                intl_pool = non_ai_intl
+            if len(non_ai_dom) >= 6:
+                dom_pool = non_ai_dom
         hw_top_ref = [0]
         hw_top_cap = TECH_HW_MAX_TOP10 if is_tech else None
-        sec_seen_titles: list[str] = []
+        sec_seen_titles = cross_ai_tech_titles if (is_ai or is_tech) else []
 
         # 为 TOP 10 优先挑带图且正文充实的条目（维持 8:2 比例：8 外 + 2 内；科技板块 AI/软件优先、硬件 <= 2；同刊事件去重）
         top_intl = pick_balanced(
@@ -1286,7 +1339,7 @@ def send_email(subject: str, html_body: str, qq_email: str, smtp_code: str, to_e
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="抓取三大品类 TOP 30 新闻并通过 QQ 邮箱发送微博热搜风 HTML 简报")
+    parser = argparse.ArgumentParser(description="抓取四大品类（AI焦点/科技资讯/国际政治/娱乐八卦）TOP 30 新闻并通过 QQ 邮箱发送微博热搜风 HTML 简报")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -1311,12 +1364,12 @@ def main() -> int:
         dm_cnt = it_cnt - in_cnt
         img_cnt = sum(1 for x in sec["items"][:DETAIL_LIMIT] if x["img"])
         extra_info = ""
-        if sec["key"] == "tech_ai":
+        if sec["key"] in ("ai_focus", "tech_info"):
             ai_cnt = sum(1 for x in sec["items"] if x.get("tech_tag") == "ai_sw")
             hw_cnt = sum(1 for x in sec["items"] if x.get("tech_tag") == "hardware")
             gen_cnt = it_cnt - ai_cnt - hw_cnt
             hw_top_cnt = sum(1 for x in sec["items"][:DETAIL_LIMIT] if x.get("tech_tag") == "hardware")
-            extra_info = f"，AI/软件 {ai_cnt} / 通用 {gen_cnt} / 硬件 {hw_cnt}（Top10 硬件 {hw_top_cnt}）"
+            extra_info = f"，AI {ai_cnt} / 通用软件 {gen_cnt} / 硬件 {hw_cnt}（Top10 硬件 {hw_top_cnt}）"
         print(f"[INFO] 板块 [{sec['title']}]: {it_cnt} 条（外 {in_cnt} / 内 {dm_cnt}，Top10 有图 {img_cnt} 条{extra_info}）")
 
     if not all_items:
