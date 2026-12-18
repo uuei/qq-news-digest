@@ -1,8 +1,620 @@
 {
   "version": 2,
   "retention_days": 7,
-  "updated_at": "2026-12-18T21:08:39+08:00",
+  "updated_at": "2026-12-18T23:47:38+08:00",
   "entries": {
+    "3efe5e010a9133aad36c9f2f": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Android 18 Beta 2 准备了新的 Pixel HiLight 功能、用于忘记 PIN 码的工具等"
+    },
+    "c5703bc323713b0cc0404024": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Capcom 更新《Mega Man: Dual Override Switch 2》包装盒艺术图并附有游戏钥匙卡通知"
+    },
+    "307dcb0c21e1c5575eba591a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "新款 Galaxy S27 Ultra 泄密显示 4.56 毫米摄像头凸块覆盖了手机宽度的 91%"
+    },
+    "0f3c940b0cca8a6686ac8c9a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "openai/插件：OpenAI 插件"
+    },
+    "757db763452749c307831c91": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "mattpocock/技能：真正工程师的技能。直接来自我的 .agents 目录。"
+    },
+    "744fa238915852fdfb864236": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "google-gemini/gemini-skills：Gemini API、SDK 和模型/代理交互的技能"
+    },
+    "17285d0ea0c4b19fbbad664c": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。"
+    },
+    "2be46195bb5fad73c2866adf": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Leonxlnx/cinetic：由您的编码代理指导，通过代码进行电影发射影片和动作设计。"
+    },
+    "d4e2d3e40fb308bca332ed51": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "php/php-src：PHP 解释器"
+    },
+    "aa212b6212efb5624cd7bbab": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "unitycatalog/unitycatalog：数据和人工智能的开放式多模式目录"
+    },
+    "666be50c89ee02f720ca45ab": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "fastrepl/anarlog：用于私人会议的开源、本地优先的 AI 记事本。无机器人、本地 SQLite、BYOK 和原生 Rust/GPUI 替代格兰诺拉麦片。"
+    },
+    "6baa9d01c4e48d8cdd1c9254": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "vllm-project/vllm-ascend：华为 Ascend 上 vLLM 社区维护的硬件插件"
+    },
+    "29865dbfb12373d19ef73b7a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "NVIDIA/Physicsnemo：PhysicsNeMo 是一个开源框架，用于研究、实施、训练和部署最先进的物理 AI 模型"
+    },
+    "7d1a64100f6e45d184bf9b4a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "shanraisshan/claude-code-best-practice：从氛围编码到代理工程 - 实践使克劳德变得完美"
+    },
+    "db657bc9ba448345e49544e3": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "aquasecurity/trivy：查找容器、Kubernetes、代码存储库、云等中的漏洞、错误配置、秘密、SBOM"
+    },
+    "b9c90e3a8fc83597ecc57b79": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "obra/superpowers：有效的代理技能框架和软件开发方法。"
+    },
+    "1357dd760e1af05c3ee0519f": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "OpenAI 的 Skydive 来了，Joanna Stern 谈雅普年：机器之神"
+    },
+    "3c83e0e021d9efcb60cba815": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Hugging Face 黑客事件后 OpenAI 研究人员没有被告知什么"
+    },
+    "cca7c165b4958a7d2ae62935": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "联合离散扩散"
+    },
+    "15fff0e8db6d7dce835790fa": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "PhyState：从 RGB 到基于物理的 4D 潜在世界模型"
+    },
+    "265f67ad4399f5fbc69ba30a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "路径：大卫·法根鲍姆如何从罕见疾病中拯救自己的生命"
+    },
+    "ab3a5392bfefdcec67ff69c3": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "GTA 6 是完美关系的试金石"
+    },
+    "7fe69e13728266bc69886243": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "据称 iPhone 18 假人没有摄像头凸起"
+    },
+    "2b5a20f917628b0c1b50a08e": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "walidboulanouar/freefall：OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。"
+    },
+    "c0e4ee7bc67225723bebff07": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "007第一道曙光即将推出续集"
+    },
+    "fdb50f71a891ed0495f2bfc0": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Silksong 的首个资料片感觉像是一场盛大的海盗冒险"
+    },
+    "97157c526db9fd6ad1c3052f": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "下载：改变好莱坞的长寿叙事"
+    },
+    "06161dac18edd6c4eae5737a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Anthropic 希望科学家测试克劳德的数千项生物学“发现”"
+    },
+    "91d0a4eff9b78b0b60a2c94f": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "人工智能代理可以获得您的许可并仍然取消预订"
+    },
+    "bf98107967bc1eacad90a510": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Anthropic 联合创始人 Daniela Amodei 现在是美国最富有的白手起家的女性"
+    },
+    "454955277927a20a35543f42": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "开放权重人工智能瞄准可观测代理成本"
+    },
+    "8bba1328099f5c49034783ce": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "2027 年最佳人工智能代理身份和非人类身份平台"
+    },
+    "274342d7c53c67278208332c": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Libjpeg-Turbo 的未来"
+    },
+    "4b3f5a20b8105aa6627f3c1c": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "可折叠手机终于在 2026 年成为主流"
+    },
+    "4aa6f9a3b07619a0c3d6eb7d": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "一分钟内撤销 AI 代理访问权限的 7 种方法"
+    },
+    "732f8fc9012bdadec7990eaf": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "美国人工智能领先地位是以美元计算的，而不是以人工智能投入使用的数量计算的"
+    },
+    "e364bc61430ddbe686f2c4b1": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "OpenAI 发布新 GPT-6.3 Astra AI 模型以推动年终收入增长"
+    },
+    "6147afdbe95a3071d0b8af05": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "像雇用员工一样雇用人工智能代理"
+    },
+    "08fabe12453482bd46089cc9": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "AT 思考在人工智能代理接触客户工作之前要测试什么"
+    },
+    "f2e44cc7d07db86ccba5ffaa": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "您的人工智能代理在竞价过程中花了多长时间？"
+    },
+    "5badfec9bbafca86e06aab80": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "CapitalG 的 Mo Jomaa 表示，他最自豪的是在领导对 OpenRouter 的 1.13 亿美元投资时采取“逆向”叙述。几个月后，它被以 75 亿美元收购"
+    },
+    "17c2f39cb78cb7f5d86e7221": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "当合法的 AI 代理造成业务损害时：Qualys 首席信息安全官 Nate Smolenski 谈 MCP 供应链、可逆性和董事会治理"
+    },
+    "15d8e73000ab3bab2e181af6": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "以下是周五最大的分析师电话会议：Anthropic、Nvidia、Tesla、Meta、SpaceX、American、Wayfair 等"
+    },
+    "1a77860590e948027f6c75a8": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "西班牙最近发生的一系列网络攻击也使用了人工智能代理"
+    },
+    "afb987242784f880e3af0461": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Rayman Legends Retold 的第二次更新带来了另外 250 多个修复，以下是补丁说明"
+    },
+    "8f076e21c98102ad430e7c54": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "警惕人类库存？投资这 4 只 ETF"
+    },
+    "3a63c3db91014c4d037e95f6": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "DECIDE 基准：通话中的决策评估"
+    },
+    "25686be4bdaabaa02dfaa33a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "OctoPhys：并发事件的正交解开以生成物理上合理的视频"
+    },
+    "5a6c59a06a52ca5ad5ffab92": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "FaithProfile-Bench：对法学硕士生成的自然语言用户配置文件的忠诚度进行基准测试以进行推荐"
+    },
+    "bbf14a15100f5da1cb247fcb": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "ARC-AGI-3D：模拟 3D 环境中抽象目标的任务执行基准测试"
+    },
+    "6d5819b0179647a2eae9698e": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "unsloth/Qwen4-35B-A3B-GGUF（图文转文字）"
+    },
+    "f2110b49460f6a044f6d9ec3": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "LoyalAI/loyal-6gb（文本生成）"
+    },
+    "77db0e06d7e9f69fa1408d26": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Lightricks/LTX-2.5（图像转视频）"
+    },
+    "7635f6da21807b1e5cebac3d": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "CohereLabs/cohere-transcribe-2.0（渐变）"
+    },
+    "95213cfe420b13f3095cd624": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "亚马逊最新的流媒体棒目前折扣超过 50%"
+    },
+    "664c77be27b43f9f7c4a335c": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Snap Spec 是一场灾难"
+    },
+    "5c40099b85893823cfee5b84": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "塞尔达传说第一部真人电影片段将于下周上映"
+    },
+    "465a725bdf50dfcd3344fcb2": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "伊丽莎白·霍姆斯试图推翻她的定罪，声称检察官隐瞒了证据"
+    },
+    "38706fdc6e1ad242e2920a89": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Astra 6.3 解开了蓝调吉他手罗伯特·约翰逊的谜团"
+    },
+    "c4e7f0168825c58a43d00f4d": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "康塔博被打败了。有多糟糕？他们也想知道"
+    },
+    "7b03f7429ed6b3dbd2d1fd8a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "在 Wolfram 语言会话中使用 Apple 的基础模型"
+    },
+    "4cad613023c27679d0df58e3": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Pixel 11a 可能刚刚被澳大利亚一家电子商店泄露"
+    },
+    "dddabb0d9b3dd9730a38b375": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "安娜档案万岁"
+    },
+    "371732f377438f3ba58b83fe": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "安娜档案馆关闭背后的讽刺"
+    },
+    "017d9fa2c19a5a9e5e36c0ba": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "询问 HN：HN 应该有自己的 /meet 页面吗？"
+    },
+    "2767e1143e59163419625397": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "现在一切都是狗屎"
+    },
+    "f63e4cdc8dcf8769fcebc78e": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Glasskube (YC S24) 正在芝加哥聘请一位创始 GTM"
+    },
+    "a7da225c839a8aa0bb734762": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "《皇牌空战 8：泰维之翼》演示版现已推出"
+    },
+    "cbf5725e8537d2d9622bbdae": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "三星固件更新，2026 年 12 月 17 日：Galaxy S23、Galaxy A17 5G 等"
+    },
+    "e45523e0c8bd56bd6f003ba4": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "通过自旋轨道耦合锁相硅中的核自旋"
+    },
+    "1c03e28ec49891d40eb1d520": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "所有 Fortnite Winterfest 2026 礼物和礼品清单"
+    },
+    "b773e084e465d2f93206a459": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "“意外黑客”接管了 Govee 设备——本可以控制其中 3700 万台设备"
+    },
+    "442b87d596cdb6fa93771c6c": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "如何调整 iPad 上的屏幕键盘"
+    },
+    "0b72d37e3a68621168e37916": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "iPad mini 8 拆解揭示更小的电池、iPhone Duo 级别的可修复性"
+    },
+    "c09695be0462da0bcd0b3192": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "俄罗斯称乌克兰袭击了俄罗斯通往克里米亚的桥梁"
+    },
+    "c614b7848e42c09f719f46f2": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "国会推翻了特朗普对爱泼斯坦法案的否决——现在会发生什么？"
+    },
+    "5583877f8d4e93939453c0cd": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "“我们需要为我们在欧盟的业务提供盾牌”：国际刑事法院法官吉尤"
+    },
+    "4bac17c6abb1bde74fffea3a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "面临九个执行日期的美国男子被法官告知他可以离开法庭"
+    },
+    "78064f8071ff2f21c2a1dc15": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "美国影迷喜爱同日上映的大片《沙丘日》"
+    },
+    "181718b51c6395a732188f65": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "聪明点击，保持安全！欧盟如何保护消费者"
+    },
+    "5fef6af966dc7d1e13d6ea27": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "联合国秘书长安东尼奥·古特雷斯告别“对世界现状深感不安”"
+    },
+    "2c613dfcba98f182a13d73df": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "在罕见地瞥见加沙内部后，何塞·安德烈斯表示重建工作“迫不及待”"
+    },
+    "12698a652688d9ee9db0263b": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "英国首相提议废除非选举产生的上议院"
+    },
+    "8dc0c09e49996d0a03033ae3": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "意大利兰佩杜萨岛附近海难造成至少15名移民死亡"
+    },
+    "44c6c0a5fa8af03a483b0c00": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "中国警告日本“停止越过台湾问题底线”"
+    },
+    "97bd9a51eafec606886dc6ae": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "马赛因球迷暴力被勒令在空荡荡的体育场举行欧洲比赛"
+    },
+    "6257fb1835f69628a7a44f9a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "半岛电视台追踪以色列海外武器工厂的增长"
+    },
+    "bf21111241f8a71a8394d644": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "“酷刑是常态”：获释的乌克兰战俘揭露了俄罗斯监狱高墙后所遭受的恐怖"
+    },
+    "f75acabeab273a7437ad9f48": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "真主党抗议期间贝鲁特垃圾堆积如山"
+    },
+    "b612eb9b723c85dffd48d72b": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "IPL vs PSL：板球巨星之战"
+    },
+    "0017f099e2bc706d3d46a306": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "“音乐可以治愈，爆炸可以杀人”：战区的狂欢"
+    },
+    "994a7b4eb4437e5e37e5c79a": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "德国各州支持委员会评估对极右翼选择党的可能禁令"
+    },
+    "4c9e815dd8a9687ee60bc98e": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "“共同成功”：乌克兰、摩尔多瓦在入盟申请中达到里程碑"
+    },
+    "cbde3a6bae14fc420520ea00": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "德国赋予情报机构巨大的新权力"
+    },
+    "931c23f357f808473ec242c1": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "被罢黜的菲律宾副总统杜特尔特表示，她接受定罪，没有游说投票"
+    },
+    "560af23e8da0385688b20997": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "萨拉·杜特尔特的下台对菲律宾政治意味着什么"
+    },
+    "902b8f48defdec93077af250": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "联合国竞相更换古特雷斯，任命新领导人的最后期限迫在眉睫"
+    },
+    "39b3d2b865eef8f48ab248ba": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "FRANCE 24 采访 Prajakta Koli 谈《艾米丽在巴黎》的结尾"
+    },
+    "0856838ae53959d93ddc5cf2": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "一个很有文化气息的圣诞节"
+    },
+    "5db9b2dfe711a869410bdd0b": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "日本气象厅称，北海道东部发生里氏 7.2 级地震"
+    },
+    "842190836d8d9b93ea846705": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "贾斯汀·汀布莱克 (Justin Timberlake) 在纪录片中讲述了他在幼儿时期曾遭受虐待的经历"
+    },
+    "40555d8a893cfbe3d0120e98": {
+      "ts": "2026-12-18T23:45:23+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "洪水袭击坦桑尼亚主要城市 八人死亡"
+    },
     "14909812026db0873708761a": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": false,
@@ -15,23 +627,11 @@
       "has_full_text": false,
       "title": "Mistral 5 Nano 基准测试：95B 开放模型在人工智能分析智能指数上得分 35.7，在幻觉方面击败了更大的竞争对手"
     },
-    "3efe5e010a9133aad36c9f2f": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Android 18 Beta 2 准备了新的 Pixel HiLight 功能、用于忘记 PIN 码的工具等"
-    },
     "37baeda22c3c0f648a74d58e": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": false,
       "has_full_text": false,
       "title": "阿斯塔特 II – 认识小队：第一天"
-    },
-    "c5703bc323713b0cc0404024": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Capcom 更新《Mega Man: Dual Override Switch 2》包装盒艺术图并附有游戏钥匙卡通知"
     },
     "8fa1bf00b708bf36356ee88a": {
       "ts": "2026-12-18T21:07:37+08:00",
@@ -44,12 +644,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "《侠盗猎车手 VI》是一部现代白手起家的故事"
-    },
-    "307dcb0c21e1c5575eba591a": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "新款 Galaxy S27 Ultra 泄密显示 4.56 毫米摄像头凸块覆盖了手机宽度的 91%"
     },
     "77d3ef3689251e30e49f83bf": {
       "ts": "2026-12-18T21:07:37+08:00",
@@ -75,30 +669,6 @@
       "has_full_text": false,
       "title": "索尼称 PS5 表现如此出色，无需在 PS6 之前“积极”推动“世代过渡”"
     },
-    "0f3c940b0cca8a6686ac8c9a": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "openai/插件：OpenAI 插件"
-    },
-    "757db763452749c307831c91": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "mattpocock/技能：真正工程师的技能。直接来自我的 .agents 目录。"
-    },
-    "744fa238915852fdfb864236": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "google-gemini/gemini-skills：Gemini API、SDK 和模型/代理交互的技能"
-    },
-    "17285d0ea0c4b19fbbad664c": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。"
-    },
     "948711b4a47ddad53f368f7c": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": false,
@@ -117,65 +687,11 @@
       "has_full_text": true,
       "title": "具有不确定性引导航向搜索的旋转感知无人机热地理定位"
     },
-    "2be46195bb5fad73c2866adf": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "Leonxlnx/cinetic：由您的编码代理指导，通过代码进行电影发射影片和动作设计。"
-    },
-    "d4e2d3e40fb308bca332ed51": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "php/php-src：PHP 解释器"
-    },
-    "aa212b6212efb5624cd7bbab": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "unitycatalog/unitycatalog：数据和人工智能的开放式多模式目录"
-    },
-    "666be50c89ee02f720ca45ab": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "fastrepl/anarlog：用于私人会议的开源、本地优先的 AI 记事本。无机器人、本地 SQLite、BYOK 和原生 Rust/GPUI 替代格兰诺拉麦片。"
-    },
-    "6baa9d01c4e48d8cdd1c9254": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "vllm-project/vllm-ascend：华为 Ascend 上的 vLLM 社区维护的硬件插件"
-    },
-    "29865dbfb12373d19ef73b7a": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "NVIDIA/Physicsnemo：PhysicsNeMo 是一个开源框架，用于研究、实施、训练和部署最先进的物理 AI 模型"
-    },
     "82f9eba1a1b56da0f46d5cac": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": false,
       "has_full_text": false,
       "title": "Mistral 5 基于 Nvidia 构建，击败中国的开放重量模型（更新）"
-    },
-    "7d1a64100f6e45d184bf9b4a": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "shanraisshan/claude-code-best-practice：从氛围编码到代理工程 - 实践使克劳德变得完美"
-    },
-    "db657bc9ba448345e49544e3": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "aquasecurity/trivy：查找容器、Kubernetes、代码存储库、云等中的漏洞、错误配置、秘密、SBOM"
-    },
-    "b9c90e3a8fc83597ecc57b79": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "obra/superpowers：有效的代理技能框架和软件开发方法。"
     },
     "1024954841f1198e0407281f": {
       "ts": "2026-12-18T21:07:37+08:00",
@@ -213,12 +729,6 @@
       "has_full_text": false,
       "title": "为什么 Ashli​​ng 联合首席执行官表示首席财务官应该拥有第一个人工智能代理"
     },
-    "1357dd760e1af05c3ee0519f": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "OpenAI 的 Skydive 来了，Joanna Stern 谈雅普年：机器之神"
-    },
     "76cf9159589314f04ac4aecd": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": false,
@@ -230,12 +740,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "Thinking Machines 在有限预览版中推出了实时人工智能模型"
-    },
-    "3c83e0e021d9efcb60cba815": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Hugging Face 黑客事件后 OpenAI 研究人员没有被告知什么"
     },
     "6428052316a35f82cf677f04": {
       "ts": "2026-12-18T21:07:37+08:00",
@@ -285,18 +789,6 @@
       "has_full_text": false,
       "title": "这个浏览器扩展程序会永久阻止谷歌的人工智能概述"
     },
-    "cca7c165b4958a7d2ae62935": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "联合离散扩散"
-    },
-    "15fff0e8db6d7dce835790fa": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "PhyState：从 RGB 到基于物理的 4D 潜在世界模型"
-    },
     "bf1a335574c4cfcc54103a9d": {
       "ts": "2026-12-18T21:07:37+08:00",
       "is_paywalled": false,
@@ -326,12 +818,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "TP-Link 在美国更名为 Arqorem"
-    },
-    "265f67ad4399f5fbc69ba30a": {
-      "ts": "2026-12-18T21:07:37+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "路径：大卫·法根鲍姆如何从罕见疾病中拯救自己的生命"
     },
     "ab54864c161f0421ecb7f427": {
       "ts": "2026-12-18T21:07:37+08:00",
@@ -626,12 +1112,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "人类想要解决生物学问题。它需要科学家的帮助"
-    },
-    "ab3a5392bfefdcec67ff69c3": {
-      "ts": "2026-12-18T18:46:41+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "GTA 6 是完美关系的试金石"
     },
     "cc29e19975497ff3ecc9b82f": {
       "ts": "2026-12-18T18:46:41+08:00",
@@ -1197,12 +1677,6 @@
       "has_full_text": false,
       "title": "Meta 的大数据中心发展起步并不顺利"
     },
-    "7fe69e13728266bc69886243": {
-      "ts": "2026-12-18T18:43:22+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "据称 iPhone 18 假人没有摄像头凸起"
-    },
     "d3bac3c23aeab6a961df954c": {
       "ts": "2026-12-18T18:43:22+08:00",
       "is_paywalled": false,
@@ -1484,12 +1958,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "BitterSecurity/Decepticon：红队自主黑客代理"
-    },
-    "2b5a20f917628b0c1b50a08e": {
-      "ts": "2026-12-18T18:41:12+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "walidboulanouar/freefall：OpenAI Skydive 的排名第一的开源替代品。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。"
     },
     "381b9e26870988a7aca1a93e": {
       "ts": "2026-12-18T18:41:12+08:00",
