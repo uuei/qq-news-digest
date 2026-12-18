@@ -49,6 +49,7 @@ jobs:
           QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
           QQ_SMTP_CODE: ${{ secrets.QQ_SMTP_CODE }}
           PAGES_BASE_URL: "https://uuei.github.io/qq-news-digest"
+          FORCE_DAILY_BOARDS: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}

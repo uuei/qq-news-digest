@@ -1443,6 +1443,11 @@ def send_email(subject: str, html_body: str, qq_email: str, smtp_code: str, to_e
 def main() -> int:
     parser = argparse.ArgumentParser(description="抓取五大专区（AI焦点/GitHub开源/Hugging Face/科技资讯/国际政治）并通过 QQ 邮箱发送微博热搜风 HTML 简报")
     parser.add_argument(
+        "--include-daily-boards",
+        action="store_true",
+        help="强制包含 GitHub 开源与 Hugging Face 专区（默认仅早间版 07:00 包含）",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="仅抓取、翻译并生成 preview.html，不发送邮件、不更新 sent_history.json",
@@ -1457,15 +1462,20 @@ def main() -> int:
     print(f"[INFO] 有效去重指纹数（近 {HISTORY_RETENTION_DAYS} 天）: {len(history_entries)}")
 
     sections = collect_news(history_entries)
-    gh_sec, gh_stats = dev_sources.fetch_github_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
-    hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
-    print(f"[INFO] GitHub 开源抓取: Trending {gh_stats['trending']} / SearchAPI {gh_stats['search_api']} / README {gh_stats['readme_ok']}，入刊 {len(gh_sec['items'])} 条")
-    print(f"[INFO] Hugging Face 抓取: 论文 {hf_stats['papers']} / 模型 {hf_stats['models']} / Space {hf_stats['spaces']}，入刊 {len(hf_sec['items'])} 条")
-    # 顺序：AI 焦点 → GitHub 开源 → Hugging Face → 科技资讯 → 国际与时事政治
-    if sections and sections[0]["key"] == "ai_focus":
-        sections = [sections[0], gh_sec, hf_sec] + sections[1:]
+    force_daily = args.include_daily_boards or os.getenv("FORCE_DAILY_BOARDS", "").strip().lower() in ("1", "true", "yes")
+    include_daily = (edition["slot"] == "早间版") or force_daily
+    if include_daily:
+        gh_sec, gh_stats = dev_sources.fetch_github_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
+        hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
+        print(f"[INFO] GitHub 开源抓取: Trending {gh_stats['trending']} / SearchAPI {gh_stats['search_api']} / README {gh_stats['readme_ok']}，入刊 {len(gh_sec['items'])} 条")
+        print(f"[INFO] Hugging Face 抓取: 论文 {hf_stats['papers']} / 模型 {hf_stats['models']} / Space {hf_stats['spaces']}，入刊 {len(hf_sec['items'])} 条")
+        if sections and sections[0]["key"] == "ai_focus":
+            sections = [sections[0], gh_sec, hf_sec] + sections[1:]
+        else:
+            sections = [gh_sec, hf_sec] + sections
     else:
-        sections = [gh_sec, hf_sec] + sections
+        edition["subject"] = f"【热榜简报 · {edition['slot']}】{now.strftime('%m/%d')} AI·科技·政治"
+        print(f"[INFO] 当前为{edition['slot']}（非早间版），跳过 GitHub 开源与 Hugging Face 专区。")
     all_items = [item for sec in sections for item in sec["items"]]
     pre_dedup_total = len(all_items)
 
