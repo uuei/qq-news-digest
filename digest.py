@@ -552,45 +552,129 @@ def parse_entry_timestamp(entry: Any) -> float:
     return 0.0
 
 
-# -------------------- 历史记录去重 --------------------
+# -------------------- 历史记录与质量优先去重 --------------------
 
 
-def load_history(path: Path = HISTORY_FILE) -> dict[str, str]:
+def item_quality_score(item: dict[str, Any]) -> tuple[int, int, int, int, float]:
+    """统一可用性质量分：非付费墙/非受限 > 有完整公开正文 > 文本更长 > 有缩略图 > 更新时间。"""
+    non_pw = 0 if (item.get("paywalled") or item.get("body_paywalled")) else 1
+    paras = item.get("body_paras") or []
+    body_len = sum(len(p) for p in paras) if paras else len(item.get("summary") or "")
+    has_full = 1 if item.get("has_full_text") else 0
+    has_img = 1 if item.get("img") else 0
+    ts = float(item.get("ts") or 0.0)
+    return (non_pw, has_full, body_len, has_img, ts)
+
+
+def _normalize_history_entry(val: Any) -> dict[str, Any] | None:
+    """兼容旧版字符串时间戳和新版带质量标记的字典记录。"""
+    if isinstance(val, str):
+        return {
+            "ts": val,
+            "is_paywalled": False,
+            "has_full_text": True,
+            "title": "",
+            "legacy": True,
+        }
+    if isinstance(val, dict) and val.get("ts"):
+        return {
+            "ts": str(val["ts"]),
+            "is_paywalled": bool(val.get("is_paywalled", False)),
+            "has_full_text": bool(val.get("has_full_text", True)),
+            "title": str(val.get("title") or ""),
+            "legacy": bool(val.get("legacy", False)),
+        }
+    return None
+
+
+def load_history(path: Path = HISTORY_FILE) -> dict[str, dict[str, Any]]:
     if not path.exists():
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         entries = data.get("entries", {})
         if isinstance(entries, dict):
-            return {str(k): str(v) for k, v in entries.items()}
+            out: dict[str, dict[str, Any]] = {}
+            for k, v in entries.items():
+                norm = _normalize_history_entry(v)
+                if norm is not None:
+                    out[str(k)] = norm
+            return out
     except Exception as exc:
         print(f"[WARN] 读取 {path.name} 失败，将重新初始化: {exc}", file=sys.stderr)
     return {}
 
 
-def prune_history(entries: dict[str, str], now: dt.datetime) -> dict[str, str]:
+def prune_history(entries: dict[str, Any], now: dt.datetime) -> dict[str, dict[str, Any]]:
     cutoff = now - dt.timedelta(days=HISTORY_RETENTION_DAYS)
-    kept: dict[str, str] = {}
-    for fp, ts_str in entries.items():
+    kept: dict[str, dict[str, Any]] = {}
+    for fp, raw in entries.items():
+        norm = _normalize_history_entry(raw)
+        if norm is None:
+            continue
         try:
-            ts = dt.datetime.fromisoformat(ts_str)
+            ts = dt.datetime.fromisoformat(norm["ts"])
             if ts.tzinfo is None:
                 ts = ts.replace(tzinfo=SHANGHAI_TZ)
             if ts >= cutoff:
-                kept[fp] = ts_str
+                kept[fp] = norm
         except Exception:
             continue
     return kept
 
 
-def save_history(entries: dict[str, str], path: Path = HISTORY_FILE) -> None:
+def save_history(entries: dict[str, Any], path: Path = HISTORY_FILE) -> None:
+    clean: dict[str, dict[str, Any]] = {}
+    for fp, raw in entries.items():
+        norm = _normalize_history_entry(raw)
+        if norm is None:
+            continue
+        if norm.get("legacy"):
+            clean[fp] = {"ts": norm["ts"], "is_paywalled": False, "has_full_text": True}
+        else:
+            clean[fp] = {
+                "ts": norm["ts"],
+                "is_paywalled": bool(norm.get("is_paywalled", False)),
+                "has_full_text": bool(norm.get("has_full_text", False)),
+                "title": str(norm.get("title") or "")[:120],
+            }
     payload = {
-        "version": 1,
+        "version": 2,
         "retention_days": HISTORY_RETENTION_DAYS,
         "updated_at": now_shanghai().isoformat(timespec="seconds"),
-        "entries": dict(sorted(entries.items(), key=lambda x: x[1], reverse=True)),
+        "entries": dict(sorted(clean.items(), key=lambda x: x[1]["ts"], reverse=True)),
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def should_skip_by_history(item: dict[str, Any], history_entries: dict[str, Any]) -> bool:
+    """跨天历史质量优先去重：若历史为付费墙/无正文且新条目免费可访问，则放行升级。"""
+    cand_is_pw = bool(item.get("paywalled") or item.get("body_paywalled"))
+    cand_title = (item.get("title") or "").strip()
+
+    raw_exact = history_entries.get(item.get("fp", ""))
+    if raw_exact is not None:
+        rec = _normalize_history_entry(raw_exact)
+        if rec is not None:
+            if rec.get("legacy"):
+                return True
+            hist_low_quality = rec["is_paywalled"] or (not rec["has_full_text"])
+            if hist_low_quality and not cand_is_pw:
+                return False
+            return True
+
+    if cand_title:
+        for raw_rec in history_entries.values():
+            rec = _normalize_history_entry(raw_rec)
+            if rec is None or not rec.get("title"):
+                continue
+            if titles_are_similar(cand_title, rec["title"]):
+                hist_low_quality = rec["is_paywalled"] or (not rec["has_full_text"])
+                if hist_low_quality and not cand_is_pw:
+                    return False
+                return True
+
+    return False
 
 
 # -------------------- RSS 并发抓取 --------------------
@@ -820,7 +904,14 @@ def pick_balanced(
 
 
 def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
-    seen_fps = set(history_entries.keys())
+    # 仅将高质量历史记录（免费有正文或旧格式）加入拦截集合；付费墙/无正文记录允许免费新源替换
+    seen_fps: set[str] = set()
+    for _fp, _raw in history_entries.items():
+        _rec = _normalize_history_entry(_raw)
+        if _rec is None:
+            continue
+        if _rec.get("legacy") or (not _rec["is_paywalled"] and _rec["has_full_text"]):
+            seen_fps.add(_fp)
     seen_urls: set[str] = set()
     sections_result: list[dict[str, Any]] = []
     cross_ai_tech_titles: list[str] = []
@@ -979,6 +1070,8 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
             }
         )
 
+    for sec in sections_result:
+        sec["items"] = [it for it in sec["items"] if not should_skip_by_history(it, history_entries)]
     return sections_result
 
 
@@ -1221,20 +1314,34 @@ def _rank_color(rank: int) -> str:
 
 
 def dedup_sections_post_translation(sections: list[dict[str, Any]]) -> int:
-    """翻译后第二阶段同刊事件去重：防止英文/中文不同措辞撞车。"""
+    """质量优先同刊事件去重（支持跨栏）：同一事件命中时保留非付费墙/正文更完整/有图版本。"""
     removed = 0
-    seen_titles: list[str] = []
-    for sec in sections:
-        kept: list[dict[str, Any]] = []
+    kept_refs: list[tuple[int, int, dict[str, Any]]] = []
+    out_lists: list[list[dict[str, Any]]] = [[] for _ in sections]
+
+    for s_idx, sec in enumerate(sections):
         for item in sec["items"]:
             title = (item.get("title") or "").strip()
-            if title and _is_similar_to_any(title, seen_titles):
-                removed += 1
-                continue
+            dup_idx = -1
             if title:
-                seen_titles.append(title)
-            kept.append(item)
-        sec["items"] = kept
+                for k_i, (_, _, existing) in enumerate(kept_refs):
+                    ex_title = (existing.get("title") or "").strip()
+                    if ex_title and titles_are_similar(title, ex_title):
+                        dup_idx = k_i
+                        break
+            if dup_idx == -1:
+                slot = len(out_lists[s_idx])
+                out_lists[s_idx].append(item)
+                kept_refs.append((s_idx, slot, item))
+            else:
+                ex_s, ex_slot, existing = kept_refs[dup_idx]
+                if item_quality_score(item) > item_quality_score(existing):
+                    out_lists[ex_s][ex_slot] = item
+                    kept_refs[dup_idx] = (ex_s, ex_slot, item)
+                removed += 1
+
+    for s_idx, sec in enumerate(sections):
+        sec["items"] = out_lists[s_idx]
     return removed
 
 
@@ -1448,6 +1555,9 @@ def main() -> int:
         sections, detail_limit=DETAIL_LIMIT, max_workers=ARTICLE_FETCH_WORKERS
     )
     print(f"[INFO] 正文抓取统计: 完整抓取 {body_stats['fetched_full']} 条 / RSS兜底 {body_stats['fallback_rss']} 条 / 付费墙或受限 {body_stats['paywalled_or_blocked']} 条")
+    post_body_removed = dedup_sections_post_translation(sections)
+    if post_body_removed:
+        print(f"[INFO] 正文抓取后质量优先去重替换/移除: {post_body_removed} 条")
     trans_paras = pages_builder.translate_article_bodies(
         sections, gtx_translate_batch, is_mostly_chinese, detail_limit=DETAIL_LIMIT
     )
@@ -1479,7 +1589,12 @@ def main() -> int:
 
     stamp = now.isoformat(timespec="seconds")
     for item in all_items:
-        history_entries[item["fp"]] = stamp
+        history_entries[item["fp"]] = {
+            "ts": stamp,
+            "is_paywalled": bool(item.get("paywalled") or item.get("body_paywalled")),
+            "has_full_text": bool(item.get("has_full_text", False)),
+            "title": str(item.get("title") or "")[:120],
+        }
     save_history(history_entries)
     print(f"[INFO] 已更新 {HISTORY_FILE.name}，当前记录数: {len(history_entries)}")
     return 0

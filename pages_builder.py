@@ -157,10 +157,13 @@ def fetch_all_article_bodies(
                 it["body_paywalled"] = True
             if paras:
                 it["body_paras"] = paras
+                body_len = sum(len(p) for p in paras)
+                it["has_full_text"] = (not it.get("body_paywalled")) and (len(paras) >= 2 or body_len >= 180)
                 stats["fetched_full"] += 1
             else:
                 summary = (it.get("summary") or "").strip()
                 it["body_paras"] = [summary] if summary else []
+                it["has_full_text"] = False
                 stats["fallback_rss"] += 1
 
     return stats
