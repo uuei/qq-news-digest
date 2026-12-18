@@ -39,6 +39,7 @@ except ImportError:
     BeautifulSoup = None
 
 import pages_builder
+import dev_sources
 import requests
 
 # -------------------- 基础配置 --------------------
@@ -283,7 +284,7 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
         "date_str": f"{date_str} {weekday}",
         "time_str": time_str,
         "next_edition": next_edition,
-        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI焦点·科技·政治·娱乐 TOP 30",
+        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI·GitHub·HF·科技·政治·娱乐",
     }
 
 
@@ -1378,13 +1379,14 @@ def render_html(
         if not items:
             continue
 
-        detail_items = items[:DETAIL_LIMIT]
-        quick_items = items[DETAIL_LIMIT:]
+        sec_dl = int(sec.get('detail_limit', DETAIL_LIMIT))
+        detail_items = items[:sec_dl]
+        quick_items = items[sec_dl:]
         top_border = "border-top:6px solid #F2F3F5;" if s_idx > 0 else ""
 
         rows: list[str] = []
         rows.append(
-            f"""<tr><td style="padding:7px 12px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">共 {len(items)} 条 · 前{len(detail_items)}详解 · {DETAIL_LIMIT + 1}–{len(items)}折叠速览</td></tr></table></td></tr>"""
+            f"""<tr><td style="padding:7px 12px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">共 {len(items)} 条 · 前{len(detail_items)}详解 · {sec_dl + 1}–{len(items)}折叠速览</td></tr></table></td></tr>"""
         )
 
         # TOP 1–10 手机端上下两段排版
@@ -1430,13 +1432,13 @@ def render_html(
                 second_row = f'<div style="margin-top:4px;">{summary_html}{meta_html}</div>'
 
             rows.append(
-                f"""<tr><td style="padding:9px 12px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0;"><span style="display:inline-block;min-width:18px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};margin-right:3px;">{rank}</span><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;font-weight:700;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span></div>{second_row}</td></tr>"""
+                f"""<tr><td style="padding:9px 12px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0;"><span style="display:inline-block;min-width:18px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};margin-right:3px;">{rank}</span><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;font-weight:700;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span>{f'<span style="display:inline-block;padding:0 5px;margin-left:3px;background-color:#F3F4F6;color:#374151;border-radius:3px;font-size:9.5px;font-weight:600;line-height:15px;vertical-align:1px;">{html.escape(item["meta_badge"])}</span>' if item.get("meta_badge") else ""}</div>{second_row}</td></tr>"""
             )
 
         # 11–30 默认收起的 <details> 超紧凑速览榜
         if quick_items:
             q_rows: list[str] = []
-            for rank, item in enumerate(quick_items, start=DETAIL_LIMIT + 1):
+            for rank, item in enumerate(quick_items, start=sec_dl + 1):
                 is_intl = item["region"] == "intl"
                 r_label = "外" if is_intl else "内"
                 r_color = "#3730A3" if is_intl else "#065F46"
@@ -1448,7 +1450,7 @@ def render_html(
                     f"""<tr><td style="padding:4px 12px;border-bottom:1px solid #F3F4F6;font-size:12px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td width="20" valign="middle" style="width:20px;font-size:11px;font-weight:700;color:#9CA3AF;">{rank}</td><td valign="middle" style="padding:0 6px 0 2px;font-size:12px;line-height:1.35;"><a href="{safe_url}" target="_blank" style="color:#1F2937;text-decoration:none;font-weight:600;">{safe_title}</a><span style="display:inline-block;padding:0 3px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:2px;font-size:9.5px;font-weight:600;line-height:13px;">{r_label}</span></td><td width="72" align="right" valign="middle" style="width:72px;font-size:10px;color:#9CA3AF;white-space:nowrap;overflow:hidden;"><a href="{safe_url}" target="_blank" style="color:#6B7280;text-decoration:none;">{safe_source}</a></td></tr></table></td></tr>"""
                 )
             rows.append(
-                f"""<tr><td style="padding:0;background-color:#FAFAFA;border-bottom:1px solid #EEF0F3;"><details style="margin:0;padding:0;"><summary style="padding:6px 12px;font-size:11.5px;font-weight:700;color:#4B5563;background-color:#F9FAFB;cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">&#9656; 展开热搜速览榜（{DETAIL_LIMIT + 1}–{len(items)}）· 共 {len(quick_items)} 条</summary><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#FFFFFF;">{"".join(q_rows)}</table></details></td></tr>"""
+                f"""<tr><td style="padding:0;background-color:#FAFAFA;border-bottom:1px solid #EEF0F3;"><details style="margin:0;padding:0;"><summary style="padding:6px 12px;font-size:11.5px;font-weight:700;color:#4B5563;background-color:#F9FAFB;cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">&#9656; 展开速览（{sec_dl + 1}–{len(items)}）· 共 {len(quick_items)} 条</summary><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#FFFFFF;">{"".join(q_rows)}</table></details></td></tr>"""
             )
 
         section_blocks.append("".join(rows))
@@ -1520,6 +1522,15 @@ def main() -> int:
     print(f"[INFO] 有效去重指纹数（近 {HISTORY_RETENTION_DAYS} 天）: {len(history_entries)}")
 
     sections = collect_news(history_entries)
+    gh_sec, gh_stats = dev_sources.fetch_github_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
+    hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
+    print(f"[INFO] GitHub 开源抓取: Trending {gh_stats['trending']} / SearchAPI {gh_stats['search_api']} / README {gh_stats['readme_ok']}，入刊 {len(gh_sec['items'])} 条")
+    print(f"[INFO] Hugging Face 抓取: 论文 {hf_stats['papers']} / 模型 {hf_stats['models']} / Space {hf_stats['spaces']}，入刊 {len(hf_sec['items'])} 条")
+    # 顺序：AI 焦点 → GitHub 开源 → Hugging Face → 科技资讯 → 国际与时事政治 → 娱乐与八卦
+    if sections and sections[0]["key"] == "ai_focus":
+        sections = [sections[0], gh_sec, hf_sec] + sections[1:]
+    else:
+        sections = [gh_sec, hf_sec] + sections
     all_items = [item for sec in sections for item in sec["items"]]
     pre_dedup_total = len(all_items)
 

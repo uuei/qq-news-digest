@@ -126,8 +126,15 @@ def fetch_all_article_bodies(
     """并发抓取所有入刊条目的公开正文（Top 10 抓取更充分，11-30 快速抓前 5 段）。"""
     tasks: list[tuple[dict[str, Any], int, int, int]] = []
     for sec in sections:
+        sec_dl = int(sec.get("detail_limit", detail_limit))
         for idx, item in enumerate(sec["items"]):
-            if idx < detail_limit:
+            if item.get("skip_web_fetch"):
+                if item.get("body_paras"):
+                    stats["fetched_full"] += 1
+                else:
+                    stats["fallback_rss"] += 1
+                continue
+            if idx < sec_dl:
                 tasks.append((item, 8, 12, 3800))
             else:
                 tasks.append((item, 4, 5, 1400))
