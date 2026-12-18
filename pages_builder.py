@@ -124,6 +124,7 @@ def fetch_all_article_bodies(
     max_workers: int = 10,
 ) -> dict[str, int]:
     """并发抓取所有入刊条目的公开正文（Top 10 抓取更充分，11-30 快速抓前 5 段）。"""
+    stats = {"fetched_full": 0, "fallback_rss": 0, "paywalled_or_blocked": 0}
     tasks: list[tuple[dict[str, Any], int, int, int]] = []
     for sec in sections:
         sec_dl = int(sec.get("detail_limit", detail_limit))
@@ -138,8 +139,6 @@ def fetch_all_article_bodies(
                 tasks.append((item, 8, 12, 3800))
             else:
                 tasks.append((item, 4, 5, 1400))
-
-    stats = {"fetched_full": 0, "fallback_rss": 0, "paywalled_or_blocked": 0}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as ex:
         fut_map = {
