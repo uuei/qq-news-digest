@@ -1282,10 +1282,12 @@ def dedup_sections_post_translation(sections: list[dict[str, Any]]) -> int:
 
 
 def _prevent_auto_link(text: str) -> str:
-    """在日期/时间数字与分隔符间插入零宽字符，防止 QQ 邮箱自动识别为蓝色超链接。"""
-    zwsp = "\u200b"
-    out = text.replace("-", f"-{zwsp}").replace("/", f"/{zwsp}").replace(":", f":{zwsp}")
-    return re.sub(r"(?<=\d)(?=\d)", zwsp, out)
+    """在日期/时间数字与年/月/日/分隔符间插入零宽非连接符（&#8204;），防止 QQ 邮箱自动识别为蓝色超链接。"""
+    zwnj = "\u200c"
+    out = text
+    for sep in ("年", "月", "日", "-", "/", ":"):
+        out = out.replace(sep, f"{zwnj}{sep}{zwnj}")
+    return re.sub(r"(?<=\d)(?=\d)", zwnj, out)
 
 
 def render_html(
@@ -1335,7 +1337,6 @@ def render_html(
             safe_summary = html.escape(clean_and_trim_summary(item.get("summary", ""), max_len=85))
             safe_source = html.escape(item["source"])
             safe_url = html.escape(item.get("detail_url") or item["url"], quote=True)
-            img_url = item.get("img", "")
 
             r_color_hex = _rank_color(rank)
             r_weight = "900" if rank <= 3 else "800"
@@ -1353,18 +1354,7 @@ def render_html(
                 f'</div>'
             )
 
-            if img_url:
-                safe_img = html.escape(img_url, quote=True)
-                second_row = (
-                    f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;margin-top:4px;">'
-                    f'<tr><td valign="top" style="padding-right:10px;">{summary_html}{meta_html}</td>'
-                    f'<td width="92" valign="top" style="width:92px;padding-top:1px;">'
-                    f'<a href="{safe_url}" target="_blank" style="text-decoration:none;display:block;">'
-                    f'<img src="{safe_img}" width="92" height="58" alt="" style="display:block;width:92px;height:58px;object-fit:cover;border-radius:6px;border:1px solid #E5E7EB;">'
-                    f'</a></td></tr></table>'
-                )
-            else:
-                second_row = f'<div style="margin-top:4px;">{summary_html}{meta_html}</div>'
+            second_row = f'<div style="margin-top:4px;">{summary_html}{meta_html}</div>'
 
             rows.append(
                 f"""<tr><td style="padding:9px 12px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0;"><span style="display:inline-block;min-width:18px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};margin-right:3px;">{rank}</span><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;font-weight:700;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span>{f'<span style="display:inline-block;padding:0 5px;margin-left:3px;background-color:#F3F4F6;color:#374151;border-radius:3px;font-size:9.5px;font-weight:600;line-height:15px;vertical-align:1px;">{html.escape(item["meta_badge"])}</span>' if item.get("meta_badge") else ""}</div>{second_row}</td></tr>"""
@@ -1392,7 +1382,7 @@ def render_html(
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="format-detection" content="date=no,telephone=no,address=no,email=no"><title>{html.escape(edition['subject'])}</title></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="format-detection" content="date=no,telephone=no,address=no,email=no"><title>{html.escape(edition['subject'])}</title><style>a[x-apple-data-detectors],.no-link a{{color:#52525B !important;text-decoration:none !important;pointer-events:none !important;}}</style></head>
 <body style="margin:0;padding:0;background-color:#F2F3F5;-webkit-font-smoothing:antialiased;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#F2F3F5;">
 <tr><td align="center" style="padding:10px 8px 24px 8px;">
@@ -1404,7 +1394,7 @@ def render_html(
 <td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:#F3F4F6;color:#374151;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">100%海外</span></td>
 </tr>
 </table>
-<div style="margin:5px 0 0 0;font-size:11.5px;color:#6B7280;line-height:1.4;">{safe_date} 北京时间 · 共 {total_count} 条 · 100% 海外来源 · <a href="{html.escape(PAGES_BASE_URL, quote=True)}/" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600;">网页总览 &rarr;</a></div>
+<div style="margin:5px 0 0 0;font-size:11.5px;color:#52525B;line-height:1.4;"><span style="color:#52525B !important;text-decoration:none !important;pointer-events:none;">{safe_date}</span> 北京时间 · 共 {total_count} 条 · 100% 海外来源 · <a href="{html.escape(PAGES_BASE_URL, quote=True)}/" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600;">网页总览 &rarr;</a></div>
 </td></tr>
 <tr><td style="padding:7px 12px;background-color:#FFF7ED;border-bottom:1px solid #FFEDD5;font-size:11px;color:#9A3412;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">{nav_pills}</td></tr>
 {"".join(section_blocks)}
