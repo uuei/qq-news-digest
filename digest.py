@@ -109,7 +109,7 @@ def is_paywalled(url: str, source: str = "") -> bool:
     except Exception:
         return False
 
-# 三大新闻板块稳定 RSS 源（配合 GitHub 开源 & Hugging Face 专区，共 5 个专区）（每板块目标 TOP 30：国外 24 / 国内 6 ≈ 8 : 2）
+# 三大新闻板块稳定 RSS 源（配合 GitHub 开源 & Hugging Face 专区，共 5 个专区）（全部 100% 海外来源，0% 国内配额，全中文翻译）
 SECTIONS_CONFIG: list[dict[str, Any]] = [
     {
         "key": "ai_focus",
@@ -118,8 +118,8 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
         "accent_bg": "#EEF2FF",
         "title_color": "#312E81",
         "meta_color": "#4338CA",
-        "intl_target": 24,
-        "domestic_target": 6,
+        "intl_target": 30,
+        "domestic_target": 0,
         "intl_feeds": [
             (
                 "Google News AI",
@@ -137,16 +137,7 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
             ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
             ("MIT Tech Review", "https://www.technologyreview.com/feed/"),
         ],
-        "domestic_feeds": [
-            (
-                "Google News 中文AI",
-                "https://news.google.com/rss/search?q=(人工智能+OR+大模型+OR+DeepSeek+OR+通义+OR+豆包+OR+智谱+OR+Kimi)+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-            (
-                "Google News 中文Agent",
-                "https://news.google.com/rss/search?q=(AI+Agent+OR+智能体+OR+MCP+OR+编程助手+OR+开源模型+OR+AI应用)+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-        ],
+        "domestic_feeds": [],
     },
     {
         "key": "tech_info",
@@ -155,8 +146,8 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
         "accent_bg": "#EFF6FF",
         "title_color": "#1E3A8A",
         "meta_color": "#1D4ED8",
-        "intl_target": 24,
-        "domestic_target": 6,
+        "intl_target": 30,
+        "domestic_target": 0,
         "intl_feeds": [
             ("TechCrunch", "https://techcrunch.com/feed/"),
             ("The Verge", "https://www.theverge.com/rss/index.xml"),
@@ -169,16 +160,7 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
                 "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
             ),
         ],
-        "domestic_feeds": [
-            ("IT之家", "https://www.ithome.com/rss/"),
-            ("36氪", "https://36kr.com/feed"),
-            ("少数派", "https://sspai.com/feed"),
-            ("爱范儿", "https://www.ifanr.com/feed"),
-            (
-                "Google News 中文科技",
-                "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-        ],
+        "domestic_feeds": [],
     },
     {
         "key": "world_politics",
@@ -187,8 +169,8 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
         "accent_bg": "#FFFBEB",
         "title_color": "#78350F",
         "meta_color": "#B45309",
-        "intl_target": 24,
-        "domestic_target": 6,
+        "intl_target": 30,
+        "domestic_target": 0,
         "intl_feeds": [
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
             ("BBC 中文", "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"),
@@ -206,20 +188,7 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
                 "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
             ),
         ],
-        "domestic_feeds": [
-            (
-                "Google News 中国",
-                "https://news.google.com/rss/headlines/section/topic/NATION?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-            (
-                "澎湃时事",
-                "https://news.google.com/rss/search?q=site:thepaper.cn+时事+OR+政策+OR+中国&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-            (
-                "联合早报中国",
-                "https://news.google.com/rss/search?q=site:zaobao.com.sg+中国+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-            ),
-        ],
+        "domestic_feeds": [],
     },
 ]
 
@@ -936,21 +905,20 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
             non_ai_dom = [x for x in dom_pool if x.get("tech_tag") != "ai_sw"]
             if len(non_ai_intl) >= 24:
                 intl_pool = non_ai_intl
-            if len(non_ai_dom) >= 6:
-                dom_pool = non_ai_dom
+            dom_pool = []
         hw_top_ref = [0]
         hw_top_cap = TECH_HW_MAX_TOP10 if is_tech else None
         sec_seen_titles = cross_ai_tech_titles if (is_ai or is_tech) else []
 
         # 为 TOP 10 优先挑带图且正文充实的条目（维持 8:2 比例：8 外 + 2 内；科技板块 AI/软件优先、硬件 <= 2；同刊事件去重）
         top_intl = pick_balanced(
-            intl_pool, 8, seen_fps, seen_urls,
+            intl_pool, 10, seen_fps, seen_urls,
             max_per_source=3, prefer_rich=True,
             tech_mode=is_tech, hw_cap=hw_top_cap, hw_used_ref=hw_top_ref,
             seen_titles=sec_seen_titles,
         )
         top_dom = pick_balanced(
-            dom_pool, 2, seen_fps, seen_urls,
+            dom_pool, 0, seen_fps, seen_urls,
             max_per_source=2, prefer_rich=True,
             tech_mode=is_tech, hw_cap=hw_top_cap, hw_used_ref=hw_top_ref,
             seen_titles=sec_seen_titles,
@@ -1433,10 +1401,10 @@ def render_html(
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">
 <tr>
 <td align="left" valign="middle"><span style="display:inline-block;padding:1px 6px;margin-right:6px;background-color:#FF5500;color:#FFFFFF;border-radius:3px;font-size:11px;font-weight:800;vertical-align:middle;">热榜</span><span style="font-size:17px;font-weight:800;color:#111827;vertical-align:middle;">每日新闻简报</span><span style="font-size:12px;color:#EA580C;font-weight:700;margin-left:5px;vertical-align:middle;">{html.escape(edition['slot'])}</span></td>
-<td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:#F3F4F6;color:#374151;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">外{intl_pct}%:内{dom_pct}%</span></td>
+<td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:#F3F4F6;color:#374151;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">100%海外</span></td>
 </tr>
 </table>
-<div style="margin:5px 0 0 0;font-size:11.5px;color:#6B7280;line-height:1.4;">{safe_date} 北京时间 · 共 {total_count} 条（国外 {intl_count} · 国内 {dom_count}） · <a href="{html.escape(PAGES_BASE_URL, quote=True)}/" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600;">网页总览 &rarr;</a></div>
+<div style="margin:5px 0 0 0;font-size:11.5px;color:#6B7280;line-height:1.4;">{safe_date} 北京时间 · 共 {total_count} 条 · 100% 海外来源 · <a href="{html.escape(PAGES_BASE_URL, quote=True)}/" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600;">网页总览 &rarr;</a></div>
 </td></tr>
 <tr><td style="padding:7px 12px;background-color:#FFF7ED;border-bottom:1px solid #FFEDD5;font-size:11px;color:#9A3412;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">{nav_pills}</td></tr>
 {"".join(section_blocks)}
