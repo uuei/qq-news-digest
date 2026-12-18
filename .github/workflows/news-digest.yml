@@ -1,0 +1,58 @@
+name: QQ Mail News Digest
+
+on:
+  schedule:
+    # 北京时间 07:00（早间新闻）= UTC 23:00（前一日）
+    - cron: "0 23 * * *"
+    # 北京时间 12:00（午间新闻）= UTC 04:00
+    - cron: "0 4 * * *"
+    # 北京时间 22:00（晚间新闻）= UTC 14:00
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qq-news-digest
+  cancel-in-progress: false
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch news and send QQ Mail digest
+        env:
+          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
+          QQ_SMTP_CODE: ${{ secrets.QQ_SMTP_CODE }}
+          # 可选：日后如需开启 AI 中文翻译与 1-2 句精炼摘要，在 Secrets 中配置即可
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python digest.py
+
+      - name: Commit updated sent_history.json
+        run: |
+          if git diff --quiet sent_history.json; then
+            echo "sent_history.json unchanged, skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sent_history.json
+          git commit -m "chore: update sent_history.json [skip ci]"
+          git push
