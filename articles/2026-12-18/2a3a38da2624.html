@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>StereoGraft：通过立体分支生成免训练文本到立体视频 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#FEFCE8;color:#713F12;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">Hugging Face</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">HF Daily Papers</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">StereoGraft：通过立体分支生成免训练文本到立体视频</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​4​6 北京时间 · 晚间版</div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">立体视频生成需要两个视图在共享表面上一致，同时连贯地合成仅一只眼可见的区域。我们提出了 StereoGraft，这是一种无需训练的方法，可将冻结的文本到视频模型转变为可控的立体视频生成器。我们的主要观察结果是，在精细的外观细节出现之前，从中间视频预测估计的深度在采样早期就稳定下来。这使我们能够通过深度引导的潜在扭曲从左视图的持续采样轨迹中分支出右视图，从而使大多数采样步骤可用于合成新的可见区域。为了在两个视图的发展过程中保持一致，我们引入了一个供体链：定期刷新将共享表面与不断发展的左视图对齐，同时保留右分支自己在不遮挡区域中的预测。该机制支持并发采样，无需修改生成器的权重或架构。同样的方法通过反转将现有视频转换为立体声，并直接控制这两项任务中的立体声分离。 Wan 2.1 和 LTX-2.3 上的实验证明了该方法在视频骨干网中的适用性。在 Wan 2.1 上，StereoGraft 在两项任务的所有四种测试视差设置下，在评估方法中实现了最佳立体质量和右视图图像质量得分。与最接近的免训练基线相比，它在真实视频转换中减少了 18-22% 的多视图不一致性，并在不到一半的时间内从文本生成立体视频。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://huggingface.co/papers/2612.29130" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://huggingface.co/papers/2612.29130" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://huggingface.co/papers/2612.29130</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

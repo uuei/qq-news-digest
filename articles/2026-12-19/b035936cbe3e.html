@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>计算 2 的幂的倒数 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=tech_info" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #2563EB;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EFF6FF;color:#1E3A8A;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">科技资讯</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">计算 2 的幂的倒数</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌0‌:‌4‌8 北京时间 · 早间版</div>
+    
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">问题：计算一个数以 2 的幂为模的模逆。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">讨论：每个奇数都有一个以 2 的任意幂为模的乘法逆元。虽然上面的算法产生了这个逆，但它是以一种奇怪的方式实现的。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">求乘法逆元的典型算法是扩展欧几里得算法，我早在 2014 年就在博客《有限域编程》中介绍过该算法，作为椭圆曲线系列文章的一部分。该算法通过计算除法的余数来进行操作，并且适用于任何模数。该算法不需要任何除法，因为模数是 2 的幂。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">奇怪的部分是注释，#Apply Newton&#x27;s method。事实上，牛顿-拉夫森方法是一种数值分析算法，通过跟踪实值函数的导数来估计实值函数的近似根。这是最初的“梯度下降”技术之一。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">牛顿法是近似法，适用于浮点运算。但这里的目标是找到离散模逆。牛顿方法怎么可能适用呢？它在什么意义上收敛？</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我们首先简单证明该算法是有效的。修复输入 $a$，我们想要对 $2^k$ 取模求逆（并修复 $k$）。证明将确保以下循环不变式：在步骤 $i = 0, \dots, k$ 时，中间值 $x_i$ 满足 $x_i * a \equiv 1 \mod 2^{2^i}$。请注意，每一步指数都会加倍。随着 $i$ 的增长，$2^i$ 最终将达到 $k$，此时我们已经找到了所需的逆。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">基本情况 $i=0$：由于 $a$ 是奇数且 $x_0 = 1$，因此它们的乘积为 1 mod 2。现在假设我们处于步骤 $i$，并且我们希望显示为 $x_{i+1}$ 给出的公式满足步骤 $i+1$ 的不变量。也就是说，我们假设 $x_i \cdot a \equiv 1 \mod 2^{2^i}$。另一种表达方式是存在一些整数 $t_i$ 使得</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">然后，我们可以为 $x_{i+1}$ 编写相同的公式，并根据其定义对其进行扩展：</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">检查最后一个表达式 $(1 - ax_i)^2$。括号内是归纳假设，可以用 $t_i 2^{2^i}$ 替换。将其平方即可将指数乘以 2，因此我们有：</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">又名 $ax_{i+1} \equiv 1 \mod 2^{2^{i+1}}$，完成证明。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">通过进一步屏蔽掉代码中的最低位，我们确保最终结果符合 $[0, 2^k)$ 范围。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">这解释了为什么该算法有效，但没有解释我们如何得到这个奇怪的公式。它与牛顿法中的公式相同，我们使用“导数”$f&#x27;(x) = -a$ 找到函数 $f(x) = 1 - ax$ 的“根”。我想说我并不完全理解这背后的历史，但它来自一位名叫 Kurt Hensel 的数学家，这个算法起作用的原因有时被称为“亨塞尔提升引理”。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://www.jeremykun.com/2026/12/15/computing-an-inverse-modulo-a-power-of-two" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://www.jeremykun.com/2026/12/15/computing-an-inverse-modulo-a-power-of-two" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://www.jeremykun.com/2026/12/15/computing-an-inverse-modulo-a-power-of-two</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>联合离散扩散 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=huggingface" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #CA8A04;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#FEFCE8;color:#713F12;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">Hugging Face</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">HF Daily Papers</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">联合离散扩散</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌8‌日‌ 周五 2‌3‌:‌4‌5 北京时间 · 晚间版</div>
+    <div style="margin:12px 0 16px 0;padding:10px 14px;background:#F9FAFB;border:1px solid #E5E7EB;border-left:3px solid #CA8A04;border-radius:8px;"><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">类型</span><span style="color:#111827;font-weight:600;word-break:break-word;">论文（Daily Papers）</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">arXiv ID</span><span style="color:#111827;font-weight:600;word-break:break-word;">2612.29437</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">作者数</span><span style="color:#111827;font-weight:600;word-break:break-word;">2 位</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">点赞</span><span style="color:#111827;font-weight:600;word-break:break-word;">3</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">讨论数</span><span style="color:#111827;font-weight:600;word-break:break-word;">1</span></div></div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">离散扩散语言模型可以并行生成许多标记，但通常在一个步骤内独立采样每个标记。在低步数下质量会急剧下降，从而激发了联合代币分配的易于处理的模型。我们引入了联合离散扩散（JoDD），它将一个小的线性链条件随机场（CRF）头添加到冻结的扩散主干中，以通过精确的全词汇归一化、边缘化和采样来对缺失令牌的联合分布进行建模。有两个想法使这项工作在实践中发挥作用：成对转换的低等级上下文参数化几乎不会增加开销，以及一次性对所有缺失标记进行评分的揭示所有目标。标准小显示 ELBO 训练很少同时显示相邻标记，因此对标记依赖性的监督较弱； Reveal-all 训练消除了这个瓶颈，让单个头可以处理任何去噪预算。在四个冻结主干（iLLaDA、Dream、MDLM 和 Duo）中，单个 sim100k 参数头的性能比本机解码快一半（1.9 倍吞吐量），并且匹配令牌熵。从 iLLaDA 上的人类文本竞技场评估来看，审稿人强烈喜欢 JoDD，而不是慢 1.7 倍的微调模型和其他联合方法。最后，单个跨域共享头将这些增益扩展到数学和代码，匹配微调的准确性大约快 1.2 倍——每一步采样多个令牌的任务本质上是困难的。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://huggingface.co/papers/2612.29437" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a><a href="https://arxiv.org/abs/2612.29437" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 14px;margin:0 0 0 8px;background:#F3F4F6;color:#1F2937;border:1px solid #D1D5DB;text-decoration:none;border-radius:8px;font-size:13.5px;font-weight:600;">arXiv 摘要页 &rarr;</a><a href="https://arxiv.org/pdf/2612.29437.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 14px;margin:0 0 0 8px;background:#F3F4F6;color:#1F2937;border:1px solid #D1D5DB;text-decoration:none;border-radius:8px;font-size:13.5px;font-weight:600;">arXiv PDF &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://huggingface.co/papers/2612.29437" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://huggingface.co/papers/2612.29437</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

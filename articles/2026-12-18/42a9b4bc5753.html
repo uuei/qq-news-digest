@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>丢失fnm/hotd0g - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#F0FDFA;color:#134E4A;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">GitHub 开源</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">GitHub Search</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">丢失fnm/hotd0g</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​4​3 北京时间 · 晚间版</div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">近期高星开源项目 lostfnm/hotd0g</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">Hotd0g 是 iOS 15.0 至 27.3 (RC) 的沙箱逃逸工具。 （注：截至撰写本文时，Hotd0g 为 0 day。一旦最终修复，本节将进行更新。）</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">Hotd0g 可以读取和写入以下根目录以及其下的任何移动设备（不包括 Keychain、TCC 和 live Health）：</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">/private/var/mobile/Containers` - `/private/var/mobile/Media` - `/private/var/mobile/Library`</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">siriactionsd` 协调在快捷方式应用程序中创建的快捷方式的运行和同步，以及其他与快捷方式相关的辅助任务。它作为“移动”运行，但有一堆沙箱异常并公开 XPC 接口。它看起来很有趣，所以我决定花一些时间和代币在上面。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">接下来，我将描述我在探索 VoiceShortcuts 时发现的内容，以及如何设法将其与“PhotosFileProvider”中的另一个错误链接起来，以大幅提高其影响。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">您应该知道，进程可以创建一个沙箱扩展，然后使用该扩展来访问否则不可用的特定路径/文件。您实际获得这些扩展之一的方法之一是解析书签。你给 iOS 一个书签，它会找出它指向的内容并返回一个带有沙箱扩展的 URL。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">书签（`NSURL`书签数据）是一个记录表。对我们来说真正重要的是 FileProvider 标识符：</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">是 Apple 对标识符的完整性检查，即针对提供商/域/项目的每个应用程序 HMAC-SHA256。这肯定会按预期工作......</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://github.com/lostfnm/hotd0g" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://github.com/lostfnm/hotd0g" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://github.com/lostfnm/hotd0g</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

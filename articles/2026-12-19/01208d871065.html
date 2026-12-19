@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>新版本的 CockroachDB 将是闭源的 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=tech_info" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #2563EB;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EFF6FF;color:#1E3A8A;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">科技资讯</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">新版本的 CockroachDB 将是闭源的</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌0‌:‌0‌9 北京时间 · 早间版</div>
+    
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Cockroach Labs 的存在是为了解决数据基础设施中一些最困难的问题。我们的客户依靠我们提供一个数据库，该数据库能够在中断中生存，在全球范围内扩展，并且发展得足够快，以满足以不可预测的方式变化的需求。这一使命驱动着我们做出的每一个决定，包括我们如何管理和分发源代码。从一开始，CockroachDB 就作为开源项目发布。 2019 年，我们过渡到业务源代码许可证，2024 年，我们进一步发展了我们的许可模式，以围绕 CockroachDB 软件许可证进行巩固。通过每一项更改，我们都保持了保持 CockroachDB 源代码公开可用的承诺，通常称为“源可用”。我们当时相信，现在仍然相信，软件构建方式的透明度可以促进信任并有助于更广泛的生态系统。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">然而，现在公开的源代码所带来的风险是两年前还不存在的。安全性是重中之重。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">人工智能改变了代码的使用、分析和复制方式。大型语言模型可以以从根本上改变源可用性的安全计算的规模和速度来呈现实现细节、内部逻辑和架构模式。曾经需要深入的手动分析才能找到的攻击面现在可以快速、大规模地识别。公开可见代码中的漏洞被发现和利用的速度比部署修复程序的速度更快。我们在 Mythos 中亲眼目睹了这一情况：在保持我们的消息来源公开的同时防御人工智能辅助分析，意味着我们将一只手绑在背后进行战斗。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">除了安全之外，随着人工智能成为代码编写和派生方式的核心，历来保护源代码（尤其是版权）的法律框架正在进入真正不确定的领域。现在可以以以前不可行的规模对公开可用的代码库进行监控和功能复制。这些不是理论上的问题。我们已经看到早期现实世界中人工智能被用来生产受保护软件的功能复制品的例子，而且这种趋势正在加速。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">这些动态使我们做出了一个简单的决定：今后，新版本的 CockroachDB 源代码将不再发布到我们的公共存储库。这也适用于我们的高性能存储引擎 Pebble，它同样将转向私人开发。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">需要明确的是：我们的许可条款不会改变。 CockroachDB 继续根据 CockroachDB 软件许可证获得许可。发生的变化是新版本的源代码将不再公开可见。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">现有的开源存储库不会去任何地方，但是，我们将不再维护或更新它，但它仍然按原样可用。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我们能够代表依赖 CockroachDB 的企业快速创新，这要求我们保护创新背后的知识产权。随着公开源代码的安全和法律保护受到侵蚀，继续发布我们的核心知识产权会给我们的业务以及依赖我们不断改进产品的客户带来风险。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我们知道，一些客户和社区成员依赖我们的公共源代码来完成工作流程，例如了解 CockroachDB 内部结构、归档问题或参考实施细节。我们准备了详细的常见问题解答，解决了未来如何支持这些工作流程。如果您有此处未涵盖的问题，请联系您的客户团队或我们的支持渠道。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我们认识到，这一决定属于关于开源在人工智能驱动的世界中的作用的更广泛的讨论。我们想直接说：我们仍然相信开源。但我们也相信，经过深思熟虑的应用，开源是最有效的，而且并非每个代码库都具有相同的风险状况。通用的 Go 库和专有的分布式数据库代表了根本不同的安全和 IP 考虑因素，我们认为对它们进行区别对待是合理的。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://www.cockroachlabs.com/blog/source-code-protection" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://www.cockroachlabs.com/blog/source-code-protection" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://www.cockroachlabs.com/blog/source-code-protection</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

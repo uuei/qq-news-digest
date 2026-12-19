@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>Anthropic 验证的 Rattle 解析器中的三个错误 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=ai_focus" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #6366F1;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EEF2FF;color:#312E81;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">AI 焦点</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">Anthropic 验证的 Rattle 解析器中的三个错误</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌0‌:‌0‌9 北京时间 · 早间版</div>
+    
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我在 Rattle 的语法中发现了三个错误，Rattle 是 Anthropic 的一种新的类似 Rust 的语言，其解析器已经过正式验证。 Anthropic 昨天将其作为研究预览版与 AnTT 一起发布，AnTT 是编写其合约和证明的证明助手。这是其中一个错误。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Rattle 拒绝此文件。将 &#x27;a&#x27; 替换为 1 并且它接受它。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">经过验证的解析器怎么可能有错误？有一个关于数学家猎杀狮子的老笑话。你如何捕捉狮子？ 《对大型狩猎数学理论的贡献》中的方法之一大致是这样的：建造一个小笼子，走进其中，并将世界的其他部分定义为笼子的内部。现在狮子在笼子里，而你在外面。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">拉特的正确性证明有点类似。它的解析器被证明符合它的规范，即编写为可执行程序的语法。经过验证检查，解析器似乎完全按照规范执行。该规范只是说了一些与作者可能的意思略有不同的内容。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">那么这些是错误吗？无论哪种方式你都可以争论。根据定义，解析器是正确的，并且它拒绝的程序在形式上不是 Rattle。但我认为没有人打算在 char 文字之前进行提示来破坏匹配，或者让名为 spec 的超级特征来破坏特征声明。程序被拒绝是由于规范编写方式的意外，而不是设计。这就是我所说的错误。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">所有这三个都带有一个控件，一个在一些标记上有所不同并被接受的程序。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">字符文字之前和数字之前的提示相同。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">提示是像 #[allow(...)] 这样的属性，它没有说明程序的含义。 Rattle 允许在匹配臂、参数和语句之前进行提示，并删除它们。它会检查提示的每个标记是否有杂乱，并且该检查还会在结束后立即查看标记 ] 。当该标记是字符串、字符或字节文字时，提示将被拒绝并且文件失败。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">名为spec 的特征作为最后一个边界，后面还有另一个边界。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">单词always、cancels、panics_only_if、spec和total_if开始合同条款，但在其他地方是普通名称。在边界列表之后，解析器在 { 后面的单词处停止，因此 -&gt; impl Tr 总是 {..} 有效。即使在特征的边界之后，任何子句都不能成立，它也会这样做。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">impl Copy 返回类型之后的目标子句，与位于同一位置且前面没有边界的 Ensure 进行比较。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">在 Rattle 中，有两个不同的事物以 for 开头。一个是更高级别的边界， for&lt;&#x27;a&gt; Fn(&amp;&#x27;a u8) ，另一个是声明一个目标合同的子句， for &quot;x86-64-v3&quot; { .. } 。在一系列边界之后，解析器将任何 for 作为另一个边界的开始，因此目标子句被读取为一个并且文件失败。检查边界 for 之后的 &lt; 就足够了。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://modulovalue.com/blog/bugs-in-a-verified-parser" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://modulovalue.com/blog/bugs-in-a-verified-parser</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>1密码自动填充泄露的姓名、电子邮件和部分卡号 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EFF6FF;color:#1E3A8A;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">科技资讯</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">1密码自动填充泄露的姓名、电子邮件和部分卡号</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​1​8 北京时间 · 晚间版</div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">我们发现 1Password 的自动填充菜单会将您的姓名、电子邮件地址以及每张已保存卡的前四位数字和最后四位数字泄露到您在保险库解锁时访问的任何网页。一个页面可以在后台完成所有操作，其字段和 1Password 菜单完全隐藏。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">1Password 修复了版本 8.12.48.25 中的卡号泄露问题和版本 8.12.50.20 中的姓名泄露问题，但电子邮件地址在默认设置下仍然会泄露。因此，请更新您的扩展程序，关闭其设置中的“在自动填充建议中显示电子邮件和用户名”，然后在您的保管库解锁的情况下打开我们的演示页面，看看您的保管库仍然泄漏什么。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">该页面实际上看不到 1Password 的自动填充菜单。浏览器使菜单内容远离页面，并且这种保护仍然有效。但页面仍然可以知道菜单有多高，事实证明这已经足够了。 1Password 在您键入时会过滤菜单，因此我们的页面会将猜测写入其自己的字段中，并检查菜单是否仍然存在。如果是，则您保存的内容包含该猜测，我们会再添加一个字符并重试。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">内联菜单是 1Password 浏览器扩展在姓名、电子邮件或卡片字段下显示的下拉菜单，可提供填写内容。该扩展将其绘制在一个封闭的影子 root 内，这是页面自身的 JavaScript 无法查看的页面的一部分，因此页面无法读取这些条目。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">1Password 在您键入时过滤菜单。字段中不包含文本的条目将被删除，菜单也会变短。该字段属于页面，因此我们的页面集中其自己的输入之一来打开菜单并自行编写文本。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://www.terra.security/blog/1leak-1password-autofill-leak" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://www.terra.security/blog/1leak-1password-autofill-leak" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://www.terra.security/blog/1leak-1password-autofill-leak</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

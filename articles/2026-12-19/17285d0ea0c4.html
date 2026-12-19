@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../github.html#item-17285d0ea0c4" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回GitHub 开源</a>
+    <span style="font-size:11.5px;color:#6B7280;">GitHub Trending</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#F0FDFA;color:#0F766E;font-size:11.5px;font-weight:700;">GitHub 开源</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌1‌:‌5‌8 北京时间 · GitHub Trending</div>
+    <div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;"><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">主要语言</span><span style="color:#111827;font-weight:600;word-break:break-word;">Python</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Stars</span><span style="color:#111827;font-weight:600;word-break:break-word;">65.9k（今日 +719）</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Forks</span><span style="color:#111827;font-weight:600;word-break:break-word;">11.6k</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">许可证</span><span style="color:#111827;font-weight:600;word-break:break-word;">MIT</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">最近更新</span><span style="color:#111827;font-weight:600;word-break:break-word;">2026-12-19</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Topics</span><span style="color:#111827;font-weight:600;word-break:break-word;">advanced-driver-assistance-systems · driver-assistance-systems · robotics</span></div></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">openpilot 是一个机器人操作系统。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">目前，它升级了超过 325 款支持的汽车的驾驶员辅助系统。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">文档 · 路线图 · 贡献 · 社区 · 在逗号四上尝试</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在汽车中使用 openpilot</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">要在汽车中使用 openpilot，您需要四件事： 1. **支持的设备：** 逗号四，可在 comma.ai/shop/comma-four 上获取。 2. **软件：** 逗号四的设置过程允许用户输入自定义软件的 URL。使用 URL `openpilot.comma.ai` 安装发行版本。 3. **支持的汽车：** 确保您拥有超过 325 辆支持的汽车之一。 4. **汽车线束：** 您还需要一个汽车线束将逗号四连接到您的汽车。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">我们有关于如何在汽车上安装线束和设备的详细说明。请注意，可以在其他硬件上运行 openpilot，尽管它不是即插即用的。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">支持直接运行“master”和其他分支，但建议运行以下预构建分支之一：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">|逗号四分支|逗号 3X 分支 |网址 |描述 | | `release-mici` | `release-tizi` | openpilot.comma.ai |这是 openpilot 的发布分支。 | | `release-mici-staging` | `发布-tizi-staging` | openpilot-test.comma.ai |这是发布的暂存分支。使用它可以稍微提前获得新版本。 | | `每晚` | `每晚` | openpilot-nightly.comma.ai |这是前沿开发分支。不要指望它会稳定。 | | `每夜开发` | &#x27;奈特</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">对于栗子，使用以下安装程序 URL：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">|分支机构 |网址 |描述 | | `每晚栗子` | installer.comma.ai/commaai/nightly-chestnut | installer.comma.ai/commaai/nightly-chestnut |这是前沿开发分支。不要指望它会稳定。 | | `每晚栗子开发` | installer.comma.ai/commaai/nightly-chestnut-dev | 安装程序与每晚相同，但包括某些汽车的实验性开发功能。 |</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">开始开发 openpilot</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">openpilot 是由 comma 和像您这样的用户开发的。我们欢迎 GitHub 上的拉取请求和问题。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">加入社区 Discord 查看贡献文档 查看 openpilot 工具 代码文档位于 docs.comma.ai 有关运行 openpilot 的信息位于社区 wiki</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">想要在 openpilot 上工作并获得报酬吗？ comma 正在招聘并为外部贡献者提供大量奖励。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">openpilot 遵守 ISO26262 准则，请参阅 SAFETY.md 了解更多详细信息。 openpilot 具有在每次提交时运行的软件在环测试。执行安全模型的代码是用 C 编写的，有关更多详细信息，请参阅 opendbc 和 panda 代码的严格性。 opendbc 为每辆受支持的汽车提供软件在环安全测试。在内部，我们有一个硬件在环测试套件，可以在设备上构建和测试 openpilot。 panda 有额外的硬件在环测试。我们运行最新的操作</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">openpilot is released under the MIT license. Some parts of the software are released under other licenses as specified.</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/commaai/openpilot" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#0F766E;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

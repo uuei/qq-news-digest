@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI 系统课程 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <header class="masthead">
+    <div style="font-size:17px;font-weight:800;color:#111827;">AI 系统与底座 · 60 天课程目录</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌8‌:‌0‌0 北京时间 · 当前进度 Day 02/60</div>
+  </header>
+  <nav class="tabs-bar"><a class="tab-btn" href="index.html">AI 焦点 <span class="tab-cnt">25</span></a><a class="tab-btn active" href="course.html">AI 系统课程 <span class="tab-cnt">60</span></a><a class="tab-btn" href="github.html">GitHub 开源 <span class="tab-cnt">0</span></a><a class="tab-btn" href="huggingface.html">Hugging Face <span class="tab-cnt">0</span></a><a class="tab-btn" href="tech.html">科技资讯 <span class="tab-cnt">18</span></a></nav>
+  <main><a class="card" id="item-course-day-02" data-card-id="item-course-day-02" href="articles/2026-12-19/course-day-02.html" style="background:#F0FDFA;border-bottom:2px solid #99F6E4;"><div style="font-size:11px;font-weight:800;color:#0F766E;margin-bottom:4px;">今日精讲 · AI 系统课程 · S0D02</div><div class="card-title" style="color:#115E59;">Day 02/60 · 内存层次与传输瓶颈（VRAM/HBM/SRAM/PCIe 与 Roofline）</div><div class="card-sum" style="color:#134E4A;">阶段0「零基础全景地基与术语扫盲」· 算力像切菜刀速，显存带宽像端菜速度；端菜太慢时刀再快也只能干等——这就是 Roofline 图最直观的含义。</div><div class="card-meta"><span style="color:#0D9488;font-weight:700;">点击展开术语速查 / 图解 / 实操代码 / 自检题 &rarr;</span></div></a><div class="stage-box"><div class="stage-hdr"><span>阶段 0 · 零基础全景地基与术语扫盲</span><span>Day 01–10</span></div><a class="day-row done" id="item-course-day-01" data-card-id="item-course-day-01" href="articles/2026-12-19/course-day-01.html"><span>Day 01 · 全局视角与度量单位（CPU vs GPU、推理链路与精度字节）</span><span class="badge" style="background:#CCFBF1;color:#0F766E;">已解锁</span></a><a class="day-row today" id="item-course-day-02" data-card-id="item-course-day-02" href="articles/2026-12-19/course-day-02.html"><span>Day 02 · 内存层次与传输瓶颈（VRAM/HBM/SRAM/PCIe 与 Roofline）</span><span class="badge" style="background:#0D9488;color:#FFFFFF;">今日</span></a><div class="day-row upcoming" id="item-course-day-03"><span>Day 03 · GPU 执行模型与并行术语（Thread/Warp/Block/Grid/SM/SIMT）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-04"><span>Day 04 · Transformer 推理数学底座（GEMM/GEMV/QKV/RoPE/SwiGLU/MoE）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-05"><span>Day 05 · 显存、批处理与服务核心指标（KV Cache/GQA/MLA/TTFT/TPOT）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-06"><span>Day 06 · 量化、编译与算子栈术语（PTQ/QAT/AWQ/GPTQ/Fusion/PTX/Triton）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-07"><span>Day 07 · 分布式并行术语（DP/TP/PP/EP/CP/ZeRO 与集合通信）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-08"><span>Day 08 · 后训练与对齐术语（SFT/LoRA/DPO/GRPO/RLVR/蒸馏）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-09"><span>Day 09 · PD 分离、控制面与 Rust 基础设施术语</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-10"><span>Day 10 · 阶段 0 结业自检：用一张图串起从文字到 GPU 的全链路</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div><div class="stage-box"><div class="stage-hdr"><span>阶段 1 · 硬件定量心算 + 显存/算力账本 + Roofline 实测</span><span>Day 11–18</span></div><div class="day-row upcoming" id="item-course-day-11"><span>Day 11 · H100 vs RTX 4090 真实硬件账本与理论极限心算</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-12"><span>Day 12 · Transformer 参数量与权重显存精确账本（7B/32B/70B）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-13"><span>Day 13 · KV Cache 与激活显存预算表（并发 × 上下文矩阵）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-14"><span>Day 14 · 算术强度 (AI) 实算：GEMM、GEMV 与 Attention 对比</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-15"><span>Day 15 · PyTorch 实测脚本：带宽测试与 Matrix Mul Roofline 打点</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-16"><span>Day 16 · Prefill TTFT 与 Decode TPOT 定量延迟建模</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-17"><span>Day 17 · Memory-Bound 算子融合收益定量实验</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-18"><span>Day 18 · 阶段一复盘：提交你的 7B/70B 显存与 Roofline 建模脚本</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div><div class="stage-box"><div class="stage-hdr"><span>阶段 2 · 推理机制深潜（KV / GQA / Prefix / 投机）</span><span>Day 19–27</span></div><div class="day-row upcoming" id="item-course-day-19"><span>Day 19 · KV Cache 生命周期与 PagedAttention 页表深入</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-20"><span>Day 20 · MHA / GQA / MQA / MLA 显存与解码带宽对比</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-21"><span>Day 21 · Continuous Batching 与迭代级调度器状态机</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-22"><span>Day 22 · Chunked Prefill 参数调优（TTFT vs TPOT 权衡）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-23"><span>Day 23 · Prefix Caching 与 RadixAttention（SGLang 基数树）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-24"><span>Day 24 · 投机解码（Speculative Decoding）数学与无损验证</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-25"><span>Day 25 · MTP / EAGLE 投机变体与草稿头设计</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-26"><span>Day 26 · Constrained Decoding（JSON Schema / FSM / Jump-Forward）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-27"><span>Day 27 · 阶段二复盘：高并发推理机制选型矩阵</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div><div class="stage-box"><div class="stage-hdr"><span>阶段 3 · 量化实战 + vLLM / SGLang / llama.cpp 调优</span><span>Day 28–36</span></div><div class="day-row upcoming" id="item-course-day-28"><span>Day 28 · 量化数学基础：对称/非对称与 Per-Group 缩放</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-29"><span>Day 29 · Weight-Only 量化：AWQ、GPTQ 与 Marlin Kernel</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-30"><span>Day 30 · W8A8 / FP8 量化（SmoothQuant 与动态缩放）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-31"><span>Day 31 · KV Cache 量化（FP8 / INT8 KV）与长文本回归评测</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-32"><span>Day 32 · llama.cpp 与 GGUF 本地部署/K-Quant 体系</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-33"><span>Day 33 · vLLM 生产启动参数与显存/并发调优</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-34"><span>Day 34 · SGLang RadixAttention 部署与高命中调优</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-35"><span>Day 35 · 标准压测：泊松到达、Goodput 与 vLLM/SGLang 对比</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-36"><span>Day 36 · 阶段三复盘：精度-延迟-成本三维决策报告</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div><div class="stage-box"><div class="stage-hdr"><span>阶段 4 · Triton 融合算子 + CUDA + Nsight Profiler</span><span>Day 37–45</span></div><div class="day-row upcoming" id="item-course-day-37"><span>Day 37 · Triton 编程模型与第一个 Vector Add Kernel</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-38"><span>Day 38 · Fused Softmax：Online Softmax 与 Warp Shuffle</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-39"><span>Day 39 · RMSNorm + Residual Add 融合 Kernel 实战</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-40"><span>Day 40 · RoPE 与 SwiGLU 融合 Kernel</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-41"><span>Day 41 · Tiled MatMul：分块、Shared Memory 与流水线</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-42"><span>Day 42 · CUDA C++ 入门与 Shared Memory Bank Conflict 消除</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-43"><span>Day 43 · CUDA Graphs 消除 CPU Launch Overhead</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-44"><span>Day 44 · PyTorch Profiler 与 Nsight Compute (ncu) 实战</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-45"><span>Day 45 · 阶段四复盘：CUDA C++ vs Triton 工程选型指南</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div><div class="stage-box"><div class="stage-hdr"><span>阶段 5 · FlashAttention、分布式、PD 分离与 RLVR</span><span>Day 46–52</span></div><div class="day-row upcoming" id="item-course-day-46"><span>Day 46 · FlashAttention-1/2/3 IO-Aware 原理与 Split-KV 解码</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-47"><span>Day 47 · 互联拓扑与集合通信（NVLink / IB / NCCL busbw）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-48"><span>Day 48 · Tensor Parallelism（Megatron TP）与 Pipeline Parallelism</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-49"><span>Day 49 · Ring Attention 长上下文与 MoE 专家并行（EP）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-50"><span>Day 50 · Prefill-Decode 分离（PD 分离）架构与 KV 传输</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-51"><span>Day 51 · 通信-计算重叠（Overlap）与 NCCL 调优</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-52"><span>Day 52 · 后训练与 RLVR/蒸馏 Infra（Rollout 瓶颈与 GRPO）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div><div class="stage-box"><div class="stage-hdr"><span>阶段 6 · Rust 运行时 / 控制面与结业复盘</span><span>Day 53–60</span></div><div class="day-row upcoming" id="item-course-day-53"><span>Day 53 · Rust 异步推理网关（Tokio / Axum / SSE 反压）</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-54"><span>Day 54 · Prefix-Aware 路由（sgl-router 思路）与负载均衡</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-55"><span>Day 55 · PyO3、candle 与 mistral.rs：Rust 运行时生态实战</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-56"><span>Day 56 · Tokenizer 服务、多级优先级队列与 TPM 限流</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-57"><span>Day 57 · Agentic 长工具调用、KV 调度与隔离沙箱</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-58"><span>Day 58 · 生产级可观测性、XID 故障与容灾降级 Runbook</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-59"><span>Day 59 · Capstone 综合项目：端到端 Rust 网关 + 压测与 Roofline 报告</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div><div class="day-row upcoming" id="item-course-day-60"><span>Day 60 · Day 60 结业复盘：AI Systems 架构评审 Checklist</span><span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div></div></main>
+</div><script>
+(function(){
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  var KEY = 'qq_digest_pos_course.html';
+  var lastId = '';
+  function savePos(cardId) {
+    var cid = cardId || lastId || '';
+    var y = window.scrollY || window.pageYOffset || 0;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ page: 'course.html', cardId: cid, scrollY: y, ts: Date.now() })); } catch (e) {}
+  }
+  function flashCard(el) {
+    if (!el) return;
+    el.classList.add('card-flash');
+    setTimeout(function() { el.classList.remove('card-flash'); }, 1200);
+  }
+  function restorePos() {
+    var targetId = (location.hash || '').replace(/^#/, '');
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!targetId && saved && saved.cardId) { targetId = saved.cardId; }
+    var run = function() {
+      if (targetId) {
+        var el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'instant', block: 'center' });
+          flashCard(el);
+          return;
+        }
+      }
+      if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+        window.scrollTo(0, saved.scrollY);
+      }
+    };
+    run();
+    requestAnimationFrame(function() { run(); setTimeout(run, 80); setTimeout(run, 220); });
+  }
+  document.addEventListener('click', function(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-card-id]') : null;
+    if (!a) return;
+    var cid = a.getAttribute('data-card-id');
+    lastId = cid;
+    try { history.replaceState(null, '', location.pathname + '#' + cid); } catch (e) {}
+    savePos(cid);
+  }, true);
+  window.addEventListener('pagehide', function() { savePos(); });
+  document.addEventListener('DOMContentLoaded', restorePos);
+  window.addEventListener('load', restorePos);
+  window.addEventListener('pageshow', function() { restorePos(); });
+})();
+</script></body></html>

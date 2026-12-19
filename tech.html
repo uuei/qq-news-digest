@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>科技资讯 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <header class="masthead">
+    <div style="font-size:17px;font-weight:800;color:#111827;">每日热榜简报 · 中文阅读版</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌8‌:‌0‌0 北京时间 · 晚间版 · 100%海外</div>
+  </header>
+  <nav class="tabs-bar"><a class="tab-btn" href="index.html">AI 焦点 <span class="tab-cnt">25</span></a><a class="tab-btn" href="course.html">AI 系统课程 <span class="tab-cnt">60</span></a><a class="tab-btn" href="github.html">GitHub 开源 <span class="tab-cnt">0</span></a><a class="tab-btn" href="huggingface.html">Hugging Face <span class="tab-cnt">0</span></a><a class="tab-btn active" href="tech.html">科技资讯 <span class="tab-cnt">18</span></a></nav>
+  <main><div class="sec-hdr" style="background:#EFF6FF;"><span style="font-size:14.5px;font-weight:800;color:#1E3A8A;">科技资讯</span><span style="font-size:11.5px;color:#2563EB;font-weight:600;">共 18 条 · 晚间版</span></div><a class="card" id="item-a89a998a1e6c" data-card-id="item-a89a998a1e6c" href="articles/2026-12-19/a89a998a1e6c.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">1</span>Wordle 今日：2026 年 12 月 18 日的答案和提示</div><div class="card-meta"><span>Mashable</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-a995e1c1d62e" data-card-id="item-a995e1c1d62e" href="articles/2026-12-19/a995e1c1d62e.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">2</span>送给拥有一切的爸爸的 6 件科技礼物</div><div class="card-meta"><span>Engadget</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-eafe47972cc0" data-card-id="item-eafe47972cc0" href="articles/2026-12-19/eafe47972cc0.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">3</span>随着 Neue Klasse 电动汽车的推出，宝马放弃了另一款汽油车</div><div class="card-meta"><span>Electrek</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-9775a4152608" data-card-id="item-9775a4152608" href="articles/2026-12-19/9775a4152608.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">4</span>吸血鬼幸存者的新“浪费时间”派对衍生品免费至周日</div><div class="card-meta"><span>The Verge</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-9b082b40d958" data-card-id="item-9b082b40d958" href="articles/2026-12-19/9b082b40d958.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">5</span>GTA 6 在线版年终赌注为 1%，24 小时内占市场总量的 77%</div><div class="card-meta"><span>shattered.io</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-361f322f366a" data-card-id="item-361f322f366a" href="articles/2026-12-19/361f322f366a.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">6</span>IO Interactive 正式推出《007 第一缕曙光》续集</div><div class="card-meta"><span>Game Informer</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-0748ec920d78" data-card-id="item-0748ec920d78" href="articles/2026-12-19/0748ec920d78.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">7</span>塞尔达传说第一部真人电影片段将于下周上映</div><div class="card-meta"><span>The Verge</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-0cc913a516fd" data-card-id="item-0cc913a516fd" href="articles/2026-12-19/0cc913a516fd.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">8</span>《堡垒之夜》突然取消了与 Palworld 的合作计划：“我们搞砸了一些事情”</div><div class="card-meta"><span>Kotaku</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-866883a585c7" data-card-id="item-866883a585c7" href="articles/2026-12-19/866883a585c7.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">9</span>DAZN 促销代码和优惠：获得 8 天免费试用 2027 年 1 月</div><div class="card-sum">Streaming live boxing, MMA, and global sports is more affordable when you use a DAZN promo…</div><div class="card-meta"><span>Wired</span><span class="badge" style="background:#FEE2E2;color:#991B1B;">付费墙</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-10d77ce70c7e" data-card-id="item-10d77ce70c7e" href="articles/2026-12-19/10d77ce70c7e.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">10</span>《沙丘：第三部分》中沙虫如何穿越阿拉基斯沙漠背后的物理原理</div><div class="card-meta"><span>WIRED</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-5c50b6c1f5cc" data-card-id="item-5c50b6c1f5cc" href="articles/2026-12-19/5c50b6c1f5cc.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">11</span>作为最近重玩原版 PSP 游戏的人，《Fate/Extra Record》在很多方面都让我感到惊讶</div><div class="card-meta"><span>RPG Site</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-67a01f22a92e" data-card-id="item-67a01f22a92e" href="articles/2026-12-19/67a01f22a92e.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">12</span>免费游戏日 – 《使命召唤：现代战争 4》、《NBA 2K27》、《Palworld》、《洛克人遗产合集 2》等</div><div class="card-meta"><span>XBOX Wire</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-b773e084e465" data-card-id="item-b773e084e465" href="articles/2026-12-19/b773e084e465.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">13</span>“意外黑客”接管了 Govee 设备——本可以控制其中 3700 万台设备</div><div class="card-meta"><span>9to5Mac</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-997d03769ded" data-card-id="item-997d03769ded" href="articles/2026-12-19/997d03769ded.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">14</span>iPhone Air 2、18 和 18e 模型详细介绍了其设计变化 - GSMArena.com 新闻</div><div class="card-meta"><span>GSMArena.com</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-3775f05caef5" data-card-id="item-3775f05caef5" href="articles/2026-12-19/3775f05caef5.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">15</span>立即在 Warhammer TV 上观看阿斯塔特 II</div><div class="card-meta"><span>Warhammer Community</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-30d2aeb3a3ae" data-card-id="item-30d2aeb3a3ae" href="articles/2026-12-19/30d2aeb3a3ae.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">16</span>《天堂怪奇》 PS5 试玩版被炒，RGG 工作室老板怒火中烧</div><div class="card-meta"><span>Push Square</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-3b21601ca7ec" data-card-id="item-3b21601ca7ec" href="articles/2026-12-19/3b21601ca7ec.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">17</span>三星将于 2027 年上半年为 GeForce NOW 带来 HDR10+ GAMING</div><div class="card-meta"><span>VideoCardz.com</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-f5edeb862508" data-card-id="item-f5edeb862508" href="articles/2026-12-19/f5edeb862508.html"><div class="card-title"><span style="color:#2563EB;margin-right:6px;">18</span>3.5 盎司的乐趣：XBOX Nano 控制器的制作</div><div class="card-meta"><span>XBOX Wire</span><span style="margin-left:auto;color:#2563EB;font-weight:600;">详情 &rarr;</span></div></a></main>
+</div><script>
+(function(){
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  var KEY = 'qq_digest_pos_tech.html';
+  var lastId = '';
+  function savePos(cardId) {
+    var cid = cardId || lastId || '';
+    var y = window.scrollY || window.pageYOffset || 0;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ page: 'tech.html', cardId: cid, scrollY: y, ts: Date.now() })); } catch (e) {}
+  }
+  function flashCard(el) {
+    if (!el) return;
+    el.classList.add('card-flash');
+    setTimeout(function() { el.classList.remove('card-flash'); }, 1200);
+  }
+  function restorePos() {
+    var targetId = (location.hash || '').replace(/^#/, '');
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!targetId && saved && saved.cardId) { targetId = saved.cardId; }
+    var run = function() {
+      if (targetId) {
+        var el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'instant', block: 'center' });
+          flashCard(el);
+          return;
+        }
+      }
+      if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+        window.scrollTo(0, saved.scrollY);
+      }
+    };
+    run();
+    requestAnimationFrame(function() { run(); setTimeout(run, 80); setTimeout(run, 220); });
+  }
+  document.addEventListener('click', function(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-card-id]') : null;
+    if (!a) return;
+    var cid = a.getAttribute('data-card-id');
+    lastId = cid;
+    try { history.replaceState(null, '', location.pathname + '#' + cid); } catch (e) {}
+    savePos(cid);
+  }, true);
+  window.addEventListener('pagehide', function() { savePos(); });
+  document.addEventListener('DOMContentLoaded', restorePos);
+  window.addEventListener('load', restorePos);
+  window.addEventListener('pageshow', function() { restorePos(); });
+})();
+</script></body></html>

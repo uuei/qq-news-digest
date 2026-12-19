@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>显示 HN：在配备 Mistral 5 Nano (95B) 的一台 RTX 3090 上为 107.9 tok/s (chonk.cpp) - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=ai_focus" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #6366F1;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EEF2FF;color:#312E81;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">AI 焦点</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">显示 HN：在配备 Mistral 5 Nano (95B) 的一台 RTX 3090 上为 107.9 tok/s (chonk.cpp)</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 0‌5‌:‌2‌7 北京时间 · 早间版</div>
+    
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Mistral 5 Nano (95B) 在一台 24 GB RTX 3090 上的速度为 107.9 tok/s。这是在 4,096 个令牌提示后生成的 128 个令牌的中位数。相同的设置以 576 tok/s 的速度读取提示。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">在简短的 Python 提示下，stock llama.cpp 生成了 28.0 tok/s 的冷值。使用 chonk.cpp 我得到了 93.1 Cold 和 99.4 Warm 。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">原生 MXFP4 专家保留在系统 RAM 中。测试 PC 具有 64 GB RAM，并使用高达 21.88 GiB 的专用 VRAM。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">在 Windows 上运行 |查看基准 |检查输出质量 |尝试 Colab G4</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">您需要一个修补过的 llama.cpp build ，包括 49.72 GiB Q8_0-MXFP4 目标和 1.80 GiB MTP-2 草案 GGUF （均托管在 Hugging Face 上）。启动器启动本地服务器。它假设您已经拥有二进制文件和权重。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">从存储库根目录中，将 $root 设置为您的权重目录，并将 $bin 设置为包含修补后的 llama-server.exe 的文件夹。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">启动器监听 127.0.0.1:8080 。对于冷热比较，请使用温度 0、种子 35028 和 cache_prompt=false 发送相同的提示两次。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">G4设置指南|笔记本</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">该笔记本电脑的目标是 96 GB RTX PRO 6000 Blackwell。下面的基准测试是在 3090 上运行的。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我使用了一台 RTX 3090、一台 Ryzen 9 9950X3D2、64 GB DDR5 和 Windows 11。基础是 llama.cpp #35028 at 80ca635e13fe0baadbb82861e5937b0400ce7ba2 。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">简短的提示。每次运行都会为同一 Python 任务生成 256 个标记，合并重叠的间隔。最终配置相对于库存的冷结果达到了 3.32 倍冷和 3.55 倍热。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">其他工作负载。 4k测试使用了重复通道。代码编辑使用单独的提示，并发测试测量跨请求的总吞吐量。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://github.com/V3sr/chonk.cpp" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://github.com/V3sr/chonk.cpp" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://github.com/V3sr/chonk.cpp</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>NES 的 BX3D 引擎 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EFF6FF;color:#1E3A8A;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">科技资讯</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">NES 的 BX3D 引擎</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​3​0 北京时间 · 晚间版</div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">发布计划 我仍在致力于更平滑的运动、修复图形故障以及扩展 BX3D。我计划在这些改进之后发布更多的技术细节和演示 ROM。 ——本杰·爱德华兹，2026 年 12 月</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">首先，您看到的是一个非常早期的、不完整的、实验性的 NES 3D 引擎原型。它仍在积极开发和优化中，因此这只是早期的外观。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">侏儒奥布洛是我在 2006 年左右开始写的奇幻小说中的一个角色，但从未完成，该小说基于我的 MUSH（一款基于文本的在线游戏）的背景故事。小说将《呼吸地球》命名为《呼吸地球》，这是一款第一人称红白机游戏，以火炬照亮的洞穴网络为背景，是我在 10 月份使用 Claude Code 和 Opus 5.5 创建的。我想要 20 世纪 90 年代的全屏、全动态视频，看起来类似于 Sega CD 游戏，但更加流畅。为了实现这一目标，我要求 Claude 以 20 世纪 90 年代的光线追踪风格提前渲染隧道视图，并将每张图片划分为 NES 可以显示的图块。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">一旦我有了一个可以将场景分割成渐变图块以进行着色的引擎，我就想：为什么不开发一个可以在 NES 上渲染任何 3D 对象的通用渐变库呢？</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">这个想法催生了一系列演示，Codex 开发了一个工具，可以通过将任何 3D 对象切片到图块库中来显示 NES 上的任何 3D 对象。之后，我决定尝试将这些技术应用到《超级马里奥 64》风格的 3D 平台游戏中。这催生了 Oblo at River Fork，这是一款平台游戏演示，玩家可以跑过一座岛屿并将镜头转向 Oblo。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">该盒存储了 32 个岛屿视图，每个摄像机角度对应一个视图。所有 32 个共享一个 8 × 8 像素图块库。明暗像素的图案使山丘呈现出逐渐的阴影，这种技术称为抖动。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">当 Oblo 移动时，NES 会跟踪他的位置、他下方地面的高度以及摄像机所面向的方向。它使用该信息来选择当前视图的图块。在演示视频的一个部分中，BX3D 概览中岛屿地图上的金色矩形显示了电视上出现的景观部分。该地图仅出现在概览中。即便如此，该游戏在真正的 NES 上完全独立运行，没有使用超出 MMC5 映射器功能的硬件加速。 1990 年，Konami 在 NES 的《恶魔城 III》中使用了任天堂的 MMC5 映射器芯片，它允许每个 8 × 8 块选择自己的调色板，从而实现更平滑的过渡。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">该卡带可存储 16 种尺寸的 Oblo 精灵。当他跑向或远离摄像机时，NES 在它们之间切换。当他跑到山后面时，NES 会隐藏精灵被山遮住的部分。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">BX3D 概述将在 EverDrive N8 Pro 上运行演示的原始 NES 的镜头与 Mesen 模拟器的录音结合起来。 River Fork 剪辑展示了原版 NES 上 38 秒的不间断游戏过程，直接从 CRT 电视拍摄。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">创建此演示后，我搜索了现有技术。我发现早期 NES 上的 3D 图形示例包括 Elite 中的线框空间场景和 vidstige 的 nes3d 演示中的旋转对象。后者在基于图块的压缩中独立探索了类似的想法。 BX3D 将这些原理应用到具有玩家控制的移动和摄像机定位的交互式 3D 环境中。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">如上所述，我主要受到世嘉 CD 游戏的全动态视频编解码器的启发。我还记得 20 世纪 90 年代 CD-ROM 游戏中使用的 Cinepak 视频压缩技术。我的飞跃是采用视频编解码器的想法并将其转变为 3D 编解码器。事实证明，其他人过去也这样做过。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">Benj Edwards 设计并指导了 BX3D。 OpenAI 的 Codex 运行 GPT-6.3 Astra 模型，编写了 Oblo 演示的所有代码。早期的 Breathing Earth 瓦片压缩技术是用 Claude Code 进行编码的。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://www.bxfoundry.com/bx3d" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://www.bxfoundry.com/bx3d" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://www.bxfoundry.com/bx3d</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

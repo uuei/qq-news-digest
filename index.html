@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI 焦点 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <header class="masthead">
+    <div style="font-size:17px;font-weight:800;color:#111827;">每日热榜简报 · 中文阅读版</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌8‌:‌0‌0 北京时间 · 晚间版 · 100%海外</div>
+  </header>
+  <nav class="tabs-bar"><a class="tab-btn active" href="index.html">AI 焦点 <span class="tab-cnt">25</span></a><a class="tab-btn" href="course.html">AI 系统课程 <span class="tab-cnt">60</span></a><a class="tab-btn" href="github.html">GitHub 开源 <span class="tab-cnt">0</span></a><a class="tab-btn" href="huggingface.html">Hugging Face <span class="tab-cnt">0</span></a><a class="tab-btn" href="tech.html">科技资讯 <span class="tab-cnt">18</span></a></nav>
+  <main><div class="sec-hdr" style="background:#EEF2FF;"><span style="font-size:14.5px;font-weight:800;color:#312E81;">AI 焦点</span><span style="font-size:11.5px;color:#6366F1;font-weight:600;">共 25 条 · 晚间版</span></div><a class="card" id="item-7f47c448d662" data-card-id="item-7f47c448d662" href="articles/2026-12-19/7f47c448d662.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">1</span>Panzura Nexus MCP 服务器向 AI 代理打开文件</div><div class="card-meta"><span>remio</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-eb1b389a9150" data-card-id="item-eb1b389a9150" href="articles/2026-12-19/eb1b389a9150.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">2</span>四个州起诉 Anthropic、OpenAI 等公司，要求其停止“高风险”人工智能。这是法律案例</div><div class="card-meta"><span>Forbes</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-77cf20d6ce22" data-card-id="item-77cf20d6ce22" href="articles/2026-12-19/77cf20d6ce22.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">3</span>OpenAI 发布 GPT-6.3 Astra</div><div class="card-meta"><span>Mashable</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-8bcb4c105603" data-card-id="item-8bcb4c105603" href="articles/2026-12-19/8bcb4c105603.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">4</span>推出具有全双工视频的 GPT-Live-1.2</div><div class="card-meta"><span>OpenAI</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-56757e24d808" data-card-id="item-56757e24d808" href="articles/2026-12-19/56757e24d808.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">5</span>问 ChatGPT 和 Claude 相同的问题，然后合并答案，价格为 60 美元</div><div class="card-meta"><span>Macworld</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-ac971af787f2" data-card-id="item-ac971af787f2" href="articles/2026-12-19/ac971af787f2.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">6</span>谁签署了人工智能代理的行动？</div><div class="card-meta"><span>HackerNoon</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-eb89fd904f54" data-card-id="item-eb89fd904f54" href="articles/2026-12-19/eb89fd904f54.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">7</span>ChatGPT 宕机了吗？ OpenAI 于 12 月 10 日星期四确认了这一消息。</div><div class="card-meta"><span>Mashable</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-e42a6bff8f71" data-card-id="item-e42a6bff8f71" href="articles/2026-12-19/e42a6bff8f71.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">8</span>Anthropic 扩大了 Claude 对人工智能研究的保障</div><div class="card-meta"><span>Reuters</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-b396328909f6" data-card-id="item-b396328909f6" href="articles/2026-12-19/b396328909f6.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">9</span>Coinbase 推出几乎所有应用程序功能的人工智能代理计划</div><div class="card-meta"><span>Bitcoin News</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-800d28d269ca" data-card-id="item-800d28d269ca" href="articles/2026-12-19/800d28d269ca.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">10</span>Linux 应用程序支持解决了 Googlebooks 的最大问题之一</div><div class="card-meta"><span>The Verge</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-a46d7d863c1f" data-card-id="item-a46d7d863c1f" href="articles/2026-12-19/a46d7d863c1f.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">11</span>莱文特·阿尔波格 (Levent Alpöge) 为“不寻常”行为道歉，并指责克劳德和他自己</div><div class="card-meta"><span>Business Insider</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-9475c4e5ceaf" data-card-id="item-9475c4e5ceaf" href="articles/2026-12-19/9475c4e5ceaf.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">12</span>华尔街分析师表示，到 2027 年底，Anthropic 股票的价值是多少</div><div class="card-meta"><span>Nasdaq</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-f4d7bf6a0435" data-card-id="item-f4d7bf6a0435" href="articles/2026-12-19/f4d7bf6a0435.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">13</span>SJSU 将培训政府雇员与人工智能代理合作</div><div class="card-meta"><span>GovTech</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-8db330755bbf" data-card-id="item-8db330755bbf" href="articles/2026-12-19/8db330755bbf.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">14</span>OPM 退休办公室推出人工智能代理以缓解客户服务挑战</div><div class="card-meta"><span>Federal News Network</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-570e7bdebfd6" data-card-id="item-570e7bdebfd6" href="articles/2026-12-19/570e7bdebfd6.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">15</span>AI 代理群有效吗？群体规模法则</div><div class="card-meta"><span>Paradigm Policy</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-963ff136a1a2" data-card-id="item-963ff136a1a2" href="articles/2026-12-19/963ff136a1a2.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">16</span>使用 Etched 从更好的模型到更快的推理</div><div class="card-meta"><span>OpenAI</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-b0f10bb7378b" data-card-id="item-b0f10bb7378b" href="articles/2026-12-19/b0f10bb7378b.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">17</span>美国人工智能领先地位是以美元计算的，而不是以人工智能投入使用的数量计算的</div><div class="card-meta"><span>The Tech Buzz</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-a4bc82b2ede6" data-card-id="item-a4bc82b2ede6" href="articles/2026-12-19/a4bc82b2ede6.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">18</span>随着股票飙升至历史新高，人为市值突破 2 万亿美元</div><div class="card-meta"><span>Yahoo Finance</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-6c5d6e3be65e" data-card-id="item-6c5d6e3be65e" href="articles/2026-12-19/6c5d6e3be65e.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">19</span>Meta Connect 2026总结：VR眼镜、新型AI眼镜、AI特工“缪斯”</div><div class="card-meta"><span>The Hollywood Reporter</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-972d50423d2c" data-card-id="item-972d50423d2c" href="articles/2026-12-19/972d50423d2c.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">20</span>使用 Spanner 上的代码图降低 AI 编码代理令牌成本</div><div class="card-meta"><span>Google Cloud</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-eee35a973a65" data-card-id="item-eee35a973a65" href="articles/2026-12-19/eee35a973a65.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">21</span>人工智能编码代理重新塑造墨西哥技术团队的形象</div><div class="card-meta"><span>Mexico Business News</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-c3d0e85402b9" data-card-id="item-c3d0e85402b9" href="articles/2026-12-19/c3d0e85402b9.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">22</span>随着 Beeble 引入新的 AI 原生环境，更多的 AI 代理管道正在出现</div><div class="card-meta"><span>No Film School</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-82f5ec5c0e69" data-card-id="item-82f5ec5c0e69" href="articles/2026-12-19/82f5ec5c0e69.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">23</span>Amazon Ergo 现已登陆 GitLab Duo Agent Platform</div><div class="card-meta"><span>about.gitlab.com</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-5e5f48532b9a" data-card-id="item-5e5f48532b9a" href="articles/2026-12-19/5e5f48532b9a.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">24</span>Perplexity 的新代理与多种模型合作</div><div class="card-meta"><span>The Register</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-f99226f4baeb" data-card-id="item-f99226f4baeb" href="articles/2026-12-19/f99226f4baeb.html"><div class="card-title"><span style="color:#6366F1;margin-right:6px;">25</span>Meta 发布 Muse Glimmer 1.5，用于在单个消费级 GPU 上进行编码</div><div class="card-meta"><span>Superpower Daily</span><span style="margin-left:auto;color:#6366F1;font-weight:600;">详情 &rarr;</span></div></a></main>
+</div><script>
+(function(){
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  var KEY = 'qq_digest_pos_index.html';
+  var lastId = '';
+  function savePos(cardId) {
+    var cid = cardId || lastId || '';
+    var y = window.scrollY || window.pageYOffset || 0;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ page: 'index.html', cardId: cid, scrollY: y, ts: Date.now() })); } catch (e) {}
+  }
+  function flashCard(el) {
+    if (!el) return;
+    el.classList.add('card-flash');
+    setTimeout(function() { el.classList.remove('card-flash'); }, 1200);
+  }
+  function restorePos() {
+    var targetId = (location.hash || '').replace(/^#/, '');
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!targetId && saved && saved.cardId) { targetId = saved.cardId; }
+    var run = function() {
+      if (targetId) {
+        var el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'instant', block: 'center' });
+          flashCard(el);
+          return;
+        }
+      }
+      if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+        window.scrollTo(0, saved.scrollY);
+      }
+    };
+    run();
+    requestAnimationFrame(function() { run(); setTimeout(run, 80); setTimeout(run, 220); });
+  }
+  document.addEventListener('click', function(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-card-id]') : null;
+    if (!a) return;
+    var cid = a.getAttribute('data-card-id');
+    lastId = cid;
+    try { history.replaceState(null, '', location.pathname + '#' + cid); } catch (e) {}
+    savePos(cid);
+  }, true);
+  window.addEventListener('pagehide', function() { savePos(); });
+  document.addEventListener('DOMContentLoaded', restorePos);
+  window.addEventListener('load', restorePos);
+  window.addEventListener('pageshow', function() { restorePos(); });
+})();
+</script></body></html>
