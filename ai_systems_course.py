@@ -1074,9 +1074,23 @@ def build_course_section(
     today_str = now.strftime("%Y-%m-%d")
     last_adv_date = str(prog.get("last_advance_date", "") or "")
     already_advanced_today = (last_adv_date == today_str)
+    within_20h_lock = False
+    last_ts_raw = str(prog.get("last_advance_ts", "") or prog.get("last_run_at", "") or "").replace(" CST", "").strip()
+    if last_ts_raw:
+        try:
+            last_dt = datetime.strptime(last_ts_raw, "%Y-%m-%d %H:%M:%S")
+            now_naive = now.replace(tzinfo=None)
+            elapsed_hours = (now_naive - last_dt).total_seconds() / 3600.0
+            if 0 <= elapsed_hours < 20.0:
+                within_20h_lock = True
+        except Exception:
+            pass
     paused = bool(prog.get("paused", False))
     adv_flag = bool(prog.get("advance_on_next_run", True))
-    should_advance = bool(advance and (not defer) and (not paused) and adv_flag and (not already_advanced_today))
+    should_advance = bool(
+        advance and (not defer) and (not paused) and adv_flag
+        and (not already_advanced_today) and (not within_20h_lock)
+    )
     lesson = _get_lesson(day)
     item = _build_item_dict(lesson, cycle, now)
     if should_advance:
@@ -1089,6 +1103,7 @@ def build_course_section(
             "next_day": nxt_d, "cycle": nxt_c, "last_day_sent": day,
             "last_topic": lesson["topic"], "last_run_at": now.strftime("%Y-%m-%d %H:%M:%S CST"),
             "last_advance_date": today_str,
+            "last_advance_ts": now.strftime("%Y-%m-%d %H:%M:%S CST"),
             "paused": False, "advance_on_next_run": True, "completed_days": completed[-180:],
         }, progress_path)
     elif defer:

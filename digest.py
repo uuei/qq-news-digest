@@ -995,7 +995,7 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
             if before_n:
                 print(
                     f"[INFO] 时效门禁 [{sec_key}/{region}]: {before_n} -> {len(filtered)} 条 "
-                    f"(无日期 {fstats['dropped_no_ts']} / 过期>36h {fstats['dropped_old']} / 标题旧日 {fstats['dropped_stale_title']} / 放宽36h={fstats['used_fallback_36h']})"
+                    f"(无日期 {fstats['dropped_no_ts']} / 过期>24h {fstats['dropped_old']} / 标题旧日 {fstats['dropped_stale_title']} / 放宽24h={fstats['used_fallback_36h']})"
                 )
 
     for sec in SECTIONS_CONFIG:
