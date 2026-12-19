@@ -1,12 +1,13 @@
 {
-  "next_day": 2,
+  "next_day": 3,
   "cycle": 1,
-  "last_day_sent": 1,
-  "last_topic": "全局视角与度量单位（CPU vs GPU、推理链路与精度字节）",
-  "last_run_at": "2026-12-19 11:58:17 CST",
+  "last_day_sent": 2,
+  "last_topic": "内存层次与传输瓶颈（VRAM/HBM/SRAM/PCIe 与 Roofline）",
+  "last_run_at": "2026-12-19 18:00:48 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
-    "C1-D1"
+    "C1-D1",
+    "C1-D2"
   ]
 }
