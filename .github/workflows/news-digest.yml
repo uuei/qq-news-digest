@@ -10,6 +10,10 @@ on:
         description: "Rebuild Pages only without sending email"
         type: boolean
         default: false
+      defer_course:
+        description: "Hold current AI Systems course day without advancing next_day"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -52,6 +56,7 @@ jobs:
           PAGES_BASE_URL: "https://uuei.github.io/qq-news-digest"
           FORCE_DAILY_BOARDS: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           SKIP_EMAIL: ${{ inputs.skip_email && '1' || '0' }}
+          DEFER_COURSE: ${{ inputs.defer_course && '1' || '0' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}

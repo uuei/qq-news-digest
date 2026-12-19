@@ -241,7 +241,42 @@ def _safe_aid(fp: str) -> str:
 
 
 def _shared_css() -> str:
-    return """* { box-sizing: border-box; }
+    return """
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
 body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
 .wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
 .masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
@@ -353,11 +388,14 @@ def _render_article_page(
             for k, v in tech_meta
         )
         meta_html = f'<div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;">{rows}</div>'
-    paras = item.get("body_paras") or ([item["summary"]] if item.get("summary") else [])
-    body_html = "".join(
-        f'<p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">{html.escape(p)}</p>'
-        for p in paras if (p or "").strip()
-    )
+    if item.get("body_html_rich"):
+        body_html = str(item["body_html_rich"])
+    else:
+        paras = item.get("body_paras") or ([item["summary"]] if item.get("summary") else [])
+        body_html = "".join(
+            f'<p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">{html.escape(p)}</p>'
+            for p in paras if (p or "").strip()
+        )
     hero_html = f'<div style="margin:12px 0;"><img src="{html.escape(item["img"], quote=True)}" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></div>' if item.get("img") else ""
     extra_html = "".join(
         f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:12.5px;color:#374151;text-decoration:none;font-weight:600;">{html.escape(lbl)} &rarr;</a>'
@@ -370,7 +408,7 @@ def _render_article_page(
 <title>{title} - 每日热榜简报</title><style>{_shared_css()}</style></head>
 <body><div class="wrap">
   <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
-    <a href="{back_href}" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) {{ history.back(); return false; }}" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回{html.escape(sec.get('title', '列表'))}</a>
+    <a href="{back_href}" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) {{ history.back(); return false; }}" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; {'返回课程目录' if cat_key == 'ai_systems_course' else '返回' + html.escape(sec.get('title', '列表'))}</a>
     <span style="font-size:11.5px;color:#6B7280;">{source}</span>
   </div>
   <article style="padding:18px 16px 32px;">
@@ -397,7 +435,7 @@ def _render_category_page(
     if not items:
         body = (
             f'<div class="empty-note">本期（{html.escape(edition.get("slot", ""))}）未更新「{html.escape(label)}」榜单。<br/>'
-            '该专区每日北京时间 <strong>06:17 早间版</strong> 自动刷新。<br/><br/>'
+            '该专区每日北京时间 <strong>07:17 早间版</strong> 自动刷新。<br/><br/>'
             '<a href="index.html" style="color:#2563EB;font-weight:700;text-decoration:none;">查看 AI 焦点 &rarr;</a></div>'
         )
     else:
@@ -450,7 +488,7 @@ def _render_course_page(
             f'<div style="font-size:11px;font-weight:800;color:#0F766E;margin-bottom:4px;">今日精讲 · {html.escape(today_it.get("source", ""))}</div>'
             f'<div class="card-title" style="color:#115E59;">{html.escape(today_it.get("title", ""))}</div>'
             f'<div class="card-sum" style="color:#134E4A;">{html.escape(today_it.get("summary", ""))}</div>'
-            f'<div class="card-meta"><span style="color:#0D9488;font-weight:700;">点击展开完整直觉 / 公式 / 代码 / 自检题 &rarr;</span></div></a>'
+            f'<div class="card-meta"><span style="color:#0D9488;font-weight:700;">点击展开术语速查 / 图解 / 实操代码 / 自检题 &rarr;</span></div></a>'
         )
     stages_html = []
     for st in catalog:
@@ -477,8 +515,8 @@ def _render_course_page(
 <title>AI 系统课程 - 每日热榜简报</title><style>{_shared_css()}</style></head>
 <body><div class="wrap">
   <header class="masthead">
-    <div style="font-size:17px;font-weight:800;color:#111827;">AI 系统与底座 · 12 周课程目录</div>
-    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">{date_disp} {time_disp} 北京时间 · 当前进度 Day {current_day:02d}/84</div>
+    <div style="font-size:17px;font-weight:800;color:#111827;">AI 系统与底座 · 60 天课程目录</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">{date_disp} {time_disp} 北京时间 · 当前进度 Day {current_day:02d}/{sum(len(s['days']) for s in catalog)}</div>
   </header>
   <nav class="tabs-bar">{_tabs_html("ai_systems_course", counts)}</nav>
   <main>{today_html}{"".join(stages_html)}</main>
@@ -499,7 +537,7 @@ def build_pages_site(
     pruned = _prune_old_articles(articles_root, now, retention_days)
     sec_map = {s["key"]: s for s in sections}
     counts = {k: len(sec_map.get(k, {}).get("items", [])) for k, _, _, _ in CAT_PAGES}
-    counts["ai_systems_course"] = 84
+    counts["ai_systems_course"] = ai_systems_course.TOTAL_DAYS
     written = 0
     for sec in sections:
         for idx, item in enumerate(sec["items"], 1):

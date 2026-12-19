@@ -1340,7 +1340,7 @@ def render_html(
 
         rows: list[str] = []
         rows.append(
-            f"""<tr><td style="padding:7px 12px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">共 {len(items)} 条 · 前{len(detail_items)}详解 · {sec_dl + 1}–{len(items)}折叠速览</td></tr></table></td></tr>"""
+            f"""<tr><td style="padding:7px 12px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">{f"Day {items[0].get('course_day', 1):02d}/{items[0].get('course_total_days', 60)} · 含术语速查与目录" if sec["key"] == "ai_systems_course" else (f"共 {len(items)} 条 · 前{len(detail_items)}详解 · {sec_dl + 1}–{len(items)}折叠速览" if quick_items else f"共 {len(items)} 条")}</td></tr></table></td></tr>"""
         )
 
         # TOP 1–10 手机端上下两段排版
@@ -1371,7 +1371,17 @@ def render_html(
                 f'</div>'
             )
 
-            second_row = f'<div style="margin-top:4px;">{summary_html}{meta_html}</div>'
+            extra_course_html = ""
+            if sec["key"] == "ai_systems_course":
+                c_recap = item.get("course_recap") or []
+                if c_recap:
+                    r_txt = "<br/>".join(html.escape(x) for x in c_recap)
+                    extra_course_html += f'<div style="margin:5px 0;padding:6px 8px;background:#EFF6FF;border-left:3px solid #2563EB;border-radius:0 4px 4px 0;font-size:11.5px;line-height:1.45;color:#1E3A8A;"><strong>前两日要点回顾：</strong><br/>{r_txt}</div>'
+                c_gloss = item.get("course_glossary") or []
+                if c_gloss:
+                    g_txt = " · ".join(html.escape(x) for x in c_gloss[:6])
+                    extra_course_html += f'<div style="margin:4px 0 5px 0;font-size:11.5px;line-height:1.45;color:#0F766E;"><strong>前置术语速查：</strong>{g_txt}</div>'
+            second_row = f'<div style="margin-top:4px;">{summary_html}{extra_course_html}{meta_html}</div>'
 
             rows.append(
                 f"""<tr><td style="padding:9px 12px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0;"><span style="display:inline-block;min-width:18px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};margin-right:3px;">{rank}</span><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;font-weight:700;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span>{f'<span style="display:inline-block;padding:0 5px;margin-left:3px;background-color:#F3F4F6;color:#374151;border-radius:3px;font-size:9.5px;font-weight:600;line-height:15px;vertical-align:1px;">{html.escape(item["meta_badge"])}</span>' if item.get("meta_badge") else ""}</div>{second_row}</td></tr>"""
@@ -1455,6 +1465,7 @@ def main() -> int:
         help="强制包含 GitHub 开源与 Hugging Face 专区（默认仅早间版 07:00 包含）",
     )
     parser.add_argument("--skip-email", action="store_true", help="仅抓取并生成 GitHub Pages，跳过发送邮件")
+    parser.add_argument("--defer-course", action="store_true", help="顺延 AI 系统课程当前天数，不推进 next_day")
     parser.add_argument(
         "--dry-run",
         action="store_true",
@@ -1471,8 +1482,10 @@ def main() -> int:
 
     sections = collect_news(history_entries)
     skip_email_flag = args.skip_email or os.getenv("SKIP_EMAIL", "").strip().lower() in ("1", "true", "yes")
-    course_sec, course_lesson = ai_systems_course.build_course_section(now, advance=(not skip_email_flag))
-    print(f"[INFO] AI 系统课程: Day {course_lesson['day']:02d}/84 (Stage {course_lesson['stage']} · {course_lesson['stage_name']}) - {course_lesson['topic']}")
+    defer_course_flag = args.defer_course or os.getenv("DEFER_COURSE", "").strip().lower() in ("1", "true", "yes")
+    course_sec, course_lesson = ai_systems_course.build_course_section(now, advance=(not skip_email_flag), defer=defer_course_flag)
+    defer_tag = " [已顺延]" if defer_course_flag else ""
+    print(f"[INFO] AI 系统课程: Day {course_lesson['day']:02d}/{ai_systems_course.TOTAL_DAYS} (Stage {course_lesson['stage']} · {course_lesson['stage_name']}) - {course_lesson['topic']}{defer_tag}")
     if sections and sections[0]["key"] == "ai_focus":
         sections = [sections[0], course_sec] + sections[1:]
     else:
