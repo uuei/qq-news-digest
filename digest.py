@@ -1325,8 +1325,6 @@ def render_html(
     nav_pills = " &nbsp; ".join(
         f'<a href="{html.escape(PAGES_BASE_URL, quote=True)}/{cat_page_map.get(sec["key"], "index.html")}" target="_blank" style="text-decoration:none;color:{sec["title_color"]};"><span style="color:{sec["accent"]};">&#9679;</span> {html.escape(sec["title"])} ({len(sec["items"])})</a>'
         for sec in sections
-    )} ({len(sec["items"])})'
-        for sec in sections
     )
 
     safe_date = html.escape(_prevent_auto_link(f"{edition['date_str']} {edition['time_str']}"))
