@@ -181,20 +181,23 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
 
     if 5 <= hour < 11:
         slot = "早间版"
-        next_edition = "今日 12:17（午间版）"
+        next_edition = "今日 14:17（午后版）"
     elif 11 <= hour < 17:
-        slot = "午间版"
-        next_edition = "今日 22:17（晚间版）"
-    else:
+        slot = "午后版"
+        next_edition = "今日 20:17（晚间版）"
+    elif 17 <= hour < 23:
         slot = "晚间版"
-        next_edition = "明日 07:17（早间版）"
+        next_edition = "次日 02:17（凌晨版）"
+    else:
+        slot = "凌晨版"
+        next_edition = "今日 08:17（早间版）"
 
     return {
         "slot": slot,
         "date_str": f"{date_str} {weekday}",
         "time_str": time_str,
         "next_edition": next_edition,
-        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI·系统课·GitHub·HF·科技",
+        "subject": f"【AI 简报 · {slot}】{now.strftime('%m/%d %H:%M')} · 点击进入阅读版",
     }
 
 
@@ -449,9 +452,9 @@ def extract_image_url(entry: Any, raw_summary: str) -> str:
     return ""
 
 
-PRIMARY_MAX_AGE_HOURS = 24
-FALLBACK_MAX_AGE_HOURS = 36
-MIN_FRESH_ITEMS = 10
+PRIMARY_MAX_AGE_HOURS = 12
+FALLBACK_MAX_AGE_HOURS = 24
+MIN_FRESH_ITEMS = 8
 
 _JUNK_SOURCE_RE = re.compile(
     r"\b(kotaku|game\s*informer|gameinformer|ign|polygon|pc\s*gamer|pcgamer|eurogamer|gamespot|shattered\.io|destructoid|rock\s*paper\s*shotgun)\b",
@@ -474,12 +477,15 @@ _JUNK_CONTENT_RE = re.compile(
     r"dune(?::|\s+part|\s+3|\s+messiah)?|star\s+wars|marvel|dc\s+comics|"
     r"box\s+office|movie\s+trailer|live[- ]action\s+(?:film|movie|clip)|film\s+clip|"
     r"tv\s+show|netflix\s+series|hbo|disney\+|comic[- ]con|esports|"
-    r"dazn|live\s+boxing|mma\s+fight|nfl\s+stream|nba\s+stream|fifa\s+world"
+    r"dazn|live\s+boxing|mma\s+fight|nfl\s+stream|nba\s+stream|fifa\s+world|"
+    r"electric\s+toothbrush(?:es)?|smart\s+toothbrush(?:es)?|bluetooth\s+toothbrush|"
+    r"welcome\s+to\s+installer|installer\s+(?:no\.?|#)\s*\d+|"
+    r"vergecast|decoder\s+podcast|back\s+on\s+the\s+(?:podcast|show)|year[- ]in[- ]review|annual\s+ai\s+review"
     r")\b"
     r"|(答案和提示|今日答案|填字游戏|今日谜题|促销代码|优惠码|折扣码|免费试用|"
     r"科技礼物|礼物指南|送给.*的.*礼物|好物推荐|薅羊毛|"
     r"塞尔达|堡垒之夜|吸血鬼幸存者|沙丘[：:]?|真人电影|电影片段|预告片|票房|电视剧|电竞|"
-    r"\b007\b.*续集|第一缕曙光)",
+    r"\b007\b.*续集|第一缕曙光|电动牙刷|安装程序第|最喜欢的安装程序|年终人工智能回顾|播客回顾)",
     flags=re.I,
 )
 
@@ -1449,132 +1455,92 @@ def render_html(
     edition: dict[str, str],
     mode_label: str,
 ) -> str:
-    all_items = [item for sec in sections for item in sec["items"]]
-    total_count = len(all_items)
-    intl_count = sum(1 for x in all_items if x["region"] == "intl")
-    dom_count = total_count - intl_count
-    intl_pct = round((intl_count / total_count) * 100) if total_count else 80
-    dom_pct = 100 - intl_pct if total_count else 20
-
-    cat_page_map = {"ai_focus": "index.html", "ai_systems_course": "course.html", "github_os": "github.html", "huggingface": "huggingface.html", "tech_info": "tech.html"}
-    nav_pills = " &nbsp; ".join(
-        f'<a href="{html.escape(PAGES_BASE_URL, quote=True)}/{cat_page_map.get(sec["key"], "index.html")}" target="_blank" style="text-decoration:none;color:{sec["title_color"]};"><span style="color:{sec["accent"]};">&#9679;</span> {html.escape(sec["title"])} ({len(sec["items"])})</a>'
-        for sec in sections
-    )
-
+    """极简启动卡片邮件（零长列表、零外链图片，直达 GitHub Pages 中文阅读版）。"""
+    sec_map = {s["key"]: s for s in sections}
+    base = PAGES_BASE_URL.rstrip("/")
     safe_date = html.escape(_prevent_auto_link(f"{edition['date_str']} {edition['time_str']}"))
     safe_next = html.escape(_prevent_auto_link(edition["next_edition"]))
 
-    section_blocks: list[str] = []
-    for s_idx, sec in enumerate(sections):
-        items = sec["items"]
-        if not items:
-            continue
+    ai_cnt = len(sec_map.get("ai_focus", {}).get("items", []))
+    gh_cnt = len(sec_map.get("github_os", {}).get("items", []))
+    hf_cnt = len(sec_map.get("huggingface", {}).get("items", []))
+    tech_cnt = len(sec_map.get("tech_info", {}).get("items", []))
+    total_cnt = ai_cnt + gh_cnt + hf_cnt + tech_cnt
 
-        sec_dl = int(sec.get('detail_limit', DETAIL_LIMIT))
-        detail_items = items[:sec_dl]
-        quick_items = items[sec_dl:]
-        top_border = "border-top:6px solid #F2F3F5;" if s_idx > 0 else ""
+    course_items = sec_map.get("ai_systems_course", {}).get("items", [])
+    course_day = int(course_items[0].get("course_day", 1)) if course_items else 1
+    course_total = int(course_items[0].get("course_total_days", 60)) if course_items else 60
+    course_topic = html.escape((course_items[0].get("title", "") or "").split("·", 1)[-1].strip()[:36]) if course_items else ""
 
-        rows: list[str] = []
-        rows.append(
-            f"""<tr><td style="padding:7px 12px;background-color:{sec['accent_bg']};border-left:4px solid {sec['accent']};{top_border}border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td align="left" style="font-size:13.5px;font-weight:800;color:{sec['title_color']};">{html.escape(sec['title'])}</td><td align="right" style="font-size:10.5px;color:{sec['meta_color']};font-weight:600;white-space:nowrap;">{f"Day {items[0].get('course_day', 1):02d}/{items[0].get('course_total_days', 60)} · 含术语速查与目录" if sec["key"] == "ai_systems_course" else (f"共 {len(items)} 条 · 前{len(detail_items)}详解 · {sec_dl + 1}–{len(items)}折叠速览" if quick_items else f"共 {len(items)} 条")}</td></tr></table></td></tr>"""
+    def _badge(href: str, label: str, val: str, bg: str, fg: str) -> str:
+        return (
+            f'<td width="25%" style="padding:3px;">'
+            f'<a href="{html.escape(href, quote=True)}" target="_blank" style="display:block;padding:8px 4px;background:{bg};border-radius:8px;text-align:center;text-decoration:none;">'
+            f'<div style="font-size:17px;font-weight:800;color:{fg};line-height:1.2;">{html.escape(val)}</div>'
+            f'<div style="font-size:10.5px;color:{fg};font-weight:600;margin-top:2px;">{html.escape(label)}</div>'
+            f'</a></td>'
         )
 
-        # TOP 1–10 手机端上下两段排版
-        for rank, item in enumerate(detail_items, start=1):
-            is_intl = item["region"] == "intl"
-            r_label = "外" if is_intl else "内"
-            r_bg = "#EEF2FF" if is_intl else "#ECFDF5"
-            r_color = "#3730A3" if is_intl else "#065F46"
+    badges_row = (
+        _badge(f"{base}/index.html", "AI 焦点", str(ai_cnt), "#EEF2FF", "#3730A3")
+        + _badge(f"{base}/github.html", "GitHub", str(gh_cnt), "#F1F5F9", "#0F172A")
+        + _badge(f"{base}/huggingface.html", "HF 榜", str(hf_cnt), "#FEF3C7", "#92400E")
+        + _badge(f"{base}/tech.html", "科技资讯", str(tech_cnt), "#EFF6FF", "#1D4ED8")
+    )
 
-            safe_title = html.escape(item["title"])
-            safe_summary = html.escape(clean_and_trim_summary(item.get("summary", ""), max_len=85))
-            safe_source = html.escape(item["source"])
-            safe_url = html.escape(item.get("detail_url") or item["url"], quote=True)
+    top_items = sec_map.get("ai_focus", {}).get("items", [])[:3]
+    headline_rows = "".join(
+        f'<div style="padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:13px;line-height:1.45;">'
+        f'<span style="display:inline-block;width:16px;font-weight:800;color:#6366F1;">{i}</span>'
+        f'<a href="{html.escape(it.get("detail_url") or it.get("url") or f"{base}/index.html", quote=True)}" target="_blank" style="color:#111827;text-decoration:none;font-weight:600;">{html.escape((it.get("title") or "")[:54])}</a>'
+        f'</div>'
+        for i, it in enumerate(top_items, 1)
+    )
+    headlines_block = (
+        f'<div style="margin:14px 0 16px 0;padding:10px 12px;background:#FAFAFA;border:1px solid #E5E7EB;border-radius:8px;">'
+        f'<div style="font-size:11px;font-weight:700;color:#6B7280;margin-bottom:4px;">本期速览 Top 3</div>'
+        f'{headline_rows}</div>'
+        if headline_rows else ""
+    )
 
-            r_color_hex = _rank_color(rank)
-            r_weight = "900" if rank <= 3 else "800"
-            r_size = "15px" if rank <= 3 else "13.5px"
-            heat = _heat_badge(rank)
+    course_strip = (
+        f'<a href="{base}/course.html#item-course-day-{course_day:02d}" target="_blank" style="display:block;margin:0 0 14px 0;padding:9px 12px;background:#F0FDFA;border:1px solid #99F6E4;border-radius:8px;text-decoration:none;font-size:12.5px;color:#115E59;">'
+        f'<strong style="color:#0D9488;">今日课程 Day {course_day:02d}/{course_total}</strong>'
+        f'{f" · {course_topic}" if course_topic else ""} &rarr;</a>'
+    )
 
-            summary_html = (
-                f'<div style="font-size:12.5px;line-height:1.5;color:#4B5563;margin:0 0 3px 0;">{safe_summary}</div>'
-                if safe_summary
-                else ""
-            )
-            meta_html = (
-                f'<div style="font-size:11px;color:#9CA3AF;line-height:1.3;">'
-                f'{safe_source} · <a href="{safe_url}" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:600;">详情 &rarr;</a>'
-                f'</div>'
-            )
-
-            extra_course_html = ""
-            if sec["key"] == "ai_systems_course":
-                c_recap = item.get("course_recap") or []
-                if c_recap:
-                    r_txt = "<br/>".join(html.escape(x) for x in c_recap)
-                    extra_course_html += f'<div style="margin:5px 0;padding:6px 8px;background:#EFF6FF;border-left:3px solid #2563EB;border-radius:0 4px 4px 0;font-size:11.5px;line-height:1.45;color:#1E3A8A;"><strong>前两日要点回顾：</strong><br/>{r_txt}</div>'
-                c_gloss = item.get("course_glossary") or []
-                if c_gloss:
-                    g_txt = " · ".join(html.escape(x) for x in c_gloss[:6])
-                    extra_course_html += f'<div style="margin:4px 0 5px 0;font-size:11.5px;line-height:1.45;color:#0F766E;"><strong>前置术语速查：</strong>{g_txt}</div>'
-            second_row = f'<div style="margin-top:4px;">{summary_html}{extra_course_html}{meta_html}</div>'
-
-            rows.append(
-                f"""<tr><td style="padding:9px 12px;border-bottom:1px solid #F0F2F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><div style="font-size:14px;line-height:1.4;font-weight:700;color:#111827;margin:0;"><span style="display:inline-block;min-width:18px;font-size:{r_size};font-weight:{r_weight};color:{r_color_hex};margin-right:3px;">{rank}</span><a href="{safe_url}" target="_blank" style="color:#111827;text-decoration:none;font-weight:700;">{safe_title}</a>{heat}<span style="display:inline-block;padding:0 4px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:3px;font-size:10px;font-weight:600;line-height:15px;vertical-align:1px;">{r_label}</span>{f'<span style="display:inline-block;padding:0 5px;margin-left:3px;background-color:#F3F4F6;color:#374151;border-radius:3px;font-size:9.5px;font-weight:600;line-height:15px;vertical-align:1px;">{html.escape(item["meta_badge"])}</span>' if item.get("meta_badge") else ""}</div>{second_row}</td></tr>"""
-            )
-
-        # 11–30 默认收起的 <details> 超紧凑速览榜
-        if quick_items:
-            q_rows: list[str] = []
-            for rank, item in enumerate(quick_items, start=sec_dl + 1):
-                is_intl = item["region"] == "intl"
-                r_label = "外" if is_intl else "内"
-                r_color = "#3730A3" if is_intl else "#065F46"
-                r_bg = "#EEF2FF" if is_intl else "#ECFDF5"
-                safe_title = html.escape(item["title"])
-                safe_source = html.escape(item["source"][:12])
-                safe_url = html.escape(item.get("detail_url") or item["url"], quote=True)
-                q_rows.append(
-                    f"""<tr><td style="padding:4px 12px;border-bottom:1px solid #F3F4F6;font-size:12px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;"><tr><td width="20" valign="middle" style="width:20px;font-size:11px;font-weight:700;color:#9CA3AF;">{rank}</td><td valign="middle" style="padding:0 6px 0 2px;font-size:12px;line-height:1.35;"><a href="{safe_url}" target="_blank" style="color:#1F2937;text-decoration:none;font-weight:600;">{safe_title}</a><span style="display:inline-block;padding:0 3px;margin-left:3px;background-color:{r_bg};color:{r_color};border-radius:2px;font-size:9.5px;font-weight:600;line-height:13px;">{r_label}</span></td><td width="72" align="right" valign="middle" style="width:72px;font-size:10px;color:#9CA3AF;white-space:nowrap;overflow:hidden;"><a href="{safe_url}" target="_blank" style="color:#6B7280;text-decoration:none;">{safe_source}</a></td></tr></table></td></tr>"""
-                )
-            rows.append(
-                f"""<tr><td style="padding:0;background-color:#FAFAFA;border-bottom:1px solid #EEF0F3;"><details style="margin:0;padding:0;"><summary style="padding:6px 12px;font-size:11.5px;font-weight:700;color:#4B5563;background-color:#F9FAFB;cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">&#9656; 展开速览（{sec_dl + 1}–{len(items)}）· 共 {len(quick_items)} 条</summary><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#FFFFFF;">{"".join(q_rows)}</table></details></td></tr>"""
-            )
-
-        section_blocks.append("".join(rows))
+    nav_links = " &nbsp;&middot;&nbsp; ".join([
+        f'<a href="{base}/course.html" target="_blank" style="color:#0F766E;text-decoration:none;font-weight:600;">课程目录</a>',
+        f'<a href="{base}/github.html" target="_blank" style="color:#334155;text-decoration:none;font-weight:600;">GitHub 开源</a>',
+        f'<a href="{base}/huggingface.html" target="_blank" style="color:#92400E;text-decoration:none;font-weight:600;">Hugging Face</a>',
+        f'<a href="{base}/tech.html" target="_blank" style="color:#1D4ED8;text-decoration:none;font-weight:600;">科技资讯</a>',
+    ])
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="format-detection" content="date=no,telephone=no,address=no,email=no"><title>{html.escape(edition['subject'])}</title><style>a[x-apple-data-detectors],.no-link a{{color:#52525B !important;text-decoration:none !important;pointer-events:none !important;}}</style></head>
-<body style="margin:0;padding:0;background-color:#F2F3F5;-webkit-font-smoothing:antialiased;">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="format-detection" content="date=no,telephone=no,address=no,email=no"><title>{html.escape(edition['subject'])}</title></head>
+<body style="margin:0;padding:0;background-color:#F2F3F5;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;background-color:#F2F3F5;">
-<tr><td align="center" style="padding:10px 8px 24px 8px;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;border-collapse:collapse;background-color:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:10px;overflow:hidden;">
-<tr><td style="padding:12px 12px 10px 12px;background-color:#FFFFFF;border-bottom:1px solid #E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">
-<tr>
-<td align="left" valign="middle"><span style="display:inline-block;padding:1px 6px;margin-right:6px;background-color:#FF5500;color:#FFFFFF;border-radius:3px;font-size:11px;font-weight:800;vertical-align:middle;">热榜</span><span style="font-size:17px;font-weight:800;color:#111827;vertical-align:middle;">每日新闻简报</span><span style="font-size:12px;color:#EA580C;font-weight:700;margin-left:5px;vertical-align:middle;">{html.escape(edition['slot'])}</span></td>
-<td align="right" valign="middle" style="white-space:nowrap;"><span style="display:inline-block;padding:2px 6px;background-color:#F3F4F6;color:#374151;border-radius:4px;font-size:10px;font-weight:600;">{html.escape(mode_label)}</span><span style="display:inline-block;padding:2px 6px;margin-left:4px;background-color:#2563EB;color:#FFFFFF;border-radius:4px;font-size:10px;font-weight:700;">100%海外</span></td>
-</tr>
-</table>
-<div style="margin:5px 0 0 0;font-size:11.5px;color:#52525B;line-height:1.4;"><span style="color:#52525B !important;text-decoration:none !important;pointer-events:none;">{safe_date}</span> 北京时间 · 共 {total_count} 条 · 100% 海外来源 · <a href="{html.escape(PAGES_BASE_URL, quote=True)}/" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600;">网页总览 &rarr;</a></div>
+<tr><td align="center" style="padding:18px 10px 28px 10px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:480px;border-collapse:collapse;background-color:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #0D9488;border-radius:12px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<tr><td style="padding:18px 18px 16px 18px;">
+  <div style="font-size:11px;font-weight:700;color:#0D9488;letter-spacing:0.3px;">{html.escape(edition['slot'])} · 共 {total_cnt} 条增量更新 · 100% 海外</div>
+  <div style="font-size:20px;font-weight:800;color:#111827;margin:4px 0 3px 0;">AI 简报已就绪</div>
+  <div style="font-size:12px;color:#6B7280;margin-bottom:14px;">{safe_date} 北京时间</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;margin-bottom:12px;"><tr>{badges_row}</tr></table>
+  {course_strip}
+  {headlines_block}
+  <a href="{base}/index.html" target="_blank" style="display:block;width:100%;box-sizing:border-box;padding:12px 16px;background:#111827;color:#FFFFFF;text-align:center;text-decoration:none;border-radius:9px;font-size:14.5px;font-weight:800;">进入中文阅读版 &rarr;</a>
+  <div style="margin-top:12px;text-align:center;font-size:12px;line-height:1.6;">{nav_links}</div>
 </td></tr>
-<tr><td style="padding:7px 12px;background-color:#FFF7ED;border-bottom:1px solid #FFEDD5;font-size:11px;color:#9A3412;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">{nav_pills}</td></tr>
-{"".join(section_blocks)}
-<tr><td style="padding:12px 12px;background-color:#FAFAFA;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
-<div style="font-size:12px;color:#374151;font-weight:600;margin:0 0 3px 0;">下期推送时间：{safe_next}（北京时间）</div>
-<div style="font-size:10.5px;color:#9CA3AF;margin:0;">微博热搜分层直读版 · 手机端上下两段卡片 + 11–30折叠速览 · 双阶段同刊去重</div>
+<tr><td style="padding:10px 18px;background:#F9FAFB;border-top:1px solid #F3F4F6;text-align:center;font-size:11px;color:#9CA3AF;">
+  下期推送：{safe_next}（北京时间）· 极简卡片 · 零外链图片
 </td></tr>
 </table>
 </td></tr>
 </table>
 </body>
 </html>"""
-
-
-# -------------------- SMTP 发送 --------------------
 
 
 def send_email(subject: str, html_body: str, qq_email: str, smtp_code: str, to_email: str) -> None:
@@ -1628,11 +1594,10 @@ def main() -> int:
         sections = [sections[0], course_sec] + sections[1:]
     else:
         sections = [course_sec] + sections
-    force_daily = args.include_daily_boards or os.getenv("FORCE_DAILY_BOARDS", "").strip().lower() in ("1", "true", "yes")
-    include_daily = (edition["slot"] == "早间版") or force_daily
+    include_daily = True  # Every 6-hour edition pulls GitHub Trending & Hugging Face
     if include_daily:
-        gh_sec, gh_stats = dev_sources.fetch_github_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
-        hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
+        gh_sec, gh_stats = dev_sources.fetch_github_section(history_entries, make_fingerprint, now, target=8, detail_limit=8)
+        hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=8, detail_limit=8)
         print(f"[INFO] GitHub 开源抓取: Trending {gh_stats['trending']} / SearchAPI {gh_stats['search_api']} / README {gh_stats['readme_ok']}，入刊 {len(gh_sec['items'])} 条")
         print(f"[INFO] Hugging Face 抓取: 论文 {hf_stats['papers']} / 模型 {hf_stats['models']} / Space {hf_stats['spaces']}，入刊 {len(hf_sec['items'])} 条")
         if len(sections) >= 2 and sections[0]["key"] == "ai_focus" and sections[1]["key"] == "ai_systems_course":

@@ -435,7 +435,7 @@ def _render_category_page(
     if not items:
         body = (
             f'<div class="empty-note">本期（{html.escape(edition.get("slot", ""))}）未更新「{html.escape(label)}」榜单。<br/>'
-            '该专区每日北京时间 <strong>07:17 早间版</strong> 自动刷新。<br/><br/>'
+            '该专区每 6 小时自动刷新。<br/><br/>'
             '<a href="index.html" style="color:#2563EB;font-weight:700;text-decoration:none;">查看 AI 焦点 &rarr;</a></div>'
         )
     else:

@@ -2,8 +2,8 @@ name: QQ Mail News Digest
 
 on:
   schedule:
-    # 3x daily staggered off :00 — UTC 23:17/04:17/14:17 = Asia/Shanghai 07:17/12:17/22:17
-    - cron: "17 23,4,14 * * *"
+    # Every 6h staggered off :00 — UTC 00:17/06:17/12:17/18:17 = Asia/Shanghai 08:17/14:17/20:17/02:17
+    - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
       skip_email:

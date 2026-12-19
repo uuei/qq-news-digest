@@ -974,7 +974,7 @@ def _render_lesson_rich_html(lesson: dict[str, Any], cycle: int) -> str:
     q_html = f"<div class='cs-card cs-questions'><div class='cs-card-title'>自检问题</div><ol>{q_items}</ol></div>"
     refs_html = _refs_box_html(lesson["refs"])
     schedule_note = (
-        "<div class='cs-schedule-note'>更新节奏：每天 3 次（07:17 / 12:17 / 22:17 北京时间）自动推送；"
+        "<div class='cs-schedule-note'>更新节奏：每 6 小时（08:17 / 14:17 / 20:17 / 02:17 北京时间）；课程每日仅推进 1 节自动推送；"
         "没空学习时可通过 <code>defer_course=true</code> 或 <code>course_progress.json</code> 暂停顺延。</div>"
     )
     return (
@@ -1043,7 +1043,7 @@ def _build_item_dict(lesson: dict[str, Any], cycle: int, now: dt.datetime) -> di
     ])
     for idx, q in enumerate(lesson["questions"], 1):
         body_paras.append(f"【自检问题 {idx}】{q}")
-    body_paras.append("【更新节奏】每天 3 次（07:17 / 12:17 / 22:17 北京时间）；没空学习时可设 defer_course=true 顺延。")
+    body_paras.append("【更新节奏】每 6 小时（08:17 / 14:17 / 20:17 / 02:17 北京时间）；课程每日仅推进 1 节；没空学习时可设 defer_course=true 顺延。")
     return {
         "title": title_cn, "summary": summary_cn,
         "url": f"https://uuei.github.io/qq-news-digest/course.html#item-course-day-{day:02d}",
@@ -1071,9 +1071,12 @@ def build_course_section(
     cycle = int(prog.get("cycle", 1) or 1)
     if day < 1 or day > TOTAL_DAYS:
         day = 1
+    today_str = now.strftime("%Y-%m-%d")
+    last_adv_date = str(prog.get("last_advance_date", "") or "")
+    already_advanced_today = (last_adv_date == today_str)
     paused = bool(prog.get("paused", False))
     adv_flag = bool(prog.get("advance_on_next_run", True))
-    should_advance = bool(advance and (not defer) and (not paused) and adv_flag)
+    should_advance = bool(advance and (not defer) and (not paused) and adv_flag and (not already_advanced_today))
     lesson = _get_lesson(day)
     item = _build_item_dict(lesson, cycle, now)
     if should_advance:
@@ -1085,6 +1088,7 @@ def build_course_section(
         _save_progress({
             "next_day": nxt_d, "cycle": nxt_c, "last_day_sent": day,
             "last_topic": lesson["topic"], "last_run_at": now.strftime("%Y-%m-%d %H:%M:%S CST"),
+            "last_advance_date": today_str,
             "paused": False, "advance_on_next_run": True, "completed_days": completed[-180:],
         }, progress_path)
     elif defer:
