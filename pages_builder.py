@@ -223,311 +223,312 @@ def _prune_old_articles(articles_root: Path, now: dt.datetime, retention_days: i
     return removed
 
 
+CAT_PAGES = [
+    ("ai_focus", "index.html", "AI 焦点", "#6366F1"),
+    ("ai_systems_course", "course.html", "AI 系统课程", "#0D9488"),
+    ("github_os", "github.html", "GitHub 开源", "#0F766E"),
+    ("huggingface", "huggingface.html", "Hugging Face", "#CA8A04"),
+    ("tech_info", "tech.html", "科技资讯", "#2563EB"),
+]
+CAT_FILE_MAP = {k: fn for k, fn, _, _ in CAT_PAGES}
+
+
+def _safe_aid(fp: str) -> str:
+    raw = (fp or "").strip()
+    if raw.startswith("course-day-"):
+        return re.sub(r"[^a-zA-Z0-9_-]+", "-", raw)
+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", raw[:12]).strip("-") or "item"
+
+
+def _shared_css() -> str:
+    return """* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }"""
+
+
+def _tabs_html(active_key: str, counts: dict[str, int]) -> str:
+    parts = []
+    for key, fname, label, _ in CAT_PAGES:
+        cls = "tab-btn active" if key == active_key else "tab-btn"
+        cnt = counts.get(key, 0)
+        parts.append(f'<a class="{cls}" href="{fname}">{html.escape(label)} <span class="tab-cnt">{cnt}</span></a>')
+    return "".join(parts)
+
+
+def _restore_js(page_name: str) -> str:
+    return f"""<script>
+(function(){{
+  if ('scrollRestoration' in history) {{ history.scrollRestoration = 'manual'; }}
+  var KEY = 'qq_digest_pos_{page_name}';
+  var lastId = '';
+  function savePos(cardId) {{
+    var cid = cardId || lastId || '';
+    var y = window.scrollY || window.pageYOffset || 0;
+    try {{ sessionStorage.setItem(KEY, JSON.stringify({{ page: '{page_name}', cardId: cid, scrollY: y, ts: Date.now() }})); }} catch (e) {{}}
+  }}
+  function flashCard(el) {{
+    if (!el) return;
+    el.classList.add('card-flash');
+    setTimeout(function() {{ el.classList.remove('card-flash'); }}, 1200);
+  }}
+  function restorePos() {{
+    var targetId = (location.hash || '').replace(/^#/, '');
+    var saved = null;
+    try {{ saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); }} catch (e) {{}}
+    if (!targetId && saved && saved.cardId) {{ targetId = saved.cardId; }}
+    var run = function() {{
+      if (targetId) {{
+        var el = document.getElementById(targetId);
+        if (el) {{
+          el.scrollIntoView({{ behavior: 'instant', block: 'center' }});
+          flashCard(el);
+          return;
+        }}
+      }}
+      if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {{
+        window.scrollTo(0, saved.scrollY);
+      }}
+    }};
+    run();
+    requestAnimationFrame(function() {{ run(); setTimeout(run, 80); setTimeout(run, 220); }});
+  }}
+  document.addEventListener('click', function(ev) {{
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-card-id]') : null;
+    if (!a) return;
+    var cid = a.getAttribute('data-card-id');
+    lastId = cid;
+    try {{ history.replaceState(null, '', location.pathname + '#' + cid); }} catch (e) {{}}
+    savePos(cid);
+  }}, true);
+  window.addEventListener('pagehide', function() {{ savePos(); }});
+  document.addEventListener('DOMContentLoaded', restorePos);
+  window.addEventListener('load', restorePos);
+  window.addEventListener('pageshow', function() {{ restorePos(); }});
+}})();
+</script>"""
+
+
+
 def _render_article_page(
-    item: dict[str, Any],
-    sec: dict[str, Any],
-    edition: dict[str, str],
-    prevent_auto_link_fn: Callable[[str], str],
+    item: dict[str, Any], sec: dict[str, Any], edition: dict[str, str],
+    prevent_auto_link_fn: Callable[[str], str], card_id: str = "",
 ) -> str:
-    title = html.escape(item.get("title", ""))
-    source = html.escape(item.get("source", ""))
-    orig_url = html.escape(item.get("url", ""), quote=True)
-    orig_url_text = html.escape(item.get("url", ""))
-    img_url = item.get("img", "")
-    is_intl = item.get("region") == "intl"
-    r_label = "外媒" if is_intl else "国内"
-    r_bg = "#EEF2FF" if is_intl else "#ECFDF5"
-    r_color = "#3730A3" if is_intl else "#065F46"
-    date_disp = html.escape(prevent_auto_link_fn(f"{edition['date_str']} {edition['time_str']}"))
-    cat_key = html.escape(sec.get("key", "all"), quote=True)
-
-    meta_pairs = item.get("tech_meta") or []
-    tech_meta_html = ""
-    if meta_pairs:
-        cells = "".join(
-            f'<div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;">'
-            f'<span style="color:#6B7280;min-width:68px;flex-shrink:0;">{html.escape(k)}</span>'
-            f'<span style="color:#111827;font-weight:600;word-break:break-word;">{html.escape(v)}</span></div>'
-            for k, v in meta_pairs
+    cat_key = sec.get("key", "ai_focus")
+    back_file = CAT_FILE_MAP.get(cat_key, "index.html")
+    back_href = f"../../{back_file}" + (f"#{card_id}" if card_id else "")
+    title = html.escape(item.get("title") or "")
+    source = html.escape(item.get("source") or "")
+    orig_url = html.escape(item.get("url") or "", quote=True)
+    accent = sec.get("accent", "#2563EB")
+    date_disp = prevent_auto_link_fn(edition.get("date_str", ""))
+    time_disp = prevent_auto_link_fn(edition.get("time_str", ""))
+    meta_html = ""
+    tech_meta = item.get("tech_meta") or []
+    if tech_meta:
+        rows = "".join(
+            f'<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;">'
+            f'<span style="color:#6B7280;min-width:74px;flex-shrink:0;">{html.escape(str(k))}</span>'
+            f'<span style="color:#111827;font-weight:600;word-break:break-word;">{html.escape(str(v))}</span></div>'
+            for k, v in tech_meta
         )
-        tech_meta_html = (
-            f'<div style="margin:12px 0 16px 0;padding:10px 14px;background:#F9FAFB;'
-            f'border:1px solid #E5E7EB;border-left:3px solid {sec["accent"]};border-radius:8px;">{cells}</div>'
-        )
-
-    hero_html = ""
-    if img_url:
-        hero_html = (
-            f'<div style="margin:14px 0 18px 0;">'
-            f'<img src="{html.escape(img_url, quote=True)}" alt="" '
-            f'style="width:100%;max-height:380px;object-fit:cover;border-radius:10px;display:block;border:1px solid #E5E7EB;">'
-            f'</div>'
-        )
-
-    paras = [pt.strip() for pt in (item.get("body_paras") or []) if pt and pt.strip()]
-    if paras:
-        body_html = "".join(
-            f'<p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">{html.escape(pt)}</p>'
-            for pt in paras
-        )
-    else:
-        body_html = '<p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.75;color:#4B5563;">原网页正文未能公开抓取，请点击下方按钮查看原文。</p>'
-
-    pw_note = ""
-    if item.get("body_paywalled"):
-        pw_note = (
-            '<div style="margin:12px 0 16px 0;padding:10px 12px;background:#FFFBEB;'
-            'border:1px solid #FDE68A;border-radius:8px;font-size:13px;color:#92400E;line-height:1.6;">'
-            '提示：该来源可能存在付费墙或访问限制，上方仅展示公开摘要内容。'
-            '</div>'
-        )
-
-    extra_btns = "".join(
-        f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener noreferrer" '
-        f'style="display:inline-block;padding:9px 14px;margin:0 0 0 8px;background:#F3F4F6;color:#1F2937;'
-        f'border:1px solid #D1D5DB;text-decoration:none;border-radius:8px;font-size:13.5px;font-weight:600;">{html.escape(lbl)} &rarr;</a>'
+        meta_html = f'<div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;">{rows}</div>'
+    paras = item.get("body_paras") or ([item["summary"]] if item.get("summary") else [])
+    body_html = "".join(
+        f'<p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">{html.escape(p)}</p>'
+        for p in paras if (p or "").strip()
+    )
+    hero_html = f'<div style="margin:12px 0;"><img src="{html.escape(item["img"], quote=True)}" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></div>' if item.get("img") else ""
+    extra_html = "".join(
+        f'<a href="{html.escape(u, quote=True)}" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 12px;border:1px solid #D1D5DB;border-radius:6px;font-size:12.5px;color:#374151;text-decoration:none;font-weight:600;">{html.escape(lbl)} &rarr;</a>'
         for lbl, u in (item.get("extra_links") or [])
     )
-
+    orig_btn = f'<a href="{orig_url}" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:{accent};color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a>' if (cat_key != "ai_systems_course" and orig_url) else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
-<title>{title} - 每日热榜简报</title>
-</head>
-<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
-<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
-  <div style="margin-bottom:10px;">
-    <a href="../../index.html#cat={cat_key}" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) {{ history.back(); return false; }}" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title} - 每日热榜简报</title><style>{_shared_css()}</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="{back_href}" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) {{ history.back(); return false; }}" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回{html.escape(sec.get('title', '列表'))}</a>
+    <span style="font-size:11.5px;color:#6B7280;">{source}</span>
   </div>
-  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid {sec['accent']};border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
-    <div style="margin-bottom:10px;">
-      <span style="display:inline-block;padding:2px 8px;background:{sec['accent_bg']};color:{sec['title_color']};border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">{html.escape(sec['title'])}</span>
-      <span style="display:inline-block;padding:2px 7px;background:{r_bg};color:{r_color};border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">{r_label}</span>
-      <span style="font-size:12px;color:#6B7280;">{source}</span>
-    </div>
-    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">{title}</h1>
-    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">{date_disp} 北京时间 · {html.escape(edition['slot'])}</div>
-    {tech_meta_html}
-    {hero_html}
-    {pw_note}
-    <div style="margin-top:8px;">{body_html}</div>
-    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
-      <a href="{orig_url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>{extra_btns}
-      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="{orig_url}" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">{orig_url_text}</a></div>
-    </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:{sec.get('accent_bg', '#EEF2FF')};color:{accent};font-size:11.5px;font-weight:700;">{html.escape(sec.get('title', ''))}</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">{title}</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">{date_disp} {time_disp} 北京时间 · {source}</div>
+    {meta_html}{hero_html}<div class="article-body" style="margin-top:14px;">{body_html}</div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;">{orig_btn}{extra_html}</div>
   </article>
-  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
-</div>
-</body>
-</html>"""
+</div></body></html>"""
 
 
-def _render_index_page(
-    sections: list[dict[str, Any]],
-    edition: dict[str, str],
-    date_slug: str,
+def _render_category_page(
+    cat_key: str, page_name: str, label: str, accent: str,
+    sec: dict[str, Any] | None, counts: dict[str, int],
+    edition: dict[str, str], date_slug: str,
     prevent_auto_link_fn: Callable[[str], str],
     clean_summary_fn: Callable[[str, int], str],
 ) -> str:
-    total = sum(len(s["items"]) for s in sections)
-    date_disp = html.escape(prevent_auto_link_fn(f"{edition['date_str']} {edition['time_str']}"))
-
-    tabs_html = [
-        f'<button type="button" class="tab-btn active" data-cat="all">全部 <span class="tab-cnt">{total}</span></button>'
-    ]
-    blocks: list[str] = []
-    for sec in sections:
-        skey = html.escape(sec["key"], quote=True)
-        tabs_html.append(
-            f'<button type="button" class="tab-btn" data-cat="{skey}">{html.escape(sec["title"])} <span class="tab-cnt">{len(sec["items"])}</span></button>'
+    date_disp = prevent_auto_link_fn(edition.get("date_str", date_slug))
+    time_disp = prevent_auto_link_fn(edition.get("time_str", ""))
+    items = (sec or {}).get("items", [])
+    sl = 125 if cat_key in ("github_os", "huggingface") else 95
+    if not items:
+        body = (
+            f'<div class="empty-note">本期（{html.escape(edition.get("slot", ""))}）未更新「{html.escape(label)}」榜单。<br/>'
+            '该专区每日北京时间 <strong>06:17 早间版</strong> 自动刷新。<br/><br/>'
+            '<a href="index.html" style="color:#2563EB;font-weight:700;text-decoration:none;">查看 AI 焦点 &rarr;</a></div>'
         )
-        sum_lim = int(sec.get("summary_limit", 85))
-        sec_dl = int(sec.get("detail_limit", 10))
-        rows = []
-        for idx, it in enumerate(sec["items"], start=1):
-            aid = it["fp"][:12]
-            rel = f"articles/{date_slug}/{aid}.html"
-            t = html.escape(it["title"])
-            src_name = html.escape(it["source"])
-            r_label = "外" if it["region"] == "intl" else "内"
-            mb = f'<span class="mbadge">{html.escape(it["meta_badge"])}</span>' if it.get("meta_badge") else ""
-            pw_tag = '<span class="pwbadge">付费墙</span>' if it.get("paywalled") else ""
-            sub = ""
-            if idx <= sec_dl or sec["key"] in ("github_os", "huggingface"):
-                sm = html.escape(clean_summary_fn(it.get("summary", ""), sum_lim))
-                if sm:
-                    sub = f'<div class="item-sum">{sm}</div>'
-            rows.append(
-                f'<li class="item-row" data-item-id="{aid}">'
-                f'<a class="item-link" href="{rel}" data-cat="{skey}" data-item-id="{aid}">'
-                f'<span class="rank">{idx}</span>{t}</a>'
-                f'<span class="rbadge">{r_label}</span>{mb}{pw_tag}{sub}'
-                f'<div class="item-meta">{src_name}</div></li>'
+    else:
+        cards = []
+        for idx, it in enumerate(items, 1):
+            aid = _safe_aid(it.get("fp", f"{cat_key}-{idx}"))
+            cid = f"item-{aid}"
+            sm = html.escape(clean_summary_fn(it.get("summary", ""), sl))
+            sum_html = f'<div class="card-sum">{sm}</div>' if sm else ""
+            pw = '<span class="badge" style="background:#FEE2E2;color:#991B1B;">付费墙</span>' if it.get("paywalled") else ""
+            cards.append(
+                f'<a class="card" id="{cid}" data-card-id="{cid}" href="articles/{date_slug}/{aid}.html">'
+                f'<div class="card-title"><span style="color:{accent};margin-right:6px;">{idx}</span>{html.escape(it.get("title", ""))}</div>'
+                f'{sum_html}<div class="card-meta"><span>{html.escape(it.get("source", ""))}</span>{pw}'
+                f'<span style="margin-left:auto;color:{accent};font-weight:600;">详情 &rarr;</span></div></a>'
             )
-        blocks.append(
-            f'<section class="sec-card" data-cat="{skey}">'
-            f'<div class="sec-head" style="background:{sec["accent_bg"]};border-left:4px solid {sec["accent"]};color:{sec["title_color"]};">'
-            f'{html.escape(sec["title"])} <span style="opacity:0.75;font-weight:600;font-size:12px;">({len(sec["items"])})</span></div>'
-            f'<ul class="sec-list">{"".join(rows)}</ul></section>'
+        body = (
+            f'<div class="sec-hdr" style="background:{(sec or {}).get("accent_bg", "#F9FAFB")};">'
+            f'<span style="font-size:14.5px;font-weight:800;color:{(sec or {}).get("title_color", "#111827")};">{html.escape(label)}</span>'
+            f'<span style="font-size:11.5px;color:{accent};font-weight:600;">共 {len(items)} 条 · {html.escape(edition.get("slot", ""))}</span></div>'
+            + "".join(cards)
         )
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
-<title>{html.escape(edition['subject'])}</title>
-<style>
-  *{{box-sizing:border-box;}}
-  body{{margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;}}
-  .wrap{{max-width:680px;margin:0 auto;padding:12px 10px 40px 10px;}}
-  .masthead{{background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:10px;padding:12px 14px;margin-bottom:10px;}}
-  .tabs-bar{{position:sticky;top:0;z-index:20;background:rgba(243,244,246,0.95);backdrop-filter:blur(6px);padding:8px 0;margin:0 0 10px 0;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}}
-  .tabs-bar::-webkit-scrollbar{{display:none;}}
-  .tab-btn{{flex:0 0 auto;border:1px solid #E5E7EB;background:#FFFFFF;color:#374151;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;}}
-  .tab-btn.active{{background:#111827;color:#FFFFFF;border-color:#111827;}}
-  .tab-cnt{{font-size:11px;opacity:0.75;margin-left:2px;font-weight:600;}}
-  .sec-card{{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;margin-bottom:12px;}}
-  .sec-head{{padding:9px 14px;font-weight:800;font-size:14px;}}
-  .sec-list{{margin:0;padding:0;list-style:none;}}
-  .item-row{{padding:10px 14px;border-bottom:1px solid #F3F4F6;}}
-  .item-row:last-child{{border-bottom:none;}}
-  .item-link{{color:#111827;text-decoration:none;font-weight:700;font-size:14px;line-height:1.45;}}
-  .rank{{display:inline-block;min-width:18px;color:#9CA3AF;font-weight:800;font-size:12.5px;margin-right:4px;}}
-  .rbadge{{font-size:10px;color:#3730A3;background:#EEF2FF;padding:1px 4px;border-radius:3px;margin-left:5px;font-weight:600;}}
-  .mbadge{{font-size:10px;color:#374151;background:#F3F4F6;padding:1px 5px;border-radius:3px;margin-left:4px;font-weight:600;}}
-  .pwbadge{{font-size:10px;color:#92400E;background:#FEF3C7;padding:1px 4px;border-radius:3px;margin-left:4px;font-weight:600;}}
-  .item-sum{{font-size:12.5px;color:#4B5563;line-height:1.52;margin-top:4px;}}
-  .item-meta{{font-size:11px;color:#9CA3AF;margin-top:3px;}}
-</style>
-</head>
-<body>
-<div class="wrap">
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{html.escape(label)} - 每日热榜简报</title><style>{_shared_css()}</style></head>
+<body><div class="wrap">
   <header class="masthead">
     <div style="font-size:17px;font-weight:800;color:#111827;">每日热榜简报 · 中文阅读版</div>
-    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">{date_disp} 北京时间 · {html.escape(edition['slot'])} · 共 {total} 条 · 100%海外</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">{date_disp} {time_disp} 北京时间 · {html.escape(edition.get("slot", ""))} · 100%海外</div>
   </header>
-  <nav class="tabs-bar" id="tabsBar">{"".join(tabs_html)}</nav>
-  <main id="sectionsWrap">{"".join(blocks)}</main>
-</div>
-<script>
-(function(){{
-  if ('scrollRestoration' in history) {{ history.scrollRestoration = 'manual'; }}
-  var KEY = 'qq_digest_nav_state';
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec-card'));
-  var activeCat = 'all';
-  var lastItemId = '';
-  function applyCat(cat, updateHash) {{
-    activeCat = cat || 'all';
-    var matched = false;
-    btns.forEach(function(b) {{
-      var isOn = b.getAttribute('data-cat') === activeCat;
-      if (isOn) {{ matched = true; b.classList.add('active'); }} else {{ b.classList.remove('active'); }}
-    }});
-    if (!matched) {{
-      activeCat = 'all';
-      btns.forEach(function(b) {{ if (b.getAttribute('data-cat') === 'all') b.classList.add('active'); }});
-    }}
-    secs.forEach(function(sec) {{
-      sec.style.display = (activeCat === 'all' || sec.getAttribute('data-cat') === activeCat) ? '' : 'none';
-    }});
-    if (updateHash && history.replaceState) {{
-      history.replaceState(null, '', activeCat === 'all' ? '#cat=all' : '#cat=' + activeCat);
-    }}
-  }}
-  function saveState(scrollY, itemId) {{
-    var y = (typeof scrollY === 'number') ? scrollY : (window.scrollY || window.pageYOffset || 0);
-    var iid = itemId || lastItemId || '';
-    var offset = 0;
-    if (iid) {{
-      var el = document.querySelector('[data-item-id="' + iid + '"]');
-      if (el && el.getBoundingClientRect) {{ offset = Math.round(el.getBoundingClientRect().top); }}
-    }}
-    try {{ sessionStorage.setItem(KEY, JSON.stringify({{ tab: activeCat, scrollY: y, itemId: iid, itemOffset: offset }})); }} catch (e) {{}}
-  }}
-  function doScroll(targetY) {{
-    window.scrollTo(0, targetY);
-    requestAnimationFrame(function() {{
-      window.scrollTo(0, targetY);
-      setTimeout(function() {{ window.scrollTo(0, targetY); }}, 60);
-      setTimeout(function() {{ window.scrollTo(0, targetY); }}, 180);
-    }});
-  }}
-  function restoreState() {{
-    var saved = null;
-    try {{ saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); }} catch (e) {{}}
-    var m = (location.hash || '').match(/cat=([a-z0-9_]+)/i);
-    var cat = (saved && saved.tab) || (m ? m[1] : 'all');
-    applyCat(cat, false);
-    if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {{
-      doScroll(saved.scrollY);
-    }} else if (saved && saved.itemId) {{
-      var el = document.querySelector('[data-item-id="' + saved.itemId + '"]');
-      if (el && el.getBoundingClientRect) {{
-        var curTop = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
-        doScroll(Math.max(0, curTop - (saved.itemOffset || 80)));
-      }}
-    }}
-  }}
-  btns.forEach(function(b) {{
-    b.addEventListener('click', function() {{
-      applyCat(b.getAttribute('data-cat'), true);
-      lastItemId = '';
-      saveState(0, '');
-      window.scrollTo(0, 0);
-    }});
-  }});
-  document.addEventListener('click', function(ev) {{
-    var a = ev.target && ev.target.closest ? ev.target.closest('a.item-link') : null;
-    if (a) {{
-      lastItemId = a.getAttribute('data-item-id') || '';
-      saveState(window.scrollY || window.pageYOffset || 0, lastItemId);
-    }}
-  }}, true);
-  window.addEventListener('pagehide', function() {{ saveState(); }});
-  document.addEventListener('DOMContentLoaded', restoreState);
-  window.addEventListener('pageshow', function(ev) {{ restoreState(); }});
-}})();
-</script>
-</body>
-</html>"""
+  <nav class="tabs-bar">{_tabs_html(cat_key, counts)}</nav>
+  <main>{body}</main>
+</div>{_restore_js(page_name)}</body></html>"""
+
+
+def _render_course_page(
+    course_sec: dict[str, Any] | None, catalog: list[dict[str, Any]],
+    current_day: int, counts: dict[str, int], edition: dict[str, str],
+    date_slug: str, prevent_auto_link_fn: Callable[[str], str],
+) -> str:
+    date_disp = prevent_auto_link_fn(edition.get("date_str", date_slug))
+    time_disp = prevent_auto_link_fn(edition.get("time_str", ""))
+    today_it = (course_sec or {}).get("items", [None])[0]
+    today_html = ""
+    if today_it:
+        aid = _safe_aid(today_it.get("fp", f"course-day-{current_day:02d}"))
+        cid = f"item-{aid}"
+        today_html = (
+            f'<a class="card" id="{cid}" data-card-id="{cid}" href="articles/{date_slug}/{aid}.html" style="background:#F0FDFA;border-bottom:2px solid #99F6E4;">'
+            f'<div style="font-size:11px;font-weight:800;color:#0F766E;margin-bottom:4px;">今日精讲 · {html.escape(today_it.get("source", ""))}</div>'
+            f'<div class="card-title" style="color:#115E59;">{html.escape(today_it.get("title", ""))}</div>'
+            f'<div class="card-sum" style="color:#134E4A;">{html.escape(today_it.get("summary", ""))}</div>'
+            f'<div class="card-meta"><span style="color:#0D9488;font-weight:700;">点击展开完整直觉 / 公式 / 代码 / 自检题 &rarr;</span></div></a>'
+        )
+    stages_html = []
+    for st in catalog:
+        rows = []
+        for d in st["days"]:
+            did = f"item-{d['slug']}"
+            if d["status"] in ("today", "done"):
+                bg, fg, lbl = ("#0D9488", "#FFFFFF", "今日") if d["status"] == "today" else ("#CCFBF1", "#0F766E", "已解锁")
+                rows.append(
+                    f'<a class="day-row {d["status"]}" id="{did}" data-card-id="{did}" href="articles/{date_slug}/{d["slug"]}.html">'
+                    f'<span>Day {d["day"]:02d} · {html.escape(d["topic"])}</span>'
+                    f'<span class="badge" style="background:{bg};color:{fg};">{lbl}</span></a>'
+                )
+            else:
+                rows.append(
+                    f'<div class="day-row upcoming" id="{did}"><span>Day {d["day"]:02d} · {html.escape(d["topic"])}</span>'
+                    f'<span class="badge" style="background:#F3F4F6;color:#9CA3AF;">待解锁</span></div>'
+                )
+        stages_html.append(
+            f'<div class="stage-box"><div class="stage-hdr"><span>阶段 {st["stage"]} · {html.escape(st["name"])}</span><span>{html.escape(st["range"])}</span></div>{"".join(rows)}</div>'
+        )
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI 系统课程 - 每日热榜简报</title><style>{_shared_css()}</style></head>
+<body><div class="wrap">
+  <header class="masthead">
+    <div style="font-size:17px;font-weight:800;color:#111827;">AI 系统与底座 · 12 周课程目录</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">{date_disp} {time_disp} 北京时间 · 当前进度 Day {current_day:02d}/84</div>
+  </header>
+  <nav class="tabs-bar">{_tabs_html("ai_systems_course", counts)}</nav>
+  <main>{today_html}{"".join(stages_html)}</main>
+</div>{_restore_js("course.html")}</body></html>"""
 
 
 def build_pages_site(
-    sections: list[dict[str, Any]],
-    edition: dict[str, str],
-    now: dt.datetime,
-    pages_dir: Path,
-    pages_base_url: str,
-    retention_days: int,
-    prevent_auto_link_fn: Callable[[str], str],
-    clean_summary_fn: Callable[[str, int], str],
+    sections: list[dict[str, Any]], edition: dict[str, str], now: dt.datetime,
+    pages_dir: Path, pages_base_url: str, retention_days: int,
+    prevent_auto_link_fn: Callable[[str], str], clean_summary_fn: Callable[[str, int], str],
 ) -> tuple[int, int]:
-    """生成 GitHub Pages 中文详情页与汇总页，并写入 item['detail_url']。返回 (pages_written, pruned_dirs)。"""
+    import ai_systems_course
     date_slug = now.strftime("%Y-%m-%d")
     articles_root = pages_dir / "articles"
     day_dir = articles_root / date_slug
     day_dir.mkdir(parents=True, exist_ok=True)
     (pages_dir / ".nojekyll").write_text("", encoding="utf-8")
-
     pruned = _prune_old_articles(articles_root, now, retention_days)
+    sec_map = {s["key"]: s for s in sections}
+    counts = {k: len(sec_map.get(k, {}).get("items", [])) for k, _, _, _ in CAT_PAGES}
+    counts["ai_systems_course"] = 84
     written = 0
     for sec in sections:
-        for item in sec["items"]:
-            aid = item["fp"][:12]
+        for idx, item in enumerate(sec["items"], 1):
+            aid = _safe_aid(item.get("fp", f"{sec['key']}-{idx}"))
             rel_path = f"articles/{date_slug}/{aid}.html"
-            out_file = pages_dir / rel_path
-            out_file.write_text(
-                _render_article_page(item, sec, edition, prevent_auto_link_fn),
+            (pages_dir / rel_path).write_text(
+                _render_article_page(item, sec, edition, prevent_auto_link_fn, card_id=f"item-{aid}"),
                 encoding="utf-8",
             )
             item["detail_url"] = f"{pages_base_url.rstrip('/')}/{rel_path}"
             written += 1
-
-    index_html = _render_index_page(sections, edition, date_slug, prevent_auto_link_fn, clean_summary_fn)
-    (pages_dir / "index.html").write_text(index_html, encoding="utf-8")
+    course_sec = sec_map.get("ai_systems_course")
+    cur_item = (course_sec or {}).get("items", [{}])[0]
+    current_day = int(cur_item.get("course_day", 1) or 1)
+    current_cycle = int(cur_item.get("course_cycle", 1) or 1)
+    if course_sec:
+        for d in range(1, current_day):
+            cit = ai_systems_course.build_course_item(d, current_cycle, now)
+            aid = _safe_aid(cit["fp"])
+            (day_dir / f"{aid}.html").write_text(
+                _render_article_page(cit, course_sec, edition, prevent_auto_link_fn, card_id=f"item-{aid}"),
+                encoding="utf-8",
+            )
+            written += 1
+    catalog = ai_systems_course.get_course_catalog(current_day)
+    for key, fname, label, accent in CAT_PAGES:
+        if key == "ai_systems_course":
+            doc = _render_course_page(course_sec, catalog, current_day, counts, edition, date_slug, prevent_auto_link_fn)
+        else:
+            doc = _render_category_page(key, fname, label, accent, sec_map.get(key), counts, edition, date_slug, prevent_auto_link_fn, clean_summary_fn)
+        (pages_dir / fname).write_text(doc, encoding="utf-8")
     return written, pruned

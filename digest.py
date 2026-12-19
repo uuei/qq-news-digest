@@ -2,7 +2,7 @@
 """QQ 邮箱定时新闻推送脚本（微博热搜紧凑风 · 三大品类 TOP 30 · 全中文直读）。
 
 特点：
-- 五大专区：AI 焦点 / GitHub 开源 / Hugging Face / 科技资讯（硬件≤20%）/ 国际与时事政治
+- 五大专区：AI 焦点 / AI 系统课程 / GitHub 开源 / Hugging Face / 科技资讯（硬件≤20%）
 - TOP 1–10 展示醒目序号 + 热度徽章 + 右侧缩略图（无图自动满宽）+ 2–4 句完整中文正文
 - 11–30 展示超紧凑单行热搜标题榜（无图无正文，大幅压缩长度与 HTML 体积）
 - 零 API Key 默认全中文：优先中文国际源 + 免 Key 免费翻译接口（gtx 主用 / MyMemory 备选）
@@ -1321,8 +1321,11 @@ def render_html(
     intl_pct = round((intl_count / total_count) * 100) if total_count else 80
     dom_pct = 100 - intl_pct if total_count else 20
 
-    nav_pills = " &nbsp;&nbsp; ".join(
-        f'<span style="display:inline-block;width:6px;height:6px;border-radius:3px;background-color:{sec["accent"]};margin-right:4px;vertical-align:middle;"></span>{html.escape(sec["title"])} ({len(sec["items"])})'
+    cat_page_map = {"ai_focus": "index.html", "ai_systems_course": "course.html", "github_os": "github.html", "huggingface": "huggingface.html", "tech_info": "tech.html"}
+    nav_pills = " &nbsp; ".join(
+        f'<a href="{html.escape(PAGES_BASE_URL, quote=True)}/{cat_page_map.get(sec["key"], "index.html")}" target="_blank" style="text-decoration:none;color:{sec["title_color"]};"><span style="color:{sec["accent"]};">&#9679;</span> {html.escape(sec["title"])} ({len(sec["items"])})</a>'
+        for sec in sections
+    )} ({len(sec["items"])})'
         for sec in sections
     )
 
@@ -1450,7 +1453,7 @@ def send_email(subject: str, html_body: str, qq_email: str, smtp_code: str, to_e
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="抓取五大专区（AI焦点/GitHub开源/Hugging Face/科技资讯/国际政治）并通过 QQ 邮箱发送微博热搜风 HTML 简报")
+    parser = argparse.ArgumentParser(description="抓取五大专区（AI焦点/AI系统课程/GitHub开源/Hugging Face/科技资讯）并通过 QQ 邮箱发送微博热搜风 HTML 简报")
     parser.add_argument(
         "--include-daily-boards",
         action="store_true",

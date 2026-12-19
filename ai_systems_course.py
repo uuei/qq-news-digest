@@ -164,7 +164,7 @@ def build_course_section(now: dt.datetime, advance: bool = True, progress_path: 
         "url": "https://uuei.github.io/qq-news-digest/#cat=ai_systems_course",
         "source": f"AI 系统课程 · W{lesson['week']}D{lesson['day']}",
         "region": "intl", "img": "", "pub_ts": now.timestamp(), "score": 999.0,
-        "paywalled": False, "fp": f"course:c{cycle}:d{lesson['day']}",
+        "paywalled": False, "fp": f"course-day-{lesson['day']:02d}",
         "body_paras": body_paragraphs, "skip_web_fetch": True, "has_full_text": True, "body_paywalled": False,
         "tech_meta": [
             ("进度", f"Day {lesson['day']} / 84（第 {cycle} 轮）"),
@@ -192,3 +192,62 @@ def build_course_section(now: dt.datetime, advance: bool = True, progress_path: 
         "detail_limit": 1, "items": [item],
     }
     return section, lesson
+
+def build_course_item(day: int, cycle: int, now: dt.datetime) -> dict[str, Any]:
+    lesson = _get_lesson(day)
+    summary_cn = f"阶段{lesson['stage']}「{lesson['stage_name']}」· {lesson['intuition']} {lesson['mechanism']}"
+    title_cn = f"Day {lesson['day']:02d}/84 · {lesson['topic']}"
+    body_paras = [
+        f"【学习定位】第 {lesson['week']} 周 · 阶段 {lesson['stage']}/6（{lesson['stage_name']}）· Day {lesson['day']}/84（第 {cycle} 轮）",
+        f"【直觉理解】{lesson['intuition']}",
+        f"【核心机制与公式】{lesson['mechanism']}",
+        f"【工程示例 / 心算式】{lesson['snippet']}",
+        f"【自检问题 1】{lesson['questions'][0]}",
+        f"【自检问题 2】{lesson['questions'][1]}",
+        "【下期预告】下一封 6 小时简报将自动推进到下一个知识点，无需手动记录进度。",
+    ]
+    return {
+        "title": title_cn,
+        "summary": summary_cn,
+        "url": "https://uuei.github.io/qq-news-digest/course.html",
+        "source": f"AI 系统课程 · W{lesson['week']}D{lesson['day']}",
+        "region": "intl",
+        "img": "",
+        "pub_ts": now.timestamp(),
+        "score": 999.0,
+        "paywalled": False,
+        "fp": f"course-day-{lesson['day']:02d}",
+        "course_day": lesson["day"],
+        "course_cycle": cycle,
+        "body_paras": body_paras,
+        "skip_web_fetch": True,
+        "has_full_text": True,
+        "body_paywalled": False,
+        "tech_meta": [
+            ("进度", f"Day {lesson['day']} / 84（第 {cycle} 轮）"),
+            ("阶段", f"Stage {lesson['stage']} · {lesson['stage_name']}"),
+            ("周次", f"第 {lesson['week']} 周"),
+            ("公式/示例", lesson["snippet"]),
+        ],
+        "extra_links": [],
+    }
+
+
+def get_course_catalog(current_day: int) -> list[dict[str, Any]]:
+    out = []
+    for st in STAGES:
+        lo, hi = st["range"]
+        days = []
+        for idx, (topic, intuition, mechanism, snippet) in enumerate(st["topics"]):
+            d = lo + idx
+            status = "today" if d == current_day else ("done" if d < current_day else "upcoming")
+            days.append({
+                "day": d,
+                "week": (d - 1) // 7 + 1,
+                "slug": f"course-day-{d:02d}",
+                "topic": topic,
+                "intuition": intuition,
+                "status": status,
+            })
+        out.append({"stage": st["stage"], "name": st["name"], "range": f"Day {lo}–{hi}", "days": days})
+    return out
