@@ -1078,12 +1078,12 @@ def build_course_section(
     last_ts_raw = str(prog.get("last_advance_ts", "") or prog.get("last_run_at", "") or "").replace(" CST", "").strip()
     if last_ts_raw:
         try:
-            last_dt = datetime.strptime(last_ts_raw, "%Y-%m-%d %H:%M:%S")
+            last_dt = dt.datetime.strptime(last_ts_raw, "%Y-%m-%d %H:%M:%S")
             now_naive = now.replace(tzinfo=None)
             elapsed_hours = (now_naive - last_dt).total_seconds() / 3600.0
             if 0 <= elapsed_hours < 20.0:
                 within_20h_lock = True
-        except Exception:
+        except ValueError:
             pass
     paused = bool(prog.get("paused", False))
     adv_flag = bool(prog.get("advance_on_next_run", True))
