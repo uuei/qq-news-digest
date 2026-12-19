@@ -2,12 +2,8 @@ name: QQ Mail News Digest
 
 on:
   schedule:
-    # 北京时间 07:00（早间新闻）= UTC 23:00（前一日）
-    - cron: "17 23 * * *"
-    # 北京时间 12:00（午间新闻）= UTC 04:00
-    - cron: "17 4 * * *"
-    # 北京时间 22:00（晚间新闻）= UTC 14:00
-    - cron: "17 14 * * *"
+    # Every 6 hours staggered off :00 — UTC 16:17/22:17/04:17/10:17 = Asia/Shanghai 00:17/06:17/12:17/18:17
+    - cron: "17 16,22,4,10 * * *"
   workflow_dispatch:
     inputs:
       skip_email:
@@ -75,20 +71,18 @@ jobs:
           git commit -m "chore: publish Chinese digest pages [skip ci]"
           git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
-      - name: Commit updated sent_history.json
+      - name: Commit updated state files (sent_history.json & course_progress.json)
         run: |
-          if git diff --quiet sent_history.json; then
-            echo "sent_history.json unchanged, skipping commit."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sent_history.json
+          for f in sent_history.json course_progress.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
-            echo "No staged changes, skipping commit."
+            echo "State files unchanged, skipping commit."
             exit 0
           fi
-          git commit -m "chore: update sent_history.json [skip ci]"
+          git commit -m "chore: update digest state & course progress [skip ci]"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main || true
             if git push origin HEAD:main; then

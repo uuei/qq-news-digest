@@ -187,6 +187,8 @@ def translate_article_bodies(
     refs: list[tuple[dict[str, Any], int, str]] = []
     for sec in sections:
         for idx, item in enumerate(sec["items"]):
+            if sec.get("key") == "ai_systems_course":
+                continue
             paras = item.get("body_paras") or []
             limit = 16 if sec.get("key") == "github_os" else (12 if sec.get("key") == "huggingface" or idx < detail_limit else 5)
             for p_idx, p_txt in enumerate(paras[:limit]):
@@ -413,10 +415,12 @@ def _render_index_page(
 </div>
 <script>
 (function(){{
+  if ('scrollRestoration' in history) {{ history.scrollRestoration = 'manual'; }}
   var KEY = 'qq_digest_nav_state';
   var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
   var secs = Array.prototype.slice.call(document.querySelectorAll('.sec-card'));
   var activeCat = 'all';
+  var lastItemId = '';
   function applyCat(cat, updateHash) {{
     activeCat = cat || 'all';
     var matched = false;
@@ -428,15 +432,30 @@ def _render_index_page(
       activeCat = 'all';
       btns.forEach(function(b) {{ if (b.getAttribute('data-cat') === 'all') b.classList.add('active'); }});
     }}
-    secs.forEach(function(s) {{
-      s.style.display = (activeCat === 'all' || s.getAttribute('data-cat') === activeCat) ? '' : 'none';
+    secs.forEach(function(sec) {{
+      sec.style.display = (activeCat === 'all' || sec.getAttribute('data-cat') === activeCat) ? '' : 'none';
     }});
     if (updateHash && history.replaceState) {{
       history.replaceState(null, '', activeCat === 'all' ? '#cat=all' : '#cat=' + activeCat);
     }}
   }}
   function saveState(scrollY, itemId) {{
-    try {{ sessionStorage.setItem(KEY, JSON.stringify({{ tab: activeCat, scrollY: scrollY, itemId: itemId || '' }})); }} catch (e) {{}}
+    var y = (typeof scrollY === 'number') ? scrollY : (window.scrollY || window.pageYOffset || 0);
+    var iid = itemId || lastItemId || '';
+    var offset = 0;
+    if (iid) {{
+      var el = document.querySelector('[data-item-id="' + iid + '"]');
+      if (el && el.getBoundingClientRect) {{ offset = Math.round(el.getBoundingClientRect().top); }}
+    }}
+    try {{ sessionStorage.setItem(KEY, JSON.stringify({{ tab: activeCat, scrollY: y, itemId: iid, itemOffset: offset }})); }} catch (e) {{}}
+  }}
+  function doScroll(targetY) {{
+    window.scrollTo(0, targetY);
+    requestAnimationFrame(function() {{
+      window.scrollTo(0, targetY);
+      setTimeout(function() {{ window.scrollTo(0, targetY); }}, 60);
+      setTimeout(function() {{ window.scrollTo(0, targetY); }}, 180);
+    }});
   }}
   function restoreState() {{
     var saved = null;
@@ -445,22 +464,33 @@ def _render_index_page(
     var cat = (saved && saved.tab) || (m ? m[1] : 'all');
     applyCat(cat, false);
     if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {{
-      requestAnimationFrame(function() {{ setTimeout(function() {{ window.scrollTo(0, saved.scrollY); }}, 40); }});
+      doScroll(saved.scrollY);
+    }} else if (saved && saved.itemId) {{
+      var el = document.querySelector('[data-item-id="' + saved.itemId + '"]');
+      if (el && el.getBoundingClientRect) {{
+        var curTop = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+        doScroll(Math.max(0, curTop - (saved.itemOffset || 80)));
+      }}
     }}
   }}
   btns.forEach(function(b) {{
     b.addEventListener('click', function() {{
       applyCat(b.getAttribute('data-cat'), true);
+      lastItemId = '';
       saveState(0, '');
       window.scrollTo(0, 0);
     }});
   }});
   document.addEventListener('click', function(ev) {{
     var a = ev.target && ev.target.closest ? ev.target.closest('a.item-link') : null;
-    if (a) {{ saveState(window.scrollY || window.pageYOffset || 0, a.getAttribute('data-item-id') || ''); }}
+    if (a) {{
+      lastItemId = a.getAttribute('data-item-id') || '';
+      saveState(window.scrollY || window.pageYOffset || 0, lastItemId);
+    }}
   }}, true);
+  window.addEventListener('pagehide', function() {{ saveState(); }});
   document.addEventListener('DOMContentLoaded', restoreState);
-  window.addEventListener('pageshow', function() {{ restoreState(); }});
+  window.addEventListener('pageshow', function(ev) {{ restoreState(); }});
 }})();
 </script>
 </body>

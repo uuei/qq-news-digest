@@ -40,6 +40,7 @@ except ImportError:
 
 import pages_builder
 import dev_sources
+import ai_systems_course
 import requests
 
 # -------------------- 基础配置 --------------------
@@ -162,34 +163,6 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
         ],
         "domestic_feeds": [],
     },
-    {
-        "key": "world_politics",
-        "title": "国际与时事政治",
-        "accent": "#D97706",
-        "accent_bg": "#FFFBEB",
-        "title_color": "#78350F",
-        "meta_color": "#B45309",
-        "intl_target": 30,
-        "domestic_target": 0,
-        "intl_feeds": [
-            ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
-            ("BBC 中文", "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"),
-            ("The Guardian", "https://www.theguardian.com/world/rss"),
-            ("NPR World", "https://feeds.npr.org/1004/rss.xml"),
-            ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
-            ("DW World", "https://rss.dw.com/rdf/rss-en-world"),
-            ("France 24", "https://www.france24.com/en/rss"),
-            (
-                "Reuters / AP",
-                "https://news.google.com/rss/search?q=(site:reuters.com+OR+site:apnews.com)+world+politics+when:2d&hl=en-US&gl=US&ceid=US:en",
-            ),
-            (
-                "Google News 国际",
-                "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
-            ),
-        ],
-        "domestic_feeds": [],
-    },
 ]
 
 # -------------------- 工具函数 --------------------
@@ -205,22 +178,25 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
     weekday = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][now.weekday()]
     time_str = now.strftime("%H:%M")
 
-    if 5 <= hour < 11:
+    if hour < 6:
+        slot = "凌晨版"
+        next_edition = "今日 06:17（早间版）"
+    elif hour < 12:
         slot = "早间版"
         next_edition = "今日 12:17（午间版）"
-    elif 11 <= hour < 17:
+    elif hour < 18:
         slot = "午间版"
-        next_edition = "今日 22:17（晚间版）"
+        next_edition = "今日 18:17（晚间版）"
     else:
         slot = "晚间版"
-        next_edition = "明日 07:17（早间版）"
+        next_edition = "明日 00:17（凌晨版）"
 
     return {
         "slot": slot,
         "date_str": f"{date_str} {weekday}",
         "time_str": time_str,
         "next_edition": next_edition,
-        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI·GitHub·HF·科技·政治",
+        "subject": f"【热榜简报 · {slot}】{now.strftime('%m/%d')} AI·系统课·GitHub·HF·科技",
     }
 
 
@@ -1496,6 +1472,13 @@ def main() -> int:
     print(f"[INFO] 有效去重指纹数（近 {HISTORY_RETENTION_DAYS} 天）: {len(history_entries)}")
 
     sections = collect_news(history_entries)
+    skip_email_flag = args.skip_email or os.getenv("SKIP_EMAIL", "").strip().lower() in ("1", "true", "yes")
+    course_sec, course_lesson = ai_systems_course.build_course_section(now, advance=(not skip_email_flag))
+    print(f"[INFO] AI 系统课程: Day {course_lesson['day']:02d}/84 (Stage {course_lesson['stage']} · {course_lesson['stage_name']}) - {course_lesson['topic']}")
+    if sections and sections[0]["key"] == "ai_focus":
+        sections = [sections[0], course_sec] + sections[1:]
+    else:
+        sections = [course_sec] + sections
     force_daily = args.include_daily_boards or os.getenv("FORCE_DAILY_BOARDS", "").strip().lower() in ("1", "true", "yes")
     include_daily = (edition["slot"] == "早间版") or force_daily
     if include_daily:
@@ -1503,12 +1486,14 @@ def main() -> int:
         hf_sec, hf_stats = dev_sources.fetch_huggingface_section(history_entries, make_fingerprint, now, target=14, detail_limit=8)
         print(f"[INFO] GitHub 开源抓取: Trending {gh_stats['trending']} / SearchAPI {gh_stats['search_api']} / README {gh_stats['readme_ok']}，入刊 {len(gh_sec['items'])} 条")
         print(f"[INFO] Hugging Face 抓取: 论文 {hf_stats['papers']} / 模型 {hf_stats['models']} / Space {hf_stats['spaces']}，入刊 {len(hf_sec['items'])} 条")
-        if sections and sections[0]["key"] == "ai_focus":
+        if len(sections) >= 2 and sections[0]["key"] == "ai_focus" and sections[1]["key"] == "ai_systems_course":
+            sections = [sections[0], sections[1], gh_sec, hf_sec] + sections[2:]
+        elif sections and sections[0]["key"] == "ai_focus":
             sections = [sections[0], gh_sec, hf_sec] + sections[1:]
         else:
             sections = [gh_sec, hf_sec] + sections
     else:
-        edition["subject"] = f"【热榜简报 · {edition['slot']}】{now.strftime('%m/%d')} AI·科技·政治"
+        edition["subject"] = f"【热榜简报 · {edition['slot']}】{now.strftime('%m/%d')} AI·系统课·科技"
         print(f"[INFO] 当前为{edition['slot']}（非早间版），跳过 GitHub 开源与 Hugging Face 专区。")
     all_items = [item for sec in sections for item in sec["items"]]
     pre_dedup_total = len(all_items)
