@@ -1,14 +1,14 @@
 {
-  "next_day": 3,
+  "next_day": 4,
   "cycle": 1,
-  "last_day_sent": 2,
+  "last_day_sent": 3,
   "last_topic": "GPU 执行模型与并行术语（Thread/Warp/Block/Grid/SM/SIMT）",
-  "last_run_at": "2026-12-19 18:00:48 CST",
+  "last_run_at": "2026-12-20 02:24:25 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
     "C1-D1",
-    "C1-D2"
-  ],
-  "deferred_at": "2026-12-19 21:05:49 CST"
+    "C1-D2",
+    "C1-D3"
+  ]
 }

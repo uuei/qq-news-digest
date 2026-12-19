@@ -1,8 +1,320 @@
 {
   "version": 2,
   "retention_days": 7,
-  "updated_at": "2026-12-19T18:01:07+08:00",
+  "updated_at": "2026-12-20T02:25:14+08:00",
   "entries": {
+    "30d2aeb3a3ae6436a2503739": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "《天堂怪奇》 PS5 试玩版被炒，RGG 工作室老板怒火中烧"
+    },
+    "eafe47972cc01aa86b9cfa1e": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "随着 Neue Klasse 电动汽车的推出，宝马放弃了另一款汽油车"
+    },
+    "fcd2d55614e871adc6b366b4": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Google 发布了 Gemini Decision 2 - 这是比以前更好的新功能"
+    },
+    "11864e9b8e8b60cf8969ed8d": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "为什么新型电动牙刷现在带有蓝牙功能"
+    },
+    "40c178a529022f94533cd150": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "这一年人工智能变得更好，但反对声音却变得更严重"
+    },
+    "2c10597925d03f597a2c1423": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "2026 年我们最喜欢的安装程序"
+    },
+    "6306f5af9342cfdfd5534e1a": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "我不认为克劳德可以取代我手机上的双子座；这 3 个功能改变了这一点"
+    },
+    "1b731ae3139490587f5b1117": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Xteink X4 Classic 是一款很棒的迷你阅读器，但它并不是真正没有干扰"
+    },
+    "5fbb16a53bad4de4ca567e99": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Manifold 开源 Chicane 帮助防御人工智能攻击"
+    },
+    "e5ce5eafef865b90ae372565": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "谷歌发布了一款开源工具，可减少编码代理令牌的使用"
+    },
+    "93cfb6dea2e6061b152aeb0c": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Mitnc – MIT 为除 Anthropic 许可证之外的所有人提供服务"
+    },
+    "46f1eaa89a338e079bdc8c71": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "软件工程师的人工智能代理在 22 场现场教授考试中取得了优异成绩，为他赢得了真正的大学学位 - 现在它可能会被撤销"
+    },
+    "53c42e1caf05a55f797f8981": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Mac 版 Perplexity 现在可以导入您的 Codex 和 Claude Code 设置"
+    },
+    "a8f324ae771dba07b7d5ffc7": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Anthropic 推出克劳德猜想并拨款 1 亿美元推进人工智能驱动的科学发现"
+    },
+    "602883711a9c721e4a350a19": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Palo Alto 收购 Clutch，用于人工智能代理“非人类身份”管理，并整合到 Prisma AIRS 中"
+    },
+    "07e987b9ba8c025d10e9b173": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Grok Build 为 AI 编码代理提供了自己的虚拟 Mac"
+    },
+    "692183238b94b4c0a5ba201b": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Alpöge 称克劳德中断了黎曼证明清理工作"
+    },
+    "718dba87cb3b48bb691a85f1": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Skill Rotsquatting 曝光：无主 SKILLmd 依赖关系如何将 AI 编码代理转变为自治供应链目标 + 视频"
+    },
+    "6c7f7b0fbe0df724a915f742": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "在人工智能研究中使用克劳德的人择促进保障措施"
+    },
+    "c0c18e1108d9f2d6806057ad": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "机器人之战：SpaceX 的 Grok Bot 击败 Meta 的 Muse (SPCX) 赢得早期人工智能代理排名"
+    },
+    "e866648489cda40d2c44f0a2": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "你的代理人的回答是错误的。每个仪表板都显示绿色。"
+    },
+    "525b2641651ee1ed9394d99a": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "OpenAI Skydive 中隐藏的安全噩梦"
+    },
+    "127fbbe8ede9496c6a408645": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Hugging Face 联合创始人 Thomas Wolf Moots 开源许可证将人类员工排除在外，此前该公司表示将限制新模型中用户的人工智能培训能力"
+    },
+    "bbb9c0b910abdc103f663cd7": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "“AI 切尔诺贝利”：安全人才外流冲击 OpenAI、Anthropic 和 Google"
+    },
+    "f1c98bcc437964a2502a2e7c": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "StudioX AI 添加共享信号：撤销的会话也会停止 AI 代理 - The Courier-Journal"
+    },
+    "course-day-03": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "第 3/60 天 · GPU 执行模型与并行术语（线程/Warp/块/网格/SM/SIMT）"
+    },
+    "7e461e4105bd9a3c75041b2d": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "我们希望每辆车都具备的 6 项斯巴鲁 Trailseeker 功能"
+    },
+    "ae8a614a39bbf3852f8e0ed3": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "延长保修并不总是最划算的——而是这样做"
+    },
+    "fdbfef8783e77de57f4b0a41": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "您应该了解的 3 个不为人知的 Roku 功能"
+    },
+    "0bbc51896d913b79c602288f": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "特朗普旨在巩固对石油和天然气宽松的甲烷规则"
+    },
+    "50b270e440e3fcf3dafd9620": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "我们已经结束 Electron 了吗？"
+    },
+    "01a21d7a38b4e4a7516a4e15": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "加拿大土壤中发现的新抗生素针对引起结核病的细菌"
+    },
+    "13f2db58e5c12bb8bcb7ad13": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "让这个假期旅行更轻松的最佳小工具"
+    },
+    "800b4be2369e9f46a0aba445": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "低技术 Webring 目录"
+    },
+    "a1d04a713193bcb653eef5b9": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "圣诞节倒计时 19 – 阿斯塔特 II 壁纸"
+    },
+    "e62862b251f890a8a30fa58a": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "论文|好莱坞对多元宇宙的痴迷背后的真正量子物理学"
+    },
+    "fbffb39725384936b9c22e45": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "10 个 50 美元以下但实际有用的有趣小玩意"
+    },
+    "56701a08fa52d7b4b85ab7e4": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "为什么 iOS 27 占用这么多存储空间？ （以及如何清理空间）"
+    },
+    "d5c32b5fd8eb2f33fdd387f9": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "YouTube (2025) 认为自行托管您自己的媒体被视为有害"
+    },
+    "18d1e9d18d54a63e8b90b3c3": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "特斯拉可能会限制跳过虚拟队列的司机使用超级充电站"
+    },
+    "5293eeb9850eeaea0daac1c4": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "当 Windows 11 搜索栏无法正常工作时可尝试的 4 件事"
+    },
+    "5b7001a3605c232509c50d0b": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "技术的浪费"
+    },
+    "085c4717bf61242bbf2ac49a": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "名人并不是边境管制数据曝光中最糟糕的部分"
+    },
+    "b80d3b245bebcc575e4e5113": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "20年宇宙学调查的最大发现是缺少了一些东西"
+    },
+    "ccee36dd73eff863acf4fbf4": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Wix 退还了我的 com 域名转让费用，锁定了我的帐户，现在声明了所有权"
+    },
+    "673da45e521ddfdb83a1c4b0": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "这些众所周知的字体之一在汽车仪表板易读性研究中得分最差"
+    },
+    "2e71dadcf2d44ffe25a24891": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Gitlab.com 现在支持后量子 SSH 密钥"
+    },
+    "f4b5cd1caea4647335cf56f5": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "送给已经拥有一切的人的 10 件科技礼物"
+    },
+    "e596028ffe8cf21d7a51264b": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "PBS 电视台在失去 50TB 数据访问权限后吸取了“重要教训”"
+    },
+    "53c26b392c4573e05c961b73": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "辉煌的电脑芯片迪内编织"
+    },
+    "c59f120c8177dee81319f394": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Moto Razr Flex 与 iPhone Duo 并排拍照，vivo S70 上市，第 51 周回顾 - GSMArena.com 新闻"
+    },
+    "a75cbbb34244e274ca186fc7": {
+      "ts": "2026-12-20T02:24:25+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "iPhone Duo 已过期 - Pocket-lint"
+    },
     "5c50b6c1f5cc45595c634f96": {
       "ts": "2026-12-19T18:00:48+08:00",
       "is_paywalled": false,
@@ -105,12 +417,6 @@
       "has_full_text": false,
       "title": "Perplexity 的新代理与多种模型合作"
     },
-    "30d2aeb3a3ae6436a2503739": {
-      "ts": "2026-12-19T18:00:48+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "《天堂怪奇》 PS5 试玩版被炒，RGG 工作室老板怒火中烧"
-    },
     "a995e1c1d62eaddf68f32833": {
       "ts": "2026-12-19T18:00:48+08:00",
       "is_paywalled": false,
@@ -152,12 +458,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "Meta 发布 Muse Glimmer 1.5，用于在单个消费级 GPU 上进行编码"
-    },
-    "eafe47972cc01aa86b9cfa1e": {
-      "ts": "2026-12-19T18:00:48+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "随着 Neue Klasse 电动汽车的推出，宝马放弃了另一款汽油车"
     },
     "8bcb4c10560329ffd1b05903": {
       "ts": "2026-12-19T18:00:48+08:00",
