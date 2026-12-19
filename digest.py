@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import calendar
 import datetime as dt
 import hashlib
 import html
@@ -124,15 +125,15 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
         "intl_feeds": [
             (
                 "Google News AI",
-                "https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Gemini+OR+Claude+OR+LLM+OR+DeepSeek)+when:2d&hl=en-US&gl=US&ceid=US:en",
+                "https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Gemini+OR+Claude+OR+LLM+OR+DeepSeek)+when:1d&hl=en-US&gl=US&ceid=US:en",
             ),
             (
                 "Google News AI Agent",
-                "https://news.google.com/rss/search?q=(AI+agent+OR+MCP+OR+coding+agent+OR+Cursor+OR+LangChain+OR+Windsurf)+when:2d&hl=en-US&gl=US&ceid=US:en",
+                "https://news.google.com/rss/search?q=(AI+agent+OR+MCP+OR+coding+agent+OR+Cursor+OR+LangChain+OR+Windsurf)+when:1d&hl=en-US&gl=US&ceid=US:en",
             ),
             (
                 "Google News 开源AI",
-                "https://news.google.com/rss/search?q=(Hugging+Face+OR+Llama+OR+Qwen+OR+Mistral+OR+AI+startup+funding+OR+reasoning+model)+when:2d&hl=en-US&gl=US&ceid=US:en",
+                "https://news.google.com/rss/search?q=(Hugging+Face+OR+Llama+OR+Qwen+OR+Mistral+OR+AI+startup+funding+OR+reasoning+model)+when:1d&hl=en-US&gl=US&ceid=US:en",
             ),
             ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
             ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
@@ -448,12 +449,133 @@ def extract_image_url(entry: Any, raw_summary: str) -> str:
     return ""
 
 
+PRIMARY_MAX_AGE_HOURS = 24
+FALLBACK_MAX_AGE_HOURS = 36
+MIN_FRESH_ITEMS = 10
+
+_JUNK_SOURCE_RE = re.compile(
+    r"\b(kotaku|game\s*informer|gameinformer|ign|polygon|pc\s*gamer|pcgamer|eurogamer|gamespot|shattered\.io|destructoid|rock\s*paper\s*shotgun)\b",
+    flags=re.I,
+)
+
+_JUNK_CONTENT_RE = re.compile(
+    r"\b("
+    r"wordle|connections\s+(?:today|hints|answers)|strands\s+(?:today|hints|answers)|"
+    r"mini\s+crossword|crossword\s+(?:hints|answers|clues)|quordle|spelling\s+bee|nyt\s+games|"
+    r"hints\s+and\s+answers|today'?s\s+(?:wordle|answers|hints)|"
+    r"promo\s+codes?|coupon\s+codes?|discount\s+codes?|free\s+trial|gift\s+guide|"
+    r"(?:tech\s+)?gifts?\s+for\s+(?:the\s+)?(?:dad|mom|him|her|kids|tech|everyone|someone|father|mother|parents)|best\s+gifts?|"
+    r"holiday\s+gifts?|black\s+friday|cyber\s+monday|prime\s+day|"
+    r"\d+%\s+off|save\s+up\s+to|best\s+deals?|deal\s+of\s+the\s+day|shopping\s+guide|"
+    r"promo\s+and\s+deals|where\s+to\s+buy|"
+    r"gta\s*(?:6|vi)|grand\s+theft\s+auto|fortnite|palworld|vampire\s+survivors|"
+    r"zelda|legend\s+of\s+zelda|nintendo|playstation|ps5\s+game|xbox\s+game|"
+    r"007\s+first\s+light|first\s+light\s+sequel|io\s+interactive|"
+    r"dune(?::|\s+part|\s+3|\s+messiah)?|star\s+wars|marvel|dc\s+comics|"
+    r"box\s+office|movie\s+trailer|live[- ]action\s+(?:film|movie|clip)|film\s+clip|"
+    r"tv\s+show|netflix\s+series|hbo|disney\+|comic[- ]con|esports|"
+    r"dazn|live\s+boxing|mma\s+fight|nfl\s+stream|nba\s+stream|fifa\s+world"
+    r")\b"
+    r"|(答案和提示|今日答案|填字游戏|今日谜题|促销代码|优惠码|折扣码|免费试用|"
+    r"科技礼物|礼物指南|送给.*的.*礼物|好物推荐|薅羊毛|"
+    r"塞尔达|堡垒之夜|吸血鬼幸存者|沙丘[：:]?|真人电影|电影片段|预告片|票房|电视剧|电竞|"
+    r"\b007\b.*续集|第一缕曙光)",
+    flags=re.I,
+)
+
+_MONTH_MAP = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6,
+    "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+_DATE_EN_RE = re.compile(
+    r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?\b",
+    flags=re.I,
+)
+_DATE_CN_RE = re.compile(r"(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日")
+_DATE_ISO_RE = re.compile(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b")
+
+
+def is_junk_article(title: str, summary: str = "", url: str = "", source: str = "") -> bool:
+    if _JUNK_SOURCE_RE.search(f"{source} {url}"):
+        return True
+    return bool(_JUNK_CONTENT_RE.search(f"{title} {summary[:220]}"))
+
+
+def has_stale_date_in_title(title: str, now_dt: dt.datetime, max_days_old: int = 2) -> bool:
+    if not title:
+        return False
+    today = now_dt.date()
+    cands: list[dt.date] = []
+    for m in _DATE_ISO_RE.finditer(title):
+        try:
+            cands.append(dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+        except ValueError:
+            pass
+    for m in _DATE_CN_RE.finditer(title):
+        yr = int(m.group(1)) if m.group(1) else today.year
+        try:
+            d = dt.date(yr, int(m.group(2)), int(m.group(3)))
+            if not m.group(1) and (d - today).days > 180:
+                d = dt.date(yr - 1, d.month, d.day)
+            cands.append(d)
+        except ValueError:
+            pass
+    for m in _DATE_EN_RE.finditer(title):
+        mo = _MONTH_MAP.get(m.group(1).lower().rstrip("."), 0)
+        if not mo:
+            continue
+        yr = int(m.group(3)) if m.group(3) else today.year
+        try:
+            d = dt.date(yr, mo, int(m.group(2)))
+            if not m.group(3) and (d - today).days > 180:
+                d = dt.date(yr - 1, d.month, d.day)
+            cands.append(d)
+        except ValueError:
+            pass
+    return any(max_days_old < (today - d).days < 365 for d in cands)
+
+
+def filter_fresh_items(
+    items: list[dict[str, Any]], now_ts: float, now_dt: dt.datetime, min_keep: int = MIN_FRESH_ITEMS
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    stats = {"dropped_no_ts": 0, "dropped_future": 0, "dropped_stale_title": 0, "dropped_old": 0, "used_fallback_36h": 0}
+    valid_24: list[dict[str, Any]] = []
+    valid_36: list[dict[str, Any]] = []
+    max_future = now_ts + 6 * 3600
+    cut_24 = now_ts - PRIMARY_MAX_AGE_HOURS * 3600
+    cut_36 = now_ts - FALLBACK_MAX_AGE_HOURS * 3600
+    for it in items:
+        ts = float(it.get("ts") or 0.0)
+        if ts <= 0:
+            stats["dropped_no_ts"] += 1
+            continue
+        if ts > max_future:
+            stats["dropped_future"] += 1
+            continue
+        if has_stale_date_in_title(it.get("title", ""), now_dt, max_days_old=2):
+            stats["dropped_stale_title"] += 1
+            continue
+        if ts >= cut_24:
+            valid_24.append(it)
+            valid_36.append(it)
+        elif ts >= cut_36:
+            valid_36.append(it)
+        else:
+            stats["dropped_old"] += 1
+    if len(valid_24) >= min_keep:
+        return valid_24, stats
+    stats["used_fallback_36h"] = 1
+    return valid_36, stats
+
+
 def parse_entry_timestamp(entry: Any) -> float:
     for field in ("published_parsed", "updated_parsed"):
         parsed = getattr(entry, field, None)
         if parsed:
             try:
-                return time.mktime(parsed)
+                return float(calendar.timegm(parsed))
             except Exception:
                 pass
     for field in ("published", "updated"):
@@ -633,6 +755,9 @@ def fetch_feed(source_name: str, url: str, region: str) -> list[dict[str, Any]]:
         # 去掉常见无意义前缀
         clean_summary = re.sub(r"^(Comments|Read more|View full coverage on Google News).*$", "", clean_summary, flags=re.I).strip()
         summary = truncate_text(clean_summary, max_len=240) if clean_summary else ""
+
+        if is_junk_article(title, summary, link, src):
+            continue
 
         items.append(
             {
@@ -853,6 +978,19 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
                 pools[sec_key][region].extend(fut.result())
             except Exception as exc:
                 print(f"[WARN] 汇总异常 [{sec_key}]: {exc}", file=sys.stderr)
+
+    now_dt = now_shanghai()
+    now_ts = now_dt.timestamp()
+    for sec_key in list(pools.keys()):
+        for region in ("intl", "domestic"):
+            before_n = len(pools[sec_key][region])
+            filtered, fstats = filter_fresh_items(pools[sec_key][region], now_ts, now_dt, min_keep=MIN_FRESH_ITEMS)
+            pools[sec_key][region] = filtered
+            if before_n:
+                print(
+                    f"[INFO] 时效门禁 [{sec_key}/{region}]: {before_n} -> {len(filtered)} 条 "
+                    f"(无日期 {fstats['dropped_no_ts']} / 过期>36h {fstats['dropped_old']} / 标题旧日 {fstats['dropped_stale_title']} / 放宽36h={fstats['used_fallback_36h']})"
+                )
 
     for sec in SECTIONS_CONFIG:
         intl_pool = pools[sec["key"]]["intl"]
