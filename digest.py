@@ -178,18 +178,15 @@ def get_edition_info(now: dt.datetime) -> dict[str, str]:
     weekday = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][now.weekday()]
     time_str = now.strftime("%H:%M")
 
-    if hour < 6:
-        slot = "凌晨版"
-        next_edition = "今日 06:17（早间版）"
-    elif hour < 12:
+    if 5 <= hour < 11:
         slot = "早间版"
         next_edition = "今日 12:17（午间版）"
-    elif hour < 18:
+    elif 11 <= hour < 17:
         slot = "午间版"
-        next_edition = "今日 18:17（晚间版）"
+        next_edition = "今日 22:17（晚间版）"
     else:
         slot = "晚间版"
-        next_edition = "明日 00:17（凌晨版）"
+        next_edition = "明日 07:17（早间版）"
 
     return {
         "slot": slot,

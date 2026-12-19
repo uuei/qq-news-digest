@@ -157,7 +157,7 @@ def build_course_section(now: dt.datetime, advance: bool = True, progress_path: 
         f"【工程示例 / 心算式】{lesson['snippet']}",
         f"【自检问题 1】{lesson['questions'][0]}",
         f"【自检问题 2】{lesson['questions'][1]}",
-        "【下期预告】下一封 6 小时简报将自动推进到下一个知识点，无需手动记录进度。",
+        "【下期预告】下一封早/午/晚简报将自动推进到下一个知识点，无需手动记录进度。",
     ]
     item: dict[str, Any] = {
         "title": title_cn, "summary": summary_cn,
@@ -204,7 +204,7 @@ def build_course_item(day: int, cycle: int, now: dt.datetime) -> dict[str, Any]:
         f"【工程示例 / 心算式】{lesson['snippet']}",
         f"【自检问题 1】{lesson['questions'][0]}",
         f"【自检问题 2】{lesson['questions'][1]}",
-        "【下期预告】下一封 6 小时简报将自动推进到下一个知识点，无需手动记录进度。",
+        "【下期预告】下一封早/午/晚简报将自动推进到下一个知识点，无需手动记录进度。",
     ]
     return {
         "title": title_cn,
