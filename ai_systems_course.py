@@ -164,7 +164,7 @@ def build_course_section(now: dt.datetime, advance: bool = True, progress_path: 
         "url": "https://uuei.github.io/qq-news-digest/#cat=ai_systems_course",
         "source": f"AI 系统课程 · W{lesson['week']}D{lesson['day']}",
         "region": "intl", "img": "", "pub_ts": now.timestamp(), "score": 999.0,
-        "paywalled": False, "fp": f"course-day-{lesson['day']:02d}",
+        "paywalled": False, "fp": f"course-day-{lesson['day']:02d}", "course_day": lesson["day"], "course_cycle": cycle,
         "body_paras": body_paragraphs, "skip_web_fetch": True, "has_full_text": True, "body_paywalled": False,
         "tech_meta": [
             ("进度", f"Day {lesson['day']} / 84（第 {cycle} 轮）"),
