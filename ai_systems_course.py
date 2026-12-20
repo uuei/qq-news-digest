@@ -974,8 +974,8 @@ def _render_lesson_rich_html(lesson: dict[str, Any], cycle: int) -> str:
     q_html = f"<div class='cs-card cs-questions'><div class='cs-card-title'>自检问题</div><ol>{q_items}</ol></div>"
     refs_html = _refs_box_html(lesson["refs"])
     schedule_note = (
-        "<div class='cs-schedule-note'>更新节奏：每 6 小时（08:17 / 14:17 / 20:17 / 02:17 北京时间）；课程每日仅推进 1 节自动推送；"
-        "没空学习时可通过 <code>defer_course=true</code> 或 <code>course_progress.json</code> 暂停顺延。</div>"
+        "<div class='cs-schedule-note'>更新节奏：新闻每 6 小时刷新；课程独立于新闻，每天仅在 06:00 PT（北京时间 22:00）解锁 1 节。"
+        "没空学习时可通过 <code>course_progress.json</code> 的 <code>paused</code> 字段暂停顺延。</div>"
     )
     return (
         f"<div class='cs-course-body'>"
@@ -1140,3 +1140,66 @@ def get_course_catalog(current_day: int) -> list[dict[str, Any]]:
             })
         out.append({"stage": st["stage"], "name": st["name"], "range": f"Day {lo:02d}–{hi:02d}", "days": days})
     return out
+
+def advance_daily_progress(now: dt.datetime, progress_path: Path = PROGRESS_FILE) -> tuple[bool, dict[str, Any]]:
+    """Dedicated once-per-day course unlock with same-day + 20h cross-midnight lock."""
+    prog = _load_progress(progress_path)
+    day = int(prog.get("next_day", 1) or 1)
+    cycle = int(prog.get("cycle", 1) or 1)
+    if day < 1 or day > TOTAL_DAYS:
+        day = 1
+    if bool(prog.get("paused", False)) or not bool(prog.get("advance_on_next_run", True)):
+        return False, prog
+
+    today_str = now.strftime("%Y-%m-%d")
+    if str(prog.get("last_advance_date", "") or "") == today_str:
+        return False, prog
+
+    last_ts_raw = str(prog.get("last_advance_ts", "") or prog.get("last_run_at", "") or "").replace(" CST", "").strip()
+    if last_ts_raw:
+        try:
+            last_dt = dt.datetime.strptime(last_ts_raw, "%Y-%m-%d %H:%M:%S")
+            now_naive = now.replace(tzinfo=None)
+            elapsed_hours = (now_naive - last_dt).total_seconds() / 3600.0
+            if 0 <= elapsed_hours < 20.0:
+                return False, prog
+        except ValueError:
+            pass
+
+    lesson = _get_lesson(day)
+    completed = list(prog.get("completed_days", []))
+    tag = f"C{cycle}-D{day}"
+    if tag not in completed:
+        completed.append(tag)
+    nxt_d, nxt_c = (1, cycle + 1) if day >= TOTAL_DAYS else (day + 1, cycle)
+    new_prog = {
+        "next_day": nxt_d,
+        "cycle": nxt_c,
+        "last_day_sent": day,
+        "last_topic": lesson["topic"],
+        "last_run_at": now.strftime("%Y-%m-%d %H:%M:%S CST"),
+        "last_advance_date": today_str,
+        "last_advance_ts": now.strftime("%Y-%m-%d %H:%M:%S CST"),
+        "paused": False,
+        "advance_on_next_run": True,
+        "completed_days": completed[-180:],
+    }
+    _save_progress(new_prog, progress_path)
+    return True, new_prog
+
+
+if __name__ == "__main__":
+    import argparse as _argparse
+    from zoneinfo import ZoneInfo as _ZoneInfo
+
+    ap = _argparse.ArgumentParser(description="AI Systems daily course progress manager")
+    ap.add_argument("--advance-daily", action="store_true", help="Advance course by 1 day if not already unlocked today")
+    ns = ap.parse_args()
+    if ns.advance_daily:
+        now_cst = dt.datetime.now(_ZoneInfo("Asia/Shanghai"))
+        advanced, state = advance_daily_progress(now_cst)
+        if advanced:
+            print(f"[INFO] 每日课程已解锁下一节: Day {state['next_day']:02d}/{TOTAL_DAYS} (已完成至 Day {state['last_day_sent']:02d})")
+        else:
+            print(f"[INFO] 今日课程已锁或已暂停，保持 Day {int(state.get('next_day', 1)):02d}/{TOTAL_DAYS} 不变。")
+

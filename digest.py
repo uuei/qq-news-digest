@@ -125,18 +125,20 @@ SECTIONS_CONFIG: list[dict[str, Any]] = [
         "intl_feeds": [
             (
                 "Google News AI",
-                "https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Gemini+OR+Claude+OR+LLM+OR+DeepSeek)+when:1d&hl=en-US&gl=US&ceid=US:en",
+                "https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Gemini+OR+Claude+OR+LLM+OR+DeepSeek)+-deals+-coupon+-promo+-lifetime+-wordle+-pricing+-%22today+only%22+when:1d&hl=en-US&gl=US&ceid=US:en",
             ),
             (
                 "Google News AI Agent",
-                "https://news.google.com/rss/search?q=(AI+agent+OR+MCP+OR+coding+agent+OR+Cursor+OR+LangChain+OR+Windsurf)+when:1d&hl=en-US&gl=US&ceid=US:en",
+                "https://news.google.com/rss/search?q=(AI+agent+OR+MCP+OR+coding+agent+OR+Cursor+OR+LangChain+OR+Windsurf)+-deals+-coupon+-lifetime+-pricing+when:1d&hl=en-US&gl=US&ceid=US:en",
             ),
             (
                 "Google News 开源AI",
-                "https://news.google.com/rss/search?q=(Hugging+Face+OR+Llama+OR+Qwen+OR+Mistral+OR+AI+startup+funding+OR+reasoning+model)+when:1d&hl=en-US&gl=US&ceid=US:en",
+                "https://news.google.com/rss/search?q=(Hugging+Face+OR+Llama+OR+Qwen+OR+Mistral+OR+AI+startup+funding+OR+reasoning+model)+-deals+-coupon+-lifetime+-pricing+when:1d&hl=en-US&gl=US&ceid=US:en",
             ),
             ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
             ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+            ("VentureBeat AI", "https://venturebeat.com/category/ai/feed/"),
+            ("Ars Technica AI", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
             ("MIT Tech Review", "https://www.technologyreview.com/feed/"),
         ],
         "domestic_feeds": [],
@@ -379,7 +381,7 @@ def titles_are_similar(title_a: str, title_b: str) -> bool:
         union = en_a | en_b
         jac = len(inter) / len(union) if union else 0.0
         min_len = min(len(en_a), len(en_b))
-        if jac >= 0.40:
+        if len(inter) >= 2 and jac >= 0.40:
             return True
         if len(inter) >= 3 and len(inter) / max(1, min_len) >= 0.50:
             return True
@@ -390,7 +392,7 @@ def titles_are_similar(title_a: str, title_b: str) -> bool:
         union_z = zh_a | zh_b
         jac_z = len(inter_z) / len(union_z) if union_z else 0.0
         min_z = min(len(zh_a), len(zh_b))
-        if jac_z >= 0.36:
+        if len(inter_z) >= 2 and min_z >= 3 and jac_z >= 0.42:
             return True
         if len(inter_z) >= 4 and len(inter_z) / max(1, min_z) >= 0.42:
             return True
@@ -457,7 +459,13 @@ FALLBACK_MAX_AGE_HOURS = 24
 MIN_FRESH_ITEMS = 8
 
 _JUNK_SOURCE_RE = re.compile(
-    r"\b(kotaku|game\s*informer|gameinformer|ign|polygon|pc\s*gamer|pcgamer|eurogamer|gamespot|shattered\.io|destructoid|rock\s*paper\s*shotgun)\b",
+    r"\b("
+    r"kotaku|game\s*informer|gameinformer|ign|polygon|pc\s*gamer|pcgamer|eurogamer|gamespot|shattered\.io|destructoid|rock\s*paper\s*shotgun|"
+    r"fello\s*ai|felloai|startup\s*fortune|startupfortune|slickdeals|coupons?\.com|retailmenot|dealnews|"
+    r"gizchina|mashable\.com/deals|mashable\s+shopping|mashable\s+deals|"
+    r"pcmag\.com/deals|zdnet\.com/deals|tomsguide\.com/deals|techradar\.com/deals"
+    r")\b"
+    r"|/deals/|/shopping/|/coupons?/|/promo-codes?/|/best-picks/|/gift-guides?/",
     flags=re.I,
 )
 
@@ -480,12 +488,16 @@ _JUNK_CONTENT_RE = re.compile(
     r"dazn|live\s+boxing|mma\s+fight|nfl\s+stream|nba\s+stream|fifa\s+world|"
     r"electric\s+toothbrush(?:es)?|smart\s+toothbrush(?:es)?|bluetooth\s+toothbrush|"
     r"welcome\s+to\s+installer|installer\s+(?:no\.?|#)\s*\d+|"
-    r"vergecast|decoder\s+podcast|back\s+on\s+the\s+(?:podcast|show)|year[- ]in[- ]review|annual\s+ai\s+review"
+    r"vergecast|decoder\s+podcast|back\s+on\s+the\s+(?:podcast|show)|year[- ]in[- ]review|annual\s+ai\s+review|"
+    r"lifetime\s+(?:access|subscription|deal|plan|use)|for\s+just\s+\$|only\s+\$\d|today\s+only|limited[- ]time\s+offer|"
+    r"flash\s+sale|save\s+\$\d|bundle\s+deal|mashable\s+shopping|sponsored\s+content|affiliate|"
+    r"api\s+20\d{2}\s+pricing|20\d{2}\s+pricing\s*(?:guide|:)|pricing\s+guide|free\s+chat|off[- ]peak\s+\$0?\."
     r")\b"
     r"|(答案和提示|今日答案|填字游戏|今日谜题|促销代码|优惠码|折扣码|免费试用|"
     r"科技礼物|礼物指南|送给.*的.*礼物|好物推荐|薅羊毛|"
     r"塞尔达|堡垒之夜|吸血鬼幸存者|沙丘[：:]?|真人电影|电影片段|预告片|票房|电视剧|电竞|"
-    r"\b007\b.*续集|第一缕曙光|电动牙刷|安装程序第|最喜欢的安装程序|年终人工智能回顾|播客回顾)",
+    r"\b007\b.*续集|第一缕曙光|电动牙刷|安装程序第|最喜欢的安装程序|年终人工智能回顾|播客回顾|"
+    r"终身使用|终身访问|终身订阅|仅限今天|限时优惠|只需\s*\d+|免费聊天|年定价|定价指南|价格指南|折扣|优惠券|促销)",
     flags=re.I,
 )
 
@@ -543,6 +555,27 @@ def has_stale_date_in_title(title: str, now_dt: dt.datetime, max_days_old: int =
     return any(max_days_old < (today - d).days < 365 for d in cands)
 
 
+_URL_DATE_RE = re.compile(r"/(20\d{2})/(\d{1,2})/(\d{1,2})(?:/|$)")
+_URL_YEAR_OLD_RE = re.compile(r"/(202[0-5])(?:/|-)")
+
+
+def has_stale_url_date(url: str, now_dt: dt.datetime, max_days_old: int = 2) -> bool:
+    if not url:
+        return False
+    today = now_dt.date()
+    m = _URL_DATE_RE.search(url)
+    if m:
+        try:
+            d = dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if (today - d).days > max_days_old:
+                return True
+        except ValueError:
+            pass
+    if _URL_YEAR_OLD_RE.search(url):
+        return True
+    return False
+
+
 def filter_fresh_items(
     items: list[dict[str, Any]], now_ts: float, now_dt: dt.datetime, min_keep: int = MIN_FRESH_ITEMS
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -560,7 +593,7 @@ def filter_fresh_items(
         if ts > max_future:
             stats["dropped_future"] += 1
             continue
-        if has_stale_date_in_title(it.get("title", ""), now_dt, max_days_old=2):
+        if has_stale_date_in_title(it.get("title", ""), now_dt, max_days_old=2) or has_stale_url_date(it.get("url", ""), now_dt, max_days_old=2):
             stats["dropped_stale_title"] += 1
             continue
         if ts >= cut_24:
@@ -588,7 +621,10 @@ def parse_entry_timestamp(entry: Any) -> float:
         raw = entry.get(field) if hasattr(entry, "get") else None
         if raw:
             try:
-                return parsedate_to_datetime(raw).timestamp()
+                _dt = parsedate_to_datetime(raw)
+                if _dt.tzinfo is None:
+                    _dt = _dt.replace(tzinfo=dt.timezone.utc)
+                return _dt.timestamp()
             except Exception:
                 pass
     return 0.0
@@ -624,6 +660,8 @@ def _normalize_history_entry(val: Any) -> dict[str, Any] | None:
             "is_paywalled": bool(val.get("is_paywalled", False)),
             "has_full_text": bool(val.get("has_full_text", True)),
             "title": str(val.get("title") or ""),
+            "raw_title": str(val.get("raw_title") or ""),
+            "url": canonicalize_url(str(val.get("url") or "")),
             "legacy": bool(val.get("legacy", False)),
         }
     return None
@@ -678,7 +716,9 @@ def save_history(entries: dict[str, Any], path: Path = HISTORY_FILE) -> None:
                 "ts": norm["ts"],
                 "is_paywalled": bool(norm.get("is_paywalled", False)),
                 "has_full_text": bool(norm.get("has_full_text", False)),
-                "title": str(norm.get("title") or "")[:120],
+                "title": str(norm.get("title") or "")[:140],
+                "raw_title": str(norm.get("raw_title") or "")[:180],
+                "url": canonicalize_url(str(norm.get("url") or ""))[:260],
             }
     payload = {
         "version": 2,
@@ -690,34 +730,28 @@ def save_history(entries: dict[str, Any], path: Path = HISTORY_FILE) -> None:
 
 
 def should_skip_by_history(item: dict[str, Any], history_entries: dict[str, Any]) -> bool:
-    """跨天历史质量优先去重：若历史为付费墙/无正文且新条目免费可访问，则放行升级。"""
-    cand_is_pw = bool(item.get("paywalled") or item.get("body_paywalled"))
-    cand_title = (item.get("title") or "").strip()
+    """Strict 7-day cross-run dedup: skip on fp, canonical URL, raw_title, or title similarity."""
+    fp = item.get("fp", "")
+    if fp and fp in history_entries:
+        return True
 
-    raw_exact = history_entries.get(item.get("fp", ""))
-    if raw_exact is not None:
-        rec = _normalize_history_entry(raw_exact)
-        if rec is not None:
-            if rec.get("legacy"):
-                return True
-            hist_low_quality = rec["is_paywalled"] or (not rec["has_full_text"])
-            if hist_low_quality and not cand_is_pw:
-                return False
+    cand_url = canonicalize_url(item.get("url", "")).lower()
+    cand_titles = [t.strip() for t in (item.get("raw_title", ""), item.get("title", "")) if t and t.strip()]
+    if not cand_titles and not cand_url:
+        return False
+
+    for raw_rec in history_entries.values():
+        rec = _normalize_history_entry(raw_rec)
+        if rec is None:
+            continue
+        rec_url = (rec.get("url") or "").lower()
+        if cand_url and rec_url and cand_url == rec_url:
             return True
-
-    if cand_title:
-        for raw_rec in history_entries.values():
-            rec = _normalize_history_entry(raw_rec)
-            if rec is None or not rec.get("title"):
-                continue
-            if titles_are_similar(cand_title, rec["title"]):
-                hist_low_quality = rec["is_paywalled"] or (not rec["has_full_text"])
-                if hist_low_quality and not cand_is_pw:
-                    return False
-                return True
-
+        for ct in cand_titles:
+            for rt in (rec.get("raw_title", ""), rec.get("title", "")):
+                if rt and titles_are_similar(ct, rt):
+                    return True
     return False
-
 
 # -------------------- RSS 并发抓取 --------------------
 
@@ -768,6 +802,7 @@ def fetch_feed(source_name: str, url: str, region: str) -> list[dict[str, Any]]:
         items.append(
             {
                 "title": title,
+                "raw_title": title,
                 "url": link,
                 "summary": summary,
                 "source": src,
@@ -955,8 +990,7 @@ def collect_news(history_entries: dict[str, str]) -> list[dict[str, Any]]:
         _rec = _normalize_history_entry(_raw)
         if _rec is None:
             continue
-        if _rec.get("legacy") or (not _rec["is_paywalled"] and _rec["has_full_text"]):
-            seen_fps.add(_fp)
+        seen_fps.add(_fp)
     seen_urls: set[str] = set()
     sections_result: list[dict[str, Any]] = []
     cross_ai_tech_titles: list[str] = []
@@ -1349,6 +1383,28 @@ def translate_with_llm(sections: list[dict[str, Any]]) -> bool:
         return False
 
 
+_ZH_TERM_FIXES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"(人工智能|AI)\s*特工|代理特工", re.I), "AI 智能体"),
+    (re.compile(r"(编码|代码|编程|智能)\s*特工"), r"\1智能体"),
+    (re.compile(r"(人工智能|AI)\s*代理", re.I), "AI 智能体"),
+    (re.compile(r"(编码|代码|编程)\s*代理"), r"\1智能体"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*美元\s*/\s*100\s*万美元"), r"\1 美元 / 百万 Token"),
+    (re.compile(r"100\s*万\s*(?:个)?\s*令牌"), "百万 Token"),
+    (re.compile(r"双子座\s*(\d+(?:\.\d+)?)", re.I), r"Gemini \1"),
+    (re.compile(r"克劳德"), "Claude"),
+    (re.compile(r"开放人工智能"), "OpenAI"),
+]
+
+
+def fix_zh_terms(text: str) -> str:
+    if not text:
+        return text
+    out = text
+    for pat, repl in _ZH_TERM_FIXES:
+        out = pat.sub(repl, out)
+    return out
+
+
 def localize_to_chinese(sections: list[dict[str, Any]]) -> str:
     """确保所有标题和 TOP 1–10 正文均为中文。返回模式标识字符串。"""
     if translate_with_llm(sections):
@@ -1369,11 +1425,11 @@ def localize_to_chinese(sections: list[dict[str, Any]]) -> str:
 
     translated_titles = gtx_translate_batch([t for _, t in title_refs], session)
     for (item, _), zh in zip(title_refs, translated_titles):
-        item["title"] = zh
+        item["title"] = fix_zh_terms(zh)
 
     translated_summaries = gtx_translate_batch([s for _, s in summary_refs], session)
     for (item, _), zh in zip(summary_refs, translated_summaries):
-        item["summary"] = clean_and_trim_summary(zh, max_len=85)
+        item["summary"] = fix_zh_terms(clean_and_trim_summary(zh, max_len=85))
 
     # 兜底：若 TOP 1–10 正文为空，给简短可读中文提示
     for sec in sections:
@@ -1587,7 +1643,7 @@ def main() -> int:
     sections = collect_news(history_entries)
     skip_email_flag = args.skip_email or os.getenv("SKIP_EMAIL", "").strip().lower() in ("1", "true", "yes")
     defer_course_flag = args.defer_course or os.getenv("DEFER_COURSE", "").strip().lower() in ("1", "true", "yes")
-    course_sec, course_lesson = ai_systems_course.build_course_section(now, advance=(not skip_email_flag), defer=defer_course_flag)
+    course_sec, course_lesson = ai_systems_course.build_course_section(now, advance=False, defer=False)
     defer_tag = " [已顺延]" if defer_course_flag else ""
     print(f"[INFO] AI 系统课程: Day {course_lesson['day']:02d}/{ai_systems_course.TOTAL_DAYS} (Stage {course_lesson['stage']} · {course_lesson['stage_name']}) - {course_lesson['topic']}{defer_tag}")
     if sections and sections[0]["key"] == "ai_focus":
@@ -1686,7 +1742,9 @@ def main() -> int:
             "ts": stamp,
             "is_paywalled": bool(item.get("paywalled") or item.get("body_paywalled")),
             "has_full_text": bool(item.get("has_full_text", False)),
-            "title": str(item.get("title") or "")[:120],
+            "title": str(item.get("title") or "")[:140],
+            "raw_title": str(item.get("raw_title") or "")[:180],
+            "url": canonicalize_url(str(item.get("url") or ""))[:260],
         }
     save_history(history_entries)
     print(f"[INFO] 已更新 {HISTORY_FILE.name}，当前记录数: {len(history_entries)}")
