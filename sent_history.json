@@ -1,8 +1,398 @@
 {
   "version": 2,
   "retention_days": 7,
-  "updated_at": "2026-12-20T02:25:14+08:00",
+  "updated_at": "2026-12-20T13:04:23+08:00",
   "entries": {
+    "692183238b94b4c0a5ba201b": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Alpöge 称克劳德中断了黎曼证明清理工作"
+    },
+    "77cf20d6ce22dc64e8bbadf1": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "OpenAI 发布 GPT-6.3 Astra"
+    },
+    "92ea0cdb557bf9346b6df811": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "体现流体智能的基准测试"
+    },
+    "c9ba0d084a8c3ac41eedda6d": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "FEAL：代理实验室的第一次考试"
+    },
+    "27fba84d023ffe16c66ca7c3": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "环绕声：通过持续 3D 调节从稀疏视图生成摄像机可控的 360° 视频"
+    },
+    "d971afb1f52da0782210d3f5": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "BSM Atlas：超越标准模型的力和物质"
+    },
+    "1fd94e066ee57f2c8b124e8c": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "能力前沿的培训：通过策略引导的任务合成自我改进搜索代理"
+    },
+    "60f994e781808e053e5f58fd": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "打持久战：对抗性自我博弈以确保多回合安全"
+    },
+    "44c7f44b4176a45f01861437": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "人工智能如何在不到 30 分钟的时间内解开 200 年来的艺术之谜"
+    },
+    "7e4dbf6291209d7a9069937c": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "充分利用 Samsung Galaxy Watch 快速按钮的 4 个有用技巧"
+    },
+    "054e6d24429efb4fdb7efb39": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "如果 MacBook 光标一直自行移动该怎么办"
+    },
+    "01a510d8d84589450e64940e": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Naver 和 Kakao 追求不同的人工智能代理策略"
+    },
+    "eb1b6867f4372a8ee41c2b45": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？"
+    },
+    "5373d5ee217fb0248c52c005": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "Birch 和 Swinnerton-Dyer 对于 Q 上的椭圆曲线的秩猜想"
+    },
+    "162c4f8e3014cdde6b0319a1": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "在 Zoom 的自定义视频编解码器中查找零日 RCE"
+    },
+    "f2bef7bd18dc6caa130e4ac0": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”"
+    },
+    "64e9fef89bbf42b2b0f1ad92": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Gemini 4 Helium 加入 Arena 代理索引"
+    },
+    "d9c98579360fd0c300165e43": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "OpenAI 声称证明了 BSD Rank 猜想；人工智能今年已触及五个千年奖问题"
+    },
+    "ff7c6291a4c092e66fb0644e": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "元研究发现 AI 智能体创造了 388 项数学记录，但在经典问题上却停滞不前"
+    },
+    "925789c03a50546791ca3669": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Anthropic 将阻止 Next Opus 的预训练研究"
+    },
+    "1be79869412f3059a1ba8223": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Mistral 5 Nano 和 Flash：更小的 AI 模型，却有着惊人的远大抱负"
+    },
+    "247f3e0fe3b844134d4c8bd5": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "人工智能代理战争已经开始。数据控制权之争也是如此"
+    },
+    "95d712564c7691fbae6684ab": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "克劳德的 270 个假设震撼了科学界：“多年的研究变得多余”"
+    },
+    "73d0933885531fbee9729193": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "2027 年更好的人工智能股票：Nvidia 与 Anthropic"
+    },
+    "56cc40d75f3c1236f3cd5c7d": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "不支付 Claude API 费率"
+    },
+    "89ca7775cbd849aa9b6ab6a2": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "SSHush – 策略感知的 SSH 代理"
+    },
+    "4c94dc38b1b7551139863400": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Perplexity 推出适用于 Mac 的 AI 编码代理 [视频]"
+    },
+    "3a648cef3bf6a8c38d77dea4": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "纽兰教授表示 Walz 的 AI-Agent 专栏文章违反了采访道德"
+    },
+    "2658281b2842ea2ee018a483": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "您现在可以使用 Claude 制作自定义 iPhone 小部件"
+    },
+    "0ec0d1d30a7f2374cfbfd00f": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "人为因素阻碍了克劳德的研究技能，让研究人员感到沮丧"
+    },
+    "course-day-04": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "第 4/60 天 · Transformer 推理数学底座（GEMM/GEMV/QKV/RoPE/SwiGLU/MoE）"
+    },
+    "b5da7f48559cc58a80315250": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "google/GNM：参数化人体模型和感知堆栈的开放生态系统，从 GNM Head 开始。"
+    },
+    "d390ada539f900070b1fcaa5": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "ickn33/agentic-awesome-skills：超过 3,823 个可重复使用的 AI 代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。 AAS Core 添加了本地目录发现、代理拥"
+    },
+    "1b9f5bb779b4a6109e1f8db6": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "HiveForensics-AI/knolo-core：人工智能代理用于相互共享知识的开放框架。将知识打包到可移植、可验证的知识图像中，通过摘要固定它，通过 MCP 将其安装在本地，并证明使用了什么。本地优先、确定性、无需矢量数据库。"
+    },
+    "b5adfbd00b6e20d8b490db58": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "antirez/ds4：适用于 Metal、CUDA 和 ROCm 的 DeepSeek 4 Flash 和 PRO 本地推理引擎"
+    },
+    "70eb0d47c957e7360b189e3d": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "0x4m4/hexstrike-ai：HexStrike AI MCP Agents 是一款先进的 MCP 服务器，可让 AI 代理（Claude、GPT、Copilot 等）自主运行 150 多个网络安全工具，用于自动化渗透测试、漏洞发现"
+    },
+    "ccfca6b2683c5e16c82f51f9": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "seeoo-lab/openhaystack：立即构建您自己的“AirTags”🏷！通过 Apple 庞大的“查找我的”网络跟踪个人蓝牙设备的框架。"
+    },
+    "2241e2f6b02c67f7ee831bb1": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "immich-app/immich：高性能自托管照片和视频管理解决方案。"
+    },
+    "1a6974095214ee97ffaa44ce": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "HKUDS/Vibe-Trading：“Vibe-Trading：您的个人交易代理”"
+    },
+    "04fd9044d49c219e5977fcc1": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF（图文转文字）"
+    },
+    "ae6d5ceed085d93886bfa5bc": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Google 地图上的不同线条代表什么意思？"
+    },
+    "35b865a7844e38404d1855b3": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "当您的 Roku 播放器亮起红灯时，这意味着什么？"
+    },
+    "bbc3c38f68c4f8ac1cfc489e": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "这些 Chromebook 将于 2027 年停止获取更新"
+    },
+    "ca577ae0130113b3cb739bf1": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "使用锂离子电池绝对不应该做的 9 件事"
+    },
+    "5b1f5357cfb23037f5607bb6": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "电源板和电涌保护器有什么区别？"
+    },
+    "013a3bd444cf57d1e6da26ac": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "AMD 的 Venice SoC：畅游数据运河"
+    },
+    "0b7f6d6dab3f04443f90db5b": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Claudnt：拒绝所有请求的聊天机器人"
+    },
+    "c11d33ffb2707c2815781cb3": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "凯西·霍赫尔 (Kathy Hochul) 的否决对于纽约市监控定价禁令来说似乎是个好消息"
+    },
+    "aafeeca44a8525b7b2066e77": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Mateo Flórez，90 岁的发明家，用 X 射线和手术刀创作绘画"
+    },
+    "8b2a68599b606cf62f83ef60": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "您可以使用 Raspberry Pi 将旧 DVD 播放器变成媒体中心"
+    },
+    "6c1e2c0f3f8e7f7772ccd129": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "您几乎可以完全用乐高积木建造一台可用的 3D 打印机"
+    },
+    "ae551d1caf2eb00ad3e94b8c": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "告诉 HN：LinkedIn 正在利用欺诈手段来销售溢价"
+    },
+    "3e052b8b4621e345f74961d9": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "您应立即检查的 6 个 Windows 安全设置"
+    },
+    "de186f0299ebf29e9a983434": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "为什么你永远不应该购买没有双因素身份验证的可视门铃"
+    },
+    "9b4d4a6cfb962868ee1214fc": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "告诉 HN：Opus 5.5 拒绝处理任何“与生物学相关”的代码"
+    },
+    "0a1942c58257ba5ed3009e9f": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "精密时钟 XL"
+    },
+    "2ec6495fa8674902f1f7ea01": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Show HN：ESP-DECT，5 美元 ESP32-S3 上的 DECT 基站，无 DECT 芯片"
+    },
+    "b7c53de78f28c2995c7c9dd1": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "特斯拉的超级充电站网络有多大（任何电动汽车都可以使用它）吗？"
+    },
+    "58faf3da15306ccc1daacb33": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "为了加快打字速度，您应该在 Apple TV 4K 上使用的键盘设置"
+    },
+    "f176f10f0aa8a369f34fd5c8": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "PS5 上可以（也不能）存储在 USB 外部驱动器上的所有内容"
+    },
+    "126f667d9f19265ff2c7a0b3": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Signal Desktop 在您删除聊天后保留联系信息"
+    },
+    "cb95ff46b3749219490091f6": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "只需点击几下即可批量删除所有 iCloud 电子邮件"
+    },
+    "06ffe1587f3bd536dd8e050d": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "当你不小心睡着时，这些 Android 应用程序可以停止视频播放"
+    },
+    "bd57d29a470031dd12ace31b": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "为什么你的智能手表电池在寒冷的天气里消耗得这么快（以及如何预防）"
+    },
+    "34d27b27a34f69feef247e7c": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "您手机的照片如何通过元数据显示您的位置"
+    },
     "30d2aeb3a3ae6436a2503739": {
       "ts": "2026-12-20T02:24:25+08:00",
       "is_paywalled": false,
@@ -98,12 +488,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "Grok Build 为 AI 编码代理提供了自己的虚拟 Mac"
-    },
-    "692183238b94b4c0a5ba201b": {
-      "ts": "2026-12-20T02:24:25+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Alpöge 称克劳德中断了黎曼证明清理工作"
     },
     "718dba87cb3b48bb691a85f1": {
       "ts": "2026-12-20T02:24:25+08:00",
@@ -332,12 +716,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "“意外黑客”接管了 Govee 设备——本可以控制其中 3700 万台设备"
-    },
-    "77cf20d6ce22dc64e8bbadf1": {
-      "ts": "2026-12-19T18:00:48+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "OpenAI 发布 GPT-6.3 Astra"
     },
     "a46d7d863c1feeb6e575eadd": {
       "ts": "2026-12-19T18:00:48+08:00",
@@ -633,18 +1011,6 @@
       "has_full_text": true,
       "title": "harness-hub/harness-leaderboard（docker）"
     },
-    "92ea0cdb557bf9346b6df811": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "体现流体智能的基准测试"
-    },
-    "c9ba0d084a8c3ac41eedda6d": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "FEAL：代理实验室的第一次考试"
-    },
     "666be50c89ee02f720ca45ab": {
       "ts": "2026-12-19T11:58:17+08:00",
       "is_paywalled": false,
@@ -681,24 +1047,6 @@
       "has_full_text": true,
       "title": "拥抱应用程序/bfs-best-face-swap（渐变）"
     },
-    "27fba84d023ffe16c66ca7c3": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "环绕声：通过持续 3D 调节从稀疏视图生成摄像机可控的 360° 视频"
-    },
-    "d971afb1f52da0782210d3f5": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "BSM Atlas：超越标准模型的力和物质"
-    },
-    "1fd94e066ee57f2c8b124e8c": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "能力前沿的培训：通过策略引导的任务合成自我改进搜索代理"
-    },
     "44fc3f355ff77c3ae38ff5c4": {
       "ts": "2026-12-19T11:58:17+08:00",
       "is_paywalled": false,
@@ -716,12 +1064,6 @@
       "is_paywalled": false,
       "has_full_text": false,
       "title": "十大故事——代理、应用程序和让人工智能发挥作用"
-    },
-    "60f994e781808e053e5f58fd": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "打持久战：对抗性自我博弈以确保多回合安全"
     },
     "69ecea6ed3951638996fa814": {
       "ts": "2026-12-19T11:58:17+08:00",
