@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Swarmholler：离线搜索安娜的档案以及其他书籍和纸质目录 - 每日热榜简报</title><style>* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-a3c5faa05690" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">Hacker News</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">Swarmholler：离线搜索安娜的档案以及其他书籍和纸质目录</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌1‌:‌0‌7 北京时间 · Hacker News</div>
+    <div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Swarmholler 是一个本地书籍和论文搜索引擎。它从 Anna’s Archive 数据库转储和其他目录构建 SQLite 索引。您可以通过浏览器或终端离线搜索它们。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">当您选择一个文件时，Swarmholler 可以查找包含该文件的 torrent，获取它需要的片段，并根据目录哈希检查结果。对于带有 DOI 的论文，它还可以通过 OpenAlex 查找开放获取的 PDF。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在 macOS 或 Linux 上，您需要带有 SQLite FTS5 和curl 的 Python 3.11+。您可以在构建任何索引之前获取开放获取论文。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这会询问 OpenAlex 在哪里可以找到corner.py 论文，并将 PDF 保存在 downloads/ 中。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">要尝试离线搜索，请构建入门目录。我们的第一个构建将 1186 万条记录放入 1.71 GiB SQLite 文件中。构建期间允许大约 11 GiB 空闲，包括通过 HTTPS 下载的 4.5 GB 元数据。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">此时您可以拔掉网络并继续搜索。入门目录将截至 2022 年 8 月的 Z-Library 快照与古腾堡计划结合在一起。 DuckDB 在导入期间读取 Parquet 文件。 SQLite FTS5 处理搜索。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">以这篇关于吞下硬币的 BMJ 论文为例。 SciMag 索引将其 DOI 映射到记录 44,768,452 和 MD5。 PDF 为 200,751 字节。它位于 libgen.scimag44768000-44768999.zip 中，这是一个包含 100,000 个纸质 ID 的 torrent 中的 639,239,745 字节 ZIP。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Swarmholler 根据存档的 infohash 检查 torrent 清单，请求一个 ZIP，然后根据预期的 MD5 检查里面的 PDF。它保留匹配的 PDF 并丢弃 ZIP。对于软盘上的纸张来说，这已经是很大的带宽了。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">其他馆藏每本书都有一个文件。有些使用哈希作为文件名。其他人则使用数字 ID。两个 LibGen 小说集共享 945 个 torrent 文件名。这些名称中的每一个都指两个不同的种子。这就是解析器关心记录来自哪个集合的原因。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">目录热门可以比每颗种子都更长寿。哈希值告诉您是否获得了预期的字节。它不能让某人上网。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在浏览器中打开本地索引覆盖率或运行 python3 inventory.py 以查看计算机上的实际内容。集合重叠。将它们的行数加起来会给你一个令人印象深刻的错误答案。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Swarmholler 是一个独立项目，与安娜档案馆无关。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/emberian/swarmholler" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

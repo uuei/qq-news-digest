@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>不，谢谢 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-35de73c08b9f" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">Hacker News</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">不，谢谢</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 2‌1‌:‌0‌5 北京时间 · Hacker News</div>
+    <div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">加载时出错。请重新加载此页面。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">提交 7caae6aff48f 。此评论已就地更新。克劳德批准如何运作。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Lmao，就我个人而言，只要它不取代 Rust，我就很满意。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">我认为该项目有一些非常好的想法，Rust 应该尽早采用。但是，是的，我不认为拥有另一种编程语言是一个好主意。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">就我个人而言，我一直在关注编译器的安全性。我很高兴看到 Rust 引入针对错误编译和未定义行为的更强有力的保护。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">我现在正在学习 Rust，如果在我的学习旅程中途被替换，那会很有趣，lmao。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">可能是关于一些ngl的事情。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">隐藏此评论时出现问题。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">将显示原因以向其他人描述此评论。了解更多 。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这绝对是有史以来的 PR 之一</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">d3d3LnlvdXR1YmUuY29tL3Nob3J0cy9NRi1NVGpLbldfTS11bmRlZmluZWQgS2lya2luYXRvciBJcyBXYXRjaGluZy4.webm anthropic 的一些 mf 会看我的狗屎，我就知道</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">LGTM。 Shift 删除存储库</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/anthropics/rattle/pull/27" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

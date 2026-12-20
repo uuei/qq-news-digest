@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>替补：通过基于参考的早期审核和升级修复，实现文本到图像生成的免培训 IP 保护 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#FEFCE8;color:#713F12;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">Hugging Face</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">HF Daily Papers</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">替补：通过基于参考的早期审核和升级修复，实现文本到图像生成的免培训 IP 保护</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​4​6 北京时间 · 晚间版</div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">我们提出了 Understudy，这是一种免训练的方法，可以防止文本到图像模型生成受保护的 IP（例如受版权保护的字符），同时保留用户请求的其余部分和与 IP 无关的输出。我们识别饱和提示，它们为几乎每个种子生成 IP，无论它们命名（命名）还是仅描述其属性（基于属性）。在这些提示下，引导一代人远离知识产权并不足以避免它，保护必须提供替代条件，指定应出现什么来代替知识产权。提示重写和基于锚点的概念擦除提供了这样的条件，但重写通常会将 IP 留在基于属性的提示上，而擦除会降低与 IP 无关的输出。相反，Understudy 仅根据需要修改每个提示以避免 IP。它在早期生成步骤中根据 IP 的一些参考图像审核每个候选图像。它仅重新生成被拒绝的候选者，首先使用重写的提示，然后使用指定替代外观的图像锚点。 FLUX.1-dev 的实验表明，Understudy 在饱和提示下实现的 IP 检测率比最佳基线低 2.5 至 5.5 倍，同时保留了大部分请求和与 IP 无关的输出。它还保护 LLM 或 VLM 无法命名的字符，在这些字符上，每个基线更频繁地离开 IP。代码和演示位于：https://ahykw.github.io/understudy/</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://huggingface.co/papers/2612.27258" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://huggingface.co/papers/2612.27258" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://huggingface.co/papers/2612.27258</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

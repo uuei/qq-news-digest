@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>人工智能时代档案还能保持开放吗？ - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-da6fbd19bba2" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">Hacker News</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">人工智能时代档案还能保持开放吗？</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 2‌0‌:‌1‌9 北京时间 · Hacker News</div>
+    <div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">新学校档案馆馆长温迪·谢尔 (Wendy Scheir) 表示：“人们对档案馆的刻板印象是隐藏起来、布满灰尘，但我们一直反对这一点。” “描述材料、组织它们——我们所做的一切都是为了提供访问权限。”档案保管员（主要来源的管理者）的核心目标是让研究人员可以轻松获取档案项目。互联网的到来有效地改变了档案查询，让任何具有开放 Wi-Fi 连接的笔记本电脑都可以访问数字馆藏。突然间，一封 1910 年的手写信件可以下载并以数字方式突出显示以供将来参考。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">但近几个月来，进入新学校的在线档案一直受到来自学校外部的威胁的阻碍：人工智能收获代理，它们挖掘档案的遗产数据来训练大型科技公司的大型语言模型（LLM）。大量机器人对服务器造成的压力导致网站持续中断，并且对于那些试图浏览馆藏进行研究的人来说加载延迟。该网站现在发布了一条通知，警告用户当前存在的技术问题。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">数字档案门户的访问变得如此有限，以至于最近几周，大量研究人员要求现场预约查看材料。帕森斯设计学院二年级本科生阿里·戴利 (Aly Daley) 在尝试查看约瑟夫·厄本 (Joseph Urban) 在 20 世纪 50 年代为西 12 街 66 号设计的建筑平面图后，通过电子邮件发送了档案。 2016年，该部门对许多图纸进行了数字化。当戴利发现收藏页面反复崩溃时，她预约了参观研究室的机会。 “你可能会认为数字档案馆是一个非常方便查看记录的地方，”她评论道。 “你不应该进入档案馆。”</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">共享此类遗产数据的网站是构建人工智能训练集的机器人的金矿。激进的获取行为造成了广泛的系统中断，并成为档案界的流行病。因此，负责管理大量材料存储库的信息专业人员（这些材料已与丰富的元数据关联）一直想知道他们在向公众提供这些资源方面的角色正在发生怎样的变化。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">数据抓取并不是新技术。正如我们所知，它是构建互联网不可或缺的一部分。这种类型的自动数据提取的运作方式就好像公开信息可以用于任何目的，这与美国的隐私法相矛盾。然而，数据爬行大多被忽视，因为它仍然有助于构建动态、功能性的互联网。在许多情况下，网络内容的发布者都会受益。例如，搜索引擎使用抓取工具来索引网站，使网站更容易找到。甚至档案管理员也使用爬行程序来制作网站的档案快照，可以在 Wayback Machine 等模拟器中查看。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">人工智能为爬行提供了照明，迄今为止，爬行一直静静地存在于我们网络浏览的表面之下。训练新模型需要前所未有的数据量，迫使人工智能机器人强力消耗数据源，而无视可信程序行为的既定标准。像 robots.txt 这样的文档（嵌入网站基础设施中的文件，定义页面可以或不可以被抓取）在过去一直受到尊重。现在，这些都被人工智能机器人驳回了，还有防火墙、登录以及网站所有者过滤不需要的使用的其他尝试。一旦机器人绕过这些防御系统，网站就会在巨大的流量下崩溃。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">档案管理员一直在为解决当前维护网络访问的危机而建立的新论坛中汇集知识。数字保存系统开发商 Fedora 成立了一个人工智能讨论工作组，让工作人员分享内部补救措施，以应对日常的爬虫暴徒导致其服务离线的情况。 9 月份演示期间的讨论转向了采用 Cloudflare 和 Microsoft Azure 生产的流行网络安全工具的费用。一家机构每月支付大约 1,000 美元，以便其在线藏品能够保持稳定，对于依赖开源工具提供访问（例如社区或艺术家档案）的资金不太安全的存储库来说，这是不可持续的成本。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://publicseminar.org/2026/12/archives-in-the-age-of-ai" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

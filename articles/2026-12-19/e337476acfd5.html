@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>Redis 确认 GitHub 漏洞：被劫持的账户击中了签名密钥 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=ai_focus" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #6366F1;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EEF2FF;color:#312E81;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">AI 焦点</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">Redis 确认 GitHub 漏洞：被劫持的账户击中了签名密钥</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 0‌5‌:‌2‌7 北京时间 · 早间版</div>
+    
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Redis 于 2026 年 12 月 16 日确认，攻击者可以将秘密转储 CI 工作流程推送到其构建管道中，因为窃取了 GitHub 凭证（而不是存储库中泄露的 API 密钥）。两名 Redis 工程师的 GitHub 帐户被用来植入工作流程，一个受损的构建环境持有对 Redis APT 存储库进行签名的私钥，该密钥 apt-get 检查每个从packages.redis.io 安装 Redis 的 Debian 和 Ubuntu 机器。任何从该存储库运行 Redis 的人，或者使用拥有写入访问权限的人类帐户维护 CI 管道的人，都应该阅读下面的时间表。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">攻击者访问了 Redis 用于管理软件测试结果的第三方服务，然后使用受损的访问密钥读取存储在那里的凭据。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">根据 SOCRadar 的时间表，攻击者利用两名 Redis 工程师的 GitHub 帐户窃取的令牌，在至少 9 个公共存储库中推送了 27 项提交：一个无害的探测工作流程仅运行 echo hi ，然后是 26 个秘密转储有效负载。每次推送后分支都会被删除。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Redis 在审查工作流程已达到的情况时，在其事件清单中的 208 个存储库中禁用了 GitHub Actions。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Redis 的 CISO 发表了一份声明，确认了这次攻击、暴露的凭据以及客户备份被盗的情况。同一天 18:00 UTC，Redis 替换了其开源签名密钥，并发布了在 AWS Key Management Service 中生成的单独的新 APT 和 RPM 密钥，因此私有材料不再驻留在 CI 运行程序中。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">固定旧密钥的 Docker 基础镜像和 CI 管道开始因 NO_PUBKEY 错误而导致 apt-get 更新失败，这是轮换后数小时内来自不相关项目的公共 GitHub 问题中可见的副作用。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">恶意作业使用 GitHub Actions 的 toJSON(secrets) 表达式，该表达式将作业可用的每个机密序列化为单个字符串。 Aikido 是发现该活动并于 12 月 16 日向 Redis 报告的公司，该公司表示，工作流程的第一个版本将转储的秘密直接打印到作业日志中。这是一种转储一切的方法，而不是有针对性地拉取一个命名的秘密，这就是暴露列表增长的原因：AWS 和 EC2 凭证、GitHub 应用程序私钥、AI API 令牌、crates.io 发布令牌以及持有 APT 签名密钥的环境都在研究人员逐个回购时在不同的时间点出现在范围内。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Redis尚未确认签名密钥本身是否被复制出来。无论如何它都会旋转，当您无法证明密钥未被读取时，这是正确的调用。 Redis 还表示，它没有发现被篡改的版本：没有修改包、没有改变客户端库、没有中毒的容器镜像。这是个好消息，但它依赖于日志审查，而不是加密保证，因为使用受损密钥签名的不良工件对于每个下游检查来说都是合法的。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">存储库中泄露的 API 密钥有一个修复方法：旋转密钥，完成。两名拥有对 CI 的合法推送访问权限的工程师是一种不同形式的问题，因为攻击者继承了人类被信任的所有行为。他们可以针对特定的存储库，为低流量窗口安排推送时间，然后删除分支，并在几分钟内看起来就像来自普通帐户的正常提交。秘密扫描仪中没有任何东西可以捕捉到这一点，因为差异中没有秘密可以捕捉到。这里失败的是假设构建环境可以保存签名密钥并且可以同时由普通工程师凭证访问。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">Redis 并不是孤立的。 12 月 5 日，两个 HashiCorp GitHub 机器人帐户被劫持，并被用来将窃取秘密的​​工作流程推送到十几个 HashiCorp 存储库中，包括 Vault、Consul 和 Packer，这导致 HashiCorp 几天后暂停了 HCP Terraform。 12 月 15 日，对开源 bex-co/bex 存储库的一次单独攻击将生产凭证和 Kubernetes 机密直接写入公共 GitHub Actions 日志中，根本不需要出站网络调用。 Phoenix Security 在其对 Redis 事件的报道中明确表示：它称 Redis 泄露是同月内主要供应商的第三次 CI 泄露。三个不相关的项目，三个不同的入口点，相同的最终状态：一个 CI 作业，具有对攻击者想要的秘密的写入权限。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://knoxcall.com/blog/article/redis-github-breach-package-signing-key</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

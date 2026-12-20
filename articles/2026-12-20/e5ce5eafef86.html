@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>谷歌发布了一款开源工具，可减少编码代理令牌的使用 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-e5ce5eafef86" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">Hacker News</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">谷歌发布了一款开源工具，可减少编码代理令牌的使用</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 0‌2‌:‌2‌4 北京时间 · Hacker News</div>
+    <div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">工作场所人工智能的大门</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">随着人工智能编码代理在软件开发中变得越来越重要，跨大型代码库扩展它们的企业团队面临着不断上升的代币成本。人工智能代理并不总是花费代币来做有价值的工作。很多时候，代理花费代币进行低效的多轮文件扫描，只是为了找到正确的代码。为了解决这个问题，我们推出了 Spanner 代码图 (SpannerCG)，这是一种开源代码图索引器和 MCP 工具。基于大型多文件存储库的基准，SpannerCG 允许 AI 编码代理使用最多 50% 的令牌，并减少最多 65% 的工具调用。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">SpannerCG 在 Spanner 上构建存储库的代码图，通过确定性搜索和图遍历为代理提供精确的代码导航和影响分析。它通过模型上下文协议 (MCP) 本地连接到 Claude Code、Google Antigravity 和 OpenAI Codex 等工具，将源文件完全保留在您的环境中，同时将图形元数据存储在您的私有 Spanner 实例中。仅设置一次代码图可以为团队中的每个开发人员节省代币，从而对代币使用效率产生显着的复合效应。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">整个行业的工程领导者正在为其团队配备 Claude Code、Google Antigravity 和 OpenAI Codex 等 AI 编码代理，以加速软件交付。虽然结果在小型原型存储库中看起来很神奇，但当针对跨微服务具有数十万行的生产企业代码库时，组织经常会达到配额限制。为了进行一次安全的更改，代理必须首先了解代码是如何连接在一起的。使用 grep、find 和全文件读取等传统文件搜索工具，代理通常会花费 40% 到 60% 的对话次数和令牌预算来搜索代码。这造成了关键的运营和财务瓶颈：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">令牌过早耗尽和工作流程停滞：代理为了找到正确的代码而消耗了数万个令牌，导致开发人员在任务中达到使用上限、速率限制或上下文上限，通常是在编写任何工作代码之前。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">复合多轮令牌成本：LLM 编码会话是有状态的。当代理在早期探索期间加载 50,000 个原始文件令牌时，这些令牌不仅仅会花费您一次，它们还会在任务其余部分的每个后续对话回合中重新发送并重新计费（缓存令牌成本）。对于拥有数百名开发人员和数千名代理的组织来说，探索性文件扫描可能会变成大量失控的代币账单。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">上下文稀释和盲目编辑：用不相关的文件淹没上下文窗口会降低模型推理的准确性，同时仍然使代理在修改代码之前无法看到真正的下游“爆炸半径”或跨微服务受影响的测试套件。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">SpannerCG 索引存储库语法结构、符号定义、调用路径和跨存储库依赖关系，并在 Spanner 中构建可查询的图。这为人工智能编码代理提供了代码库的交互式地图。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在跟踪执行流时，编码代理针对 SpannerCG 执行有针对性的查询，以检索精确的代码片、调用者链和影响路径，消除冗余文件读取并减少令牌消耗、工具调用和非确定性响应。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">采用 SpannerCG 具有六大核心优势：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">更低的令牌消耗：通过用有针对性的、图形驱动的上下文检索替换多轮文件扫描，SpannerCG 减少了多轮会话中的输入令牌量。在内部 A/B 测试中，将标准代理文件搜索与跨开源存储库的 SpannerCG 进行比较，SpannerCG 允许 AI 编码代理使用最多 50% 的令牌，并减少最多 65% 的工具调用。 （节省的费用因代码库结构、语言、模型推理工作和代理控制输出限制而异。）</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

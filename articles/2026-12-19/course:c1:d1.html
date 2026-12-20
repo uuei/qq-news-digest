@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>Day 01/84 · SM、Warp 与 SIMT 执行模型 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=ai_systems_course" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #0D9488;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#F0FDFA;color:#115E59;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">AI 系统课程</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">AI 系统课程 · W1D1</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">Day 01/84 · SM、Warp 与 SIMT 执行模型</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌0‌:‌4‌8 北京时间 · 早间版</div>
+    <div style="margin:12px 0 16px 0;padding:10px 14px;background:#F9FAFB;border:1px solid #E5E7EB;border-left:3px solid #0D9488;border-radius:8px;"><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">进度</span><span style="color:#111827;font-weight:600;word-break:break-word;">Day 1 / 84（第 1 轮）</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">阶段</span><span style="color:#111827;font-weight:600;word-break:break-word;">Stage 1 · GPU 架构与数值精度</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">周次</span><span style="color:#111827;font-weight:600;word-break:break-word;">第 1 周</span></div><div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #E5E7EB;font-size:13px;line-height:1.5;"><span style="color:#6B7280;min-width:68px;flex-shrink:0;">公式/示例</span><span style="color:#111827;font-weight:600;word-break:break-word;">threads_per_warp = 32; warps_per_sm = active // 32</span></div></div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【学习定位】第 1 周 · 阶段 1/6（GPU 架构与数值精度）· Day 1/84（第 1 轮）</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【直觉理解】GPU 靠成千上万个轻量线程掩盖访存延迟。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【核心机制与公式】SM 按 Warp(32线程)调度，分支发散会串行执行。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【工程示例 / 心算式】threads_per_warp = 32; warps_per_sm = active // 32</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【自检问题 1】结合你的日常推理或训练场景，「SM、Warp 与 SIMT 执行模型」主要解决哪一类瓶颈（算力/显存/带宽/延迟/稳定性）？</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【自检问题 2】如果把今天的核心机制去掉或退回朴素方案，系统规模放大 10x 时最先崩溃的指标是什么？</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">【下期预告】下一封 6 小时简报将自动推进到下一个知识点，无需手动记录进度。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://uuei.github.io/qq-news-digest/#cat=ai_systems_course" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://uuei.github.io/qq-news-digest/#cat=ai_systems_course" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://uuei.github.io/qq-news-digest/#cat=ai_systems_course</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

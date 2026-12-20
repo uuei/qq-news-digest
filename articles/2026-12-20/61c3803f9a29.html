@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ZigZagBoi1/V14.00-v14.23-Research：开源 PS5 14.00 Kernal R/W V14.00-14.23 越狱研究。内核读/写已完成。克隆它并构建您自己的。 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../github.html#item-61c3803f9a29" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回GitHub 开源</a>
+    <span style="font-size:11.5px;color:#6B7280;">GitHub Trending</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#F0FDFA;color:#0F766E;font-size:11.5px;font-weight:700;">GitHub 开源</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">ZigZagBoi1/V14.00-v14.23-Research：开源 PS5 14.00 Kernal R/W V14.00-14.23 越狱研究。内核读/写已完成。克隆它并构建您自己的。</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 2‌2‌:‌4‌5 北京时间 · GitHub Trending</div>
+    <div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;"><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">主要语言</span><span style="color:#111827;font-weight:600;word-break:break-word;">Assembly</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Stars</span><span style="color:#111827;font-weight:600;word-break:break-word;">861（今日 +42）</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Forks</span><span style="color:#111827;font-weight:600;word-break:break-word;">174</span></div></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">开源PS5 14.00 Kernal R/W V14.00-14.23越狱研究。内核读/写已完成。克隆它并构建您自己的。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">PS5 固件 14.00 至 14.23 越狱研究</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">针对固件 14.00 至 14.23 上的系留 PlayStation 5 越狱的开放式证据分级研究。**</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">WebKit 用户空间利用、内核攻击面分析以及可重复的探测和证据工作流程。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">支持-brightgreen）</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">[!TIP] 新来的？从“POCs/”中的概念验证写入和零售 14.00 内核 R/W 结果开始。** 较旧的 POC 描述早期阶段并保留其原始证据等级。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">图例：**[经过验证]**在真实控制台上演示，**[分析]**设计或反编译但尚未在硬件上运行，**[报告]**在注释或外部中断言，**[已关闭]**经过测试并排除。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">经过零售硬件验证</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">[已验证] 零售版 14.00 上的内核读/写和 ELF 证明。** 集成的“probe730”运行达到“P730F hit=1024”，具有匹配标志读回的 GPU 物理写入（“P730G2 match=1”、“P730K verifyOk=1”）以及编译的 ELF 执行（“P730JX CODEEXEC=1”、“VERDICT 79”）。 **14.00 内核 R/W 演示里程碑已 100% 完成**。请参阅当地证据报告和综合来源。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">[经过验证] Fat PS5 (CFI-1000) 支持。** 启动模型控制台进行了两个校准修复：“winner_anchor=43”（WebKit 堆布局与 slim 不同）和“fdAlign”补偿“firstDup=17”。重新启动后大约发生 3 起火灾。请参阅下面的 Fat PS5 支持。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">[已验证] 零售版 14.00 上的 WebKit 代码执行。** 该链在一个 15 分钟的窗口内单独触发了六次，并具有真正的“getpid”判决（PID 91、92、175、79、80、157）。请参阅“findings/state/STATUS.md”。 [已验证] 14.00 上伪造了 vtable RIP 控制。** 一个由六部分组成的工厂将 oracle 传送到客户端，再传送到 self 到 vtable，并通过攻击者植入的“CSSFontFaceSet”客户端 vtable 槽干净地返回。 16 个干净的受控回报已存入银行，生存率从约 8% 的步行跃升至约</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">漏洞利用链，作为可运行代码提供</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">完整的 WebKit 到用户态链位于“exploit/”和“document/en/ps5/”中：“arw.js”中的 FontFace UAF 和用户态任意读/写、“call.js”中的本机调用分派、“rop.js”中的 ROP 构建器、“arena.js”中的暂存分配器、“boot.js”中的侦察和探测以及“boot.js”中的内核利用 + ELF 加载器`payload.probe730.js`。每个固件的 WebKit 小工具偏移量，已针对 13.60、14.00 和 14.10 进行了校准**，并具有匹配的堆几何校准文件。神灵</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">内核错误库</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">[分析] IPMI H5 双释放（引导目标）：** 通过系统调用 622 进行的断开与连接竞争会释放“ConnectRequest”，而连接线程仍保留指向它的原始指针。完整的结构布局、区域和回收计划位于“findings/kernel/ipmi_h5_exploitation_plan.md”中。 [分析] AIO P9-2 竞赛：** `aio_submit_cmd` (669) 在其错误路径上拆除重新查找的 AIO 组，而无需进行空或状态检查。 [分析] sysctl OID kind-flip 内核 R/W 传递：** Flip</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/ZigZagBoi1/V14.00-v14.23-Research" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#0F766E;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

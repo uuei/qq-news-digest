@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>1jehuang/jcode：用 Rust 编写的高性能编码智能体工具，专为重型多代理开发工作流程而构建 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../github.html#item-b48d4b8a2c70" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回GitHub 开源</a>
+    <span style="font-size:11.5px;color:#6B7280;">GitHub Trending</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#F0FDFA;color:#0F766E;font-size:11.5px;font-weight:700;">GitHub 开源</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">1jehuang/jcode：用 Rust 编写的高性能编码智能体工具，专为重型多代理开发工作流程而构建</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌1‌日‌ 周一 0‌5‌:‌3‌7 北京时间 · GitHub Trending</div>
+    <div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;"><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">主要语言</span><span style="color:#111827;font-weight:600;word-break:break-word;">Rust</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Stars</span><span style="color:#111827;font-weight:600;word-break:break-word;">23.0k（今日 +180）</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Forks</span><span style="color:#111827;font-weight:600;word-break:break-word;">2.7k</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">许可证</span><span style="color:#111827;font-weight:600;word-break:break-word;">MIT</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">最近更新</span><span style="color:#111827;font-weight:600;word-break:break-word;">2026-12-20</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Topics</span><span style="color:#111827;font-weight:600;word-break:break-word;">ai · ai-agent · ai-coding-agent · claude · cli · coding-agent</span></div></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">用 Rust 编写的高性能编码代理工具，专为重型多代理开发工作流程而构建</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">高性能编码剂。与一个共享后台进程并行运行代理。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">jcode性能演示（1倍速）</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Windows：** 打开 PowerShell（不是 Git Bash）并运行：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">安装程序会自动选择 x64 或 ARM64。您可以使用现有的终端。如果未找到“jcode”，请参阅 Windows 设置和故障排除。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">想要切换到预发行版 (Linux x86_64) 和实时更新运行会话？跑步：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">已经在最近构建了吗？您还可以运行“jcode update --prerelease”（或 jcode 内的“/update prerelease”），并随时使用“jcode update --stable”（或“/update stable”）切换回来。请参阅更新频道和 Linux 自行开发预发行版。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">视频输入：** 将剪辑放入终端或运行 `jcode run --video Clip.mp4 &#x27;屏幕上发生了什么变化？&#x27;`。具有 OpenAI API 密钥的 GPT-6.3 Astra 可以请求帧和音频。 ChatGPT/Codex 登录会获取带时间戳的帧**无音频**。有关设置、其他模型和限制，请参阅视频附件。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">每个额外会话的 RAM</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在 2026 年 12 月 20 日的五轮脚本测试中，十个无头会话总共使用了 **62.02 MiB**。每个额外会话的中值成本从 1.41 MiB 下降到 **0.67 MiB**。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">|工作量|总计，1 节 |总共 10 节课 |额外，之前 |额外，之后| |无头，五转 | 56.09 MiB | 56.09 MiB 62.02 MiB | 62.02 MiB 1.41 MiB | 1.41 MiB **0.67 MiB** | |本地终端，五转 | 94.25 MiB | 94.25 MiB 159.09 MiB | 159.09 MiB 8.89 MiB | 8.89 MiB **7.21 MiB** | |生鲜本地终端| 86.12 MiB | 86.12 MiB 145.01 MiB | 145.01 MiB 7.49 MiB | 7.49 MiB **6.55 MiB** | |新鲜无服务器终端 | 84.00 MiB | 148.90 MiB | 148.90 MiB 8.01 MiB | 8.01 MiB **7.19 MiB** |</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这两个总数都是针对优化构建的，并包括其共享守护进程。每个值都是 Linux 上五次运行的中值。 “额外”是每次运行 **(10 的 PSS − 1 的 PSS) ÷ 9**，其中 PSS 是成比例的设置大小。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">五轮会议使用脚本化模型回复和真实工具。新的终端接受输入但不运行。无服务器仅计算客户端内存。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">方法和再现步骤·原始测量值（KiB）·图表</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">2026 年 10 月 21 日快照：与其他工具的比较</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">早期的无头比较使用的是实时模型。 12 月的脚本化测试仅比较了两个 jcode 版本。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">| Tool | First session | Each additional session | Comparison (additional) | | **jcode** | **71.3 MB** | **~3.3 MB** | baseline | | **OpenCode** | 637.1 MB | ~5.9 MB | **1.8× more RAM** | | **pi** | 84.0 MB | ~79.6 MB | **24.1× more RAM** | | **Claude Code** | 272.9 MB | ~169.3 MB | **51.3× more RAM** | | **Codex CLI** | 398.6 MB | ~194.1 MB | **58.8× more RAM** |</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#0F766E;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

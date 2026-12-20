@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>使用锂离子电池绝对不应该做的 9 件事 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../tech.html#item-ca577ae01301" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回科技资讯</a>
+    <span style="font-size:11.5px;color:#6B7280;">Engadget</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EFF6FF;color:#2563EB;font-size:11.5px;font-weight:700;">科技资讯</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">使用锂离子电池绝对不应该做的 9 件事</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 1‌3‌:‌0‌2 北京时间 · Engadget</div>
+    <div style="margin:12px 0;"><img src="https://www.engadget.com/img/gallery/10-things-you-should-never-do-with-lithium-ion-batteries/l-intro-1796838265.jpg" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">为我们的日常设备供电的电池如果使用不当可能会很危险。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">锂离子电池可能是我们每天携带的最危险的技术。还有哪些小玩意被禁止带入飞机的货运部分，或者被认为是突然爆炸的罪魁祸首？如果保养得当，锂离子电池无需担心，但使用这些电池时必须注意一些事项。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">如果您对锂离子电池内部技术感到好奇，请关注三星，尤其是在其臭名昭著的 Galaxy Note 7 电池召回事件之后。该公司提供了有关电池技术、电池安全性以及电池问题所在的解释（披露：在这次惨败期间，我是三星移动美国危机管理团队的公共关系代表）。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">爆炸是锂离子电池最严重的危险，但采取预防措施以保持电池健康也很重要。保养良好的电池将在更长的使用寿命内保留更多的潜在电量。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">当您将电池充电至 100% 时，其性能下降得更快。在一项电池退化研究中，加拿大电池制造商 Cadex 发现，如果电池保持充满电，特别是在炎热的环境中，电池就会失去最大充电潜力。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">为了最大程度地减少电池性能下降，请勿将电池充电至 100%，除非您很快就需要那么多电量。对于日常使用，将电量保持在 40% 至 80% 左右可以帮助您的电池保持最大电量的时间比每晚充满电的时间更长。 iOS 和 Android 上的充电限制功能旨在帮助解决此问题。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">如果您将电动汽车放在 100 华氏度的天气下，并且在这种环境温度下保持充满电，您的电池性能可能会加快 20%。这也意味着如果可能的话，如果您将电动自行车存放在炎热的车库或室外，您应该从电动自行车上取下电池。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">另一种充电极端情况也可能会带来问题：如果您的锂离子电池在存放时没有充电，那么当您下次尝试使用它们时，它们可能会永久失效。这是因为锂离子电池有一个保护电路，如果长时间处于放电状态，该电路会使其进入永久睡眠模式。为了保持电池健康，请尽量避免电量低于 20%，尤其不要让它一直降至零。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Apple 建议存放带有未充满电的电池的设备。在苹果公司的一般电池页面上，该公司表示，充满电后存放的电池可能会随着时间的推移而失去容量，从而导致电池寿命缩短。建议在存放设备之前将电池充电至 50% 左右。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">电动自行车制造商 Lectric 建议将电池电量保持在 60%，如果您不经常骑行，则每三个月检查一次。如果电量下降，请将其恢复至 60%，然后再重新存储。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">有些电池具有特殊的唤醒“升压”功能，可以使电池复活。但是，如果您的电池已经没电了一段时间，并且在一分钟左右内无法正常充电，那么就该报废了。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">显然，极热会对锂离子电池造成危害，但极冷也可能有害。在低于冰点的温度下，电池组的退化速度更快，在这些条件下充电会增加锂离子电池在电池单元上形成锂镀层的机会。这会生长出刺穿细胞壁并导致短路的树突针。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://www.engadget.com/2345023/lithium-ion-batteries-things-you-should-never-do" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#2563EB;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

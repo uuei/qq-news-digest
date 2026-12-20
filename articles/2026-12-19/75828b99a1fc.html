@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>PiSKuit：GL.iNet 固定 Mediatek 驱动程序上的 WPA2/WPA3 绕过（及更多） - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html#cat=tech_info" onclick="if (document.referrer && document.referrer.indexOf('/qq-news-digest') !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#374151;text-decoration:none;font-weight:700;">&larr; 返回榜单</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #2563EB;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EFF6FF;color:#1E3A8A;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">科技资讯</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">Hacker News</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:20px;line-height:1.4;font-weight:800;color:#111827;">PiSKuit：GL.iNet 固定 Mediatek 驱动程序上的 WPA2/WPA3 绕过（及更多）</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 1‌0‌:‌0‌9 北京时间 · 早间版</div>
+    
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">更新 23:25 GMT+3：我制作了一个视频，添加了 PoC 12，并添加了有关 OpenWrt 的部分。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">五小时前，下午 1:48（GMT+3），GL.iNet 发布了固件 4.11.5，修复了 SAEnguine 中的一些问题，SAEnguine 是上周有关 Mediatek 专有 Wifi 驱动程序 ( mt_wifi ) 的文章。大多数修复看起来像是取自 hanwckf 的 immortalwrt-mt798x ，这是一个社区 OpenWrt 分支，在文章发布的第二天就获得了补丁。其中两个看起来像 GL.iNet 自己的。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我在同一个路由器上安装了 4.11.5，并再次测试了所有内容，其中一些是通过无线方式进行的，其余的则通过模拟进行。我发布的大多数攻击不再有效。这仍然是这样做的：</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">您可以在此处找到 PoC。我还在 GL.iNet 关于 SAEnguine 的论坛讨论中发布了此内容。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">和以前一样，我跳过了“负责任的”披露流程，现在发布了所有内容。法学硕士协助发现这些问题并撰写本文。考虑到问题的严重性，我决定尽快发布，而不是等待和完善。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">我的建议没有改变：尽快安装 OpenWrt。它有自己的解除身份验证攻击，但没有任何登录可以在那里工作。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">所有“我运行”或“我发送”的内容都是通过我自己的路由器（固件为 4.11.5 的 GL.iNet Flint 2 (GL-MT6000)）通过无线方式完成的。 “仿真”是指从第一篇文章加载到测试工具中的 4.11.5 驱动程序。第一篇文章的术语表中解释了这些术语（AKM、主密钥、受保护的管理框架），源链接转到相同的 7.6.6.1 代码副本。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">接下来两部分中的所有问题（WPA3 问题除外）都从 Mediatek 代码中的同一位置开始。该修复没有触及它，在 Mediatek 的 7.6.7.3 中也是一样（通过阅读）。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">客户端列出它愿意在其关联请求中使用的 AKM。一旦其中一个是网络提供的 AKM，对该列表的检查 WPACheckAKM 就会接受请求：</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">然后，驱动程序知道的列表中的每个 AKM 都会写入客户端的站点条目，包括该网络不提供的站点条目。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">稍后的代码会信任这些标记。当驱动程序将网络的主密钥复制到握手状态时，它会跳过标记为 SAE、OWE 或 DPP 的站的复制，因为对于这些站来说，密钥应该来自交换。它为任何标记为 OWE 的站点运行 OWE 代码，无论网络是否与 OWE 有关。</p><p style="margin:0 0 14px 0;font-size:15.5px;line-height:1.82;color:#1F2937;">OWE 在第一篇文章中进行了解释。 DPP（“Wi-Fi Easy Connect”）是二维码加入方式。对于以下任何内容都不必在路由器上启用。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://subjective.work/blog/piskuit/en.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:10px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://subjective.work/blog/piskuit/en.html" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://subjective.work/blog/piskuit/en.html</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hugging Face - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <header class="masthead">
+    <div style="font-size:17px;font-weight:800;color:#111827;">每日热榜简报 · 中文阅读版</div>
+    <div style="font-size:11.5px;color:#52525B;margin-top:3px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌1‌日‌ 周一 0‌5‌:‌3‌7 北京时间 · 早间版 · 100%海外</div>
+  </header>
+  <nav class="tabs-bar"><a class="tab-btn" href="index.html">AI 焦点 <span class="tab-cnt">28</span></a><a class="tab-btn" href="course.html">AI 系统课程 <span class="tab-cnt">60</span></a><a class="tab-btn" href="github.html">GitHub 开源 <span class="tab-cnt">8</span></a><a class="tab-btn active" href="huggingface.html">Hugging Face <span class="tab-cnt">8</span></a><a class="tab-btn" href="tech.html">科技资讯 <span class="tab-cnt">30</span></a></nav>
+  <main><div class="sec-hdr" style="background:#FEFCE8;"><span style="font-size:14.5px;font-weight:800;color:#713F12;">Hugging Face</span><span style="font-size:11.5px;color:#CA8A04;font-weight:600;">共 8 条 · 早间版</span></div><a class="card" id="item-60f994e78180" data-card-id="item-60f994e78180" href="articles/2026-12-21/60f994e78180.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">1</span>打持久战：对抗性自我博弈以确保多回合安全</div><div class="card-sum">当直接询问时，语言模型可能会拒绝有害的请求，但当对手将目标分解为多个回合并使每个后续行动适应模型之前的答复时，语言模型通常会做出反应。</div><div class="card-meta"><span>HF Daily Papers</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-27fba84d023f" data-card-id="item-27fba84d023f" href="articles/2026-12-21/27fba84d023f.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">2</span>环绕声：通过持续 3D 调节从稀疏视图生成摄像机可控的 360° 视频</div><div class="card-sum">从一些透视图像生成摄像机可控的 360° 视频，实现对现实世界场景的身临其境的探索。</div><div class="card-meta"><span>HF Daily Papers</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-d971afb1f52d" data-card-id="item-d971afb1f52d" href="articles/2026-12-21/d971afb1f52d.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">3</span>BSM Atlas：超越标准模型的力和物质</div><div class="card-sum">力和物质是标准模型的定义要素，并作为在 BSM 图集（bsm-atlas.org）中对其扩展进行分类的起点。</div><div class="card-meta"><span>HF Daily Papers</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-1fd94e066ee5" data-card-id="item-1fd94e066ee5" href="articles/2026-12-21/1fd94e066ee5.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">4</span>能力前沿的培训：通过策略引导的任务合成自我改进搜索代理</div><div class="card-sum">搜索使代理可以通过跨页面组合证据来调查训练数据之外的问题。培训后可以教会代理在长期搜索中保留结果，判断证据何时支持答案，并选择工具和查询来填补空白。</div><div class="card-meta"><span>HF Daily Papers</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-92ea0cdb557b" data-card-id="item-92ea0cdb557b" href="articles/2026-12-21/92ea0cdb557b.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">5</span>体现流体智能的基准测试</div><div class="card-sum">我们研究体现流体智能，即在沉浸式三维环境中从第一人称视角有效推断和利用陌生环境的可操作结构的能力。</div><div class="card-meta"><span>HF Daily Papers</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-c9ba0d084a8c" data-card-id="item-c9ba0d084a8c" href="articles/2026-12-21/c9ba0d084a8c.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">6</span>FEAL：代理实验室的第一次考试</div><div class="card-sum">AI 智能体正在通过帮助科学家产生假设、设计实验和解释数据来重塑科学发现。在一些实验室，特工现在操作设备并决定下一步测量什么。这种自主性要求代理能够识别测量何时失败。</div><div class="card-meta"><span>HF Daily Papers</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-a21345163c31" data-card-id="item-a21345163c31" href="articles/2026-12-21/a21345163c31.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">7</span>nvidia/Nemotron-Labs-Cascade-3-30B-A3B（文本生成）</div><div class="card-sum">Hugging Face 趋势模型 nvidia/Nemotron-Labs-Cascade-3-30B-A3B，任务类型：文本生成，框架/库：transformers…</div><div class="card-meta"><span>HF Models</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a><a class="card" id="item-9a6d833e79e3" data-card-id="item-9a6d833e79e3" href="articles/2026-12-21/9a6d833e79e3.html"><div class="card-title"><span style="color:#CA8A04;margin-right:6px;">8</span>deepseek-ai/DeepSeek-V4.1-Flash-1214（图文转文字）</div><div class="card-sum">Hugging Face 趋势模型 deepseek-ai/DeepSeek-V4.1-Flash-1214，任务类型：图像文本到文本…</div><div class="card-meta"><span>HF Models</span><span style="margin-left:auto;color:#CA8A04;font-weight:600;">详情 &rarr;</span></div></a></main>
+</div><script>
+(function(){
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  var KEY = 'qq_digest_pos_huggingface.html';
+  var lastId = '';
+  function savePos(cardId) {
+    var cid = cardId || lastId || '';
+    var y = window.scrollY || window.pageYOffset || 0;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ page: 'huggingface.html', cardId: cid, scrollY: y, ts: Date.now() })); } catch (e) {}
+  }
+  function flashCard(el) {
+    if (!el) return;
+    el.classList.add('card-flash');
+    setTimeout(function() { el.classList.remove('card-flash'); }, 1200);
+  }
+  function restorePos() {
+    var targetId = (location.hash || '').replace(/^#/, '');
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!targetId && saved && saved.cardId) { targetId = saved.cardId; }
+    var run = function() {
+      if (targetId) {
+        var el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'instant', block: 'center' });
+          flashCard(el);
+          return;
+        }
+      }
+      if (saved && typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+        window.scrollTo(0, saved.scrollY);
+      }
+    };
+    run();
+    requestAnimationFrame(function() { run(); setTimeout(run, 80); setTimeout(run, 220); });
+  }
+  document.addEventListener('click', function(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-card-id]') : null;
+    if (!a) return;
+    var cid = a.getAttribute('data-card-id');
+    lastId = cid;
+    try { history.replaceState(null, '', location.pathname + '#' + cid); } catch (e) {}
+    savePos(cid);
+  }, true);
+  window.addEventListener('pagehide', function() { savePos(); });
+  document.addEventListener('DOMContentLoaded', restorePos);
+  window.addEventListener('load', restorePos);
+  window.addEventListener('pageshow', function() { restorePos(); });
+})();
+</script></body></html>

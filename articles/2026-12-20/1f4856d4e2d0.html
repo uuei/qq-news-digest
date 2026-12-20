@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF（文本生成） - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../huggingface.html#item-1f4856d4e2d0" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回Hugging Face</a>
+    <span style="font-size:11.5px;color:#6B7280;">HF Models</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#FEFCE8;color:#CA8A04;font-size:11.5px;font-weight:700;">Hugging Face</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF（文本生成）</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 0‌5‌:‌5‌8 北京时间 · HF Models</div>
+    <div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;"><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">类型</span><span style="color:#111827;font-weight:600;word-break:break-word;">模型（Trending）</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">任务类型</span><span style="color:#111827;font-weight:600;word-break:break-word;">text-generation</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">架构/库</span><span style="color:#111827;font-weight:600;word-break:break-word;">gguf</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">下载量</span><span style="color:#111827;font-weight:600;word-break:break-word;">468.8k</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">点赞</span><span style="color:#111827;font-weight:600;word-break:break-word;">514</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">趋势分</span><span style="color:#111827;font-weight:600;word-break:break-word;">296</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">许可证</span><span style="color:#111827;font-weight:600;word-break:break-word;">apache-2.0</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">标签</span><span style="color:#111827;font-weight:600;word-break:break-word;">gguf · qwen4 · qwen4-35b-a3b · fable-5 · coding</span></div></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Hugging Face 趋势模型 banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF，任务类型：文本生成，框架/库：gguf，下载量 46.88 万，点赞数 514。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Qwen4-35B-A3B · Fable-5 编码蒸馏 (GGUF)</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">《神鬼寓言 5》的编码和调试工作流程被提炼为本地 35B-A3B MoE — 每个令牌只有 3B 个活动参数。**</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">所有合集 · Qwen4 Frontier Distills · 编码器模型 · 代理和工具调用者</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">☕ 喜欢这个模型吗？支持我的工作：buymeacoffee.com/banyohavlusu23</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在“DSFFGFG456/fable-5-coding-and-debugging-traces”上对“Qwen/Qwen4-35B-A3B”进行 1 epoch 原生 BF16 LoRA 微调，在 FP32 中合并到 BF16 分片中，并导出到 7 个准备运行的 GGUF（“Q8_0”向下到“IQ2_XXS”）加上原始 BF16 LoRA适配器（`adapter_bf16.safetensors`）。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">《神鬼寓言 5》的编码风格，本地化。** 根据《神鬼寓言 5》的编码和调试轨迹进行提炼：阅读问题、原因、修复、解释。总共 35B，活动 3B。** 专家混合架构 — 将专家保留在系统 RAM (`--n-cpu-moe`) 中，甚至可以在 8 GB 笔记本电脑 GPU 上运行。从 13.7 GB 到 39.6 GB 的 7 个量。** 涵盖从 48 GB+ 工作站 (`Q8_0`) 到 12–16 GB GPU 或仅 CPU 设置 (`IQ2_XS` / `IQ2_XXS`) 的所有内容。原生工具调用。** Qwen4 的 ` ` 格式通过`llama-serv</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">需要两个文件：Quant + Engram (`--ple`) 表</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">重要提示：** Qwen4-35B-A3B 使用 20.5B 值的每层 n-gram 嵌入表（engram / PLE，`per_layer_token_embd.weight`）。由于微调未对其造成影响，**这里的 GGUF 省略了它，以便每次下载节省约 22 GB**。下载一次印迹表并使用 `--ple` 传递它 — 如果没有它，`llama.cpp` 将不会启动。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">|印迹表|尺寸|来源 | | `Q8_0` *（推荐）* | 21.8 GB | 21.8 GB `banyohavlusu23/Qwen4-35B-A3B-PLE-Q8_0-GGUF` → `Qwen4-35B-A3B-PLE-Q8_0.gguf` | | `IQ4_NL` *（较小）* | 11.5 GB | 11.5 GB `unsloth/Qwen4-35B-A3B-GGUF` → `engram/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file` |</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">已经在运行 Unsloth 的 Qwen4-35B-A3B 定量分析了吗？您现有的表（“-00002-of-00002.gguf”或“engram/”文件）可直接与“--ple”一起使用。*</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">我应该选择哪个量化？</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">| Your machine | Recommended quant | Notes | | **48 GB+ VRAM** | `Q8_0` | Highest quality | | **32 GB VRAM** | `Q6_K` | Near-`Q8_0` quality | | **24 GB VRAM** | `Q4_K_M` | Default choice | | **20 GB VRAM** | `IQ4_XS` | Balanced size &amp; quality | | **16 GB VRAM** | `Q3_K_M` + `--n-cpu-moe 8` | Offloads a few expert layers to RAM | | **12–16 GB VRAM / CPU-only** | `IQ2_XS` / `IQ2_XXS` | Smallest; pair with the `IQ4_NL` engram table | | **8 GB VRAM laptop** | `Q4_K_M` + `--n-cpu-</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#CA8A04;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

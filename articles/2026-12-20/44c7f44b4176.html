@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>人工智能如何在不到 30 分钟的时间内解开 200 年来的艺术之谜 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-44c7f44b4176" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">Engadget</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">人工智能如何在不到 30 分钟的时间内解开 200 年来的艺术之谜</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 1‌3‌:‌0‌2 北京时间 · Engadget</div>
+    <div style="margin:12px 0;"><img src="https://www.engadget.com/img/gallery/how-ai-solved-a-200-year-old-art-mystery-in-less-than-30-minutes/l-intro-1796839867.jpg" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenAI 的 GPT-6.2 Astra 在 22 分钟内命名了一本未签名的 1808 年素描本的可能艺术家。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">1808 年，有人乘独木舟从蒙特利尔前往苏必利尔湖的威廉堡并返回，沿途绘制堡垒和贸易站的素描，但艺术家从未在素描本上签名。现在，差不多 220 年后，OpenAI 的 GPT-6.2 Astra 模型只需要 22 分钟就能推断出抽屉的身份并为草图命名。威尔弗里德·劳里埃大学历史学教授马克·汉弗莱斯 (Mark Humphries) 于 11 月 24 日写道，该模型确定了曾担任英国陆军军官的法国贵族路易斯·盖伊·查尔斯·纪尧姆·德·罗汉·查博 (Louis-Guy-Charles-Guillaume de Rohan-Chabot) 可能是这本素描本背后的艺术家，该素描本收藏于耶鲁大学拜内克善本和手稿图书馆。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">汉弗莱斯在他的生成历史子堆栈中表示，多年来他一直在试图确定这位艺术家的身份，他指出阿斯特拉的猜测本身不足以解决任何问题。不过，该模型超越了盲目相信的识别，并向他指出了查伯特 1808 年旅行的一本日记，很少有历史学家知道它的存在，汉弗莱斯可以在缩微胶卷上订购该日记来证明或反驳其答案。扫描完成后，他发现日记中的笔迹与速写本的标题中的笔迹相符。该日记 1808 年 6 月 18 日的条目描述了圣约瑟夫堡，并指出其作者​​在那里画了一幅草图，速写本中包含了该草图。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">耶鲁大学于 2020 年从古籍书商唐纳德·A·希尔德 (Donald A. Heald) 那里购买了这本素描本。两年后，汉弗莱斯在研究毛皮商人亚历山大·亨利 (Alexander Henry) 的《加拿大和印第安领土旅行与冒险》的真正作者身份时首次发现了这本素描本。这本速写本的 84 页中只有 34 页有绘画或水彩画，而且其中只有 3 页标注了日期：6 月 8 日、6 月 11 日和 8 月 16 日。这些日期本身并没有多大帮助，因为许多旅行者在 1800 年代初也曾进行过同样的独木舟之旅，而且写下说明的人都没有写上他们的名字。汉弗莱斯说，他“多年来”花了很多时间试图找出是谁，但一无所获。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">汉弗莱斯在《阿斯特拉》公开发布之前对其进行了测试，但他并没有给它提供任何继续下去的信息。他上传了这些页面的照片和他在那个时期写的一篇论文，告诉它素描本的保存位置，然后简单地要求模型尝试找出是谁画的。他还提到了他怀疑了一段时间的两个人的名字：肯德尔和贝尔奇，但事实证明他们都不对。该模型通过检查两者在图纸上所写日期的位置来计算出这一点。它发现他们在其他地方，并将他们从潜在艺术家的库中淘汰。从那时起，模型翻转了问题并开始寻找 1808 年的动作与草图相符的人。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">通过该搜索，模型找到了蒙特利尔退休毛皮商人约瑟夫·弗罗比舍 (Joseph Frobisher) 的日记，他指出沙伯特子爵于 1808 年 6 月 6 日出发前往威廉堡。然后，模型发现了一封已发表的信件，其中将沙伯特于当月中旬送往圣约瑟夫堡。不过，最重要的线索是朱丽叶特·雷布尔 (Juliette Reboul) 2014 年在利兹大学进行的博士研究，该研究关注的是大革命后逃往英国的法国移民。其中一个脚注指向了 Chabot 的期刊，正如 TechCrunch 指出的那样，几乎没有历史学家知道这些期刊的存在。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">阿斯特拉没有给出明确的答案，只是说查伯特“可能制作了旅行图画”，并告诉汉弗莱斯拿一份日记的缩微胶卷来确定答案。他照做了，当它到达时，这本 162 页的日记与速写本上的笔迹一模一样。它的路线也与注明日期的图纸相符。查伯特的文件一直被遗忘在家族档案中，直到 1984 年被一位后代发现，这有助于解释为什么之前没有人将他与素描本联系起来。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

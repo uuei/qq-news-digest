@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>您应该了解的 3 个不为人知的 Roku 功能 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../tech.html#item-fdbfef8783e7" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回科技资讯</a>
+    <span style="font-size:11.5px;color:#6B7280;">Engadget</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EFF6FF;color:#2563EB;font-size:11.5px;font-weight:700;">科技资讯</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">您应该了解的 3 个不为人知的 Roku 功能</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 0‌2‌:‌2‌4 北京时间 · Engadget</div>
+    <div style="margin:12px 0;"><img src="https://www.engadget.com/img/gallery/3-under-the-radar-roku-features-you-should-know-about/l-intro-1796923542.jpg" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">大多数人从未找到这三个 Roku 工具，但它们可以改变您观看、共享和保护流媒体设置的方式。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Roku 提供市场上一些最常见的流媒体设备。该公司表示，全球有超过 1 亿个流媒体家庭拥有该服务。它很受欢迎，而且 Roku 的功能不仅仅是帮助您观看喜爱的电影和电视节目。它提供了多种功能，可以让您的观看体验更轻松或更方便。诀窍是弄清楚它们是什么以及如何使用它们。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">如果您对 Roku 提供的额外功能感到好奇，有一些值得一提的功能。例如，如果您有朋友、家人或保姆留下来，您可以让他们远离您的虚拟空间。您还可以创建一个观看列表，以便下次您不知道要播放什么内容时使用。如果您找不到 Roku 遥控器，您仍然有办法导航 Roku。这三个功能都隐藏在设置菜单、标题页或移动应用程序内，因此很容易多年都没有注意到它们。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">有时候，感觉好像有无限量的内容可供流式传输，但却没有什么可看的。为了避免滚动到遗忘的体验，Roku 允许您将电影和电视节目添加到保存列表中，这应该会让您更容易（更快）做出决定。要创建一个，请搜索电影或电视节目，打开其详细信息屏幕，然后选择“添加到保存列表”。第一次执行此操作时，Roku 会在“观看内容”部分下创建一个新的保存列表。每个设备只能有一个列表。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">值得庆幸的是，“保存列表”功能通过了 Roku 十年来的首次 UI 更新，现在位于快捷方式行中。如果您想从手机添加某些内容，它也可以与 Roku 移动应用程序配合使用。如果您想从保存列表中删除某些内容，您可以选择标题，转到详细信息屏幕，然后您可以选择从保存列表中删除。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">世界各地的人们每天都会问自己一个已经被重复了数千次的问题：遥控器在哪里？如果您也经常找不到自己的东西，那么不可避免地要在沙发垫下、架子上和柜子里寻找，但这并不一定会破坏您的观看体验。您可以改用 Roku Remote 应用程序。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">该应用程序可让您导航、使用语音搜索、键入和控制您正在观看的内容的播放。确保您的手机和 Roku 硬件位于同一 Wi-Fi 网络上。打开应用程序，点击您的设备，然后点击远程 。该公司指出，您的控件可能会根据您拥有的型号而有所不同。例如，您可以控制 Roku Streambars 和 Roku TV 的音量。您可以在 iOS 和 Android 上免费将手机用作 Roku 遥控器。在 iPhone 和 iPad 上，该应用程序需要 iOS 14.0 或更高版本，Android 兼容性可能因设备而异。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在假期期间，您可能更有可能有访客来与您同住。但是，如果有人在你的空间中，但通常不在那里，这可能会是一个挑战。您可能想让它们远离家中的某些区域，例如房间或壁橱。按照同样的逻辑，您可能还希望将它们与数字空间分开。 Roku 提供了一项名为“访客模式”的功能，可以让您做到这一点。通过访客模式，他们可以使用您的 Roku，但无法打开您的应用程序、向您的卡收取购买费用，或者最重要的是，无法扭曲您的算法建议。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">要启用访客模式，请按 Roku 遥控器上的 Home。进入设置 &gt; 访客模式 &gt; 进入访客模式。然后，您需要输入 Roku PIN 码并点击“确定”。您还可以通过网站上的 Roku 帐户自定义访客模式屏幕上的欢迎消息。当访客离开时，从访客模式主屏幕转至设置 &gt; 访客选项 &gt; 注销并清除信息。输入您的 Roku PIN 码并点击“确定”。您的客人也可以自行退出，但如果他们没有退出，您可以通过网站登录您的 Roku 帐户，转至我的流媒体设备和电视 &gt; 选择您的设备，然后点击“退出访客” &gt; 是，立即退出访客 。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://www.engadget.com/2345254/overlooked-roku-features-to-know" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#2563EB;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>为什么模型总在「大智」与「大傻」之间反复横跳？ - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#EEF2FF;color:#312E81;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">AI 焦点</span>
+      <span style="display:inline-block;padding:2px 7px;background:#ECFDF5;color:#065F46;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">国内</span>
+      <span style="font-size:12px;color:#6B7280;">爱范儿</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">为什么模型总在「大智」与「大傻」之间反复横跳？</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​4​1 北京时间 · 晚间版</div>
+    <div style="margin:14px 0 18px 0;"><img src="https://s3.ifanr.com/wp-content/uploads/2026/12/640.jpg" alt="" style="width:100%;max-height:380px;object-fit:cover;border-radius:10px;display:block;border:1px solid #E5E7EB;"></div>
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">最近的一个例子就是 GPT-6.3 Astra，发布了一个周末，表现再次令人无比惊艳，特别是它是一个文本/通用模型却干了很多视频/多模态/具身模型的事儿，把大家对前沿模型上线的认知再次拔高。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">而更早之前，国内的 MiniMax 也甩出了 M4 这张王炸。要知道在此之前，行业里已经给它打到「坐牢」一档了，甚至很多人默认 MiniMax 彻底转向视频多模态了。结果，M4 一上线，极度优秀的完成度、干脆利落的推理表现，再次让所有人大跌眼镜，就连大串子葬AI 都直呼「闫神」……</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">你会发现在过去一年多的时间里，用户对于模型智能水平的普遍体感，总是处于一种过山车的状态：今天瘫坐在地、成神封圣，明天又严重降智、滚去坐牢。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">无论是海外顶流 GPT、Claude、Gemini，还是 MiniMax、GLM、Kimi 等国内主力军，每一家基模都经历过魔幻的版本迭代。而往往用户刚刚退了订、换另一家的时候，原模型更新又像打通了任督二脉一样，重回巅峰。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">Scaling Law 仍然是有效的，各家 lab 手里的卡总体上是在变多的，研究员的训练手法和工程经验是在进步的，诸如此类所有的基础要素，都在单调变好，大模型的智能曲线本应该是一条平滑向上的斜线。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">但为什么到了用户手里，这些模型每次更新版本，却总在「大智」与「大傻」之间反复横跳？这个情况很反常，你是否也有类似的感受？</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">Scaling Law 保的是预训练出来的基模能力的上限；用户日常体感的「智能水平」，则更大比例取决于后训练以及推理部署。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">预训练的目标其实非常纯粹：预测下一个 token，让这个预测变得更准确。而为了做到这一点，模型参数量最终会越来越大，力求放进更多知识，就好比建一条越来越宽、路基越来越扎实的高速公路。只要算力和高质量数据持续投入，预训练不出什么岔子（比如半年前的 Gemini 某未发布模型），模型的能力一定会稳步上升。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">但是过去两年以来，大模型竞争的重心已经不再是谁的路修得又宽又好，而是转移到了「怎么在路上开车」。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">刚完成预训练的基模本质上是一个庞大、未经驯化的东西，不知道该如何与人类对话，也不知道该拒绝和迎合什么。必须通过后训练，微调、强化学习、对齐之类的工作套上一层「外壳」，再经过量化压缩和推理集群调度——我们大部分人用的其实是这个东西。</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">预训练与后训练的区别 图源：Technically</p><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">因为基座的隐含智能就在那，只是可能被一次后训练的失误给「封印」了。回到一个干净的 checkpoint，调下奖励权重，重新跑一下后训练之类的工作，花上几周时间，封印就解除了，原本的智能又释放出来了。</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://www.ifanr.com/1701882" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://www.ifanr.com/1701882" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://www.ifanr.com/1701882</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>seeoo-lab/openhaystack：立即构建您自己的“AirTags”🏷！通过 Apple 庞大的“查找我的”网络跟踪个人蓝牙设备的框架。 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../github.html#item-ccfca6b2683c" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回GitHub 开源</a>
+    <span style="font-size:11.5px;color:#6B7280;">GitHub Trending</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#F0FDFA;color:#0F766E;font-size:11.5px;font-weight:700;">GitHub 开源</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">seeoo-lab/openhaystack：立即构建您自己的“AirTags”🏷！通过 Apple 庞大的“查找我的”网络跟踪个人蓝牙设备的框架。</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 2‌1‌:‌0‌5 北京时间 · GitHub Trending</div>
+    <div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;"><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">主要语言</span><span style="color:#111827;font-weight:600;word-break:break-word;">Swift</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Stars</span><span style="color:#111827;font-weight:600;word-break:break-word;">14.8k（今日 +245）</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Forks</span><span style="color:#111827;font-weight:600;word-break:break-word;">745</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">许可证</span><span style="color:#111827;font-weight:600;word-break:break-word;">AGPL-3.0</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">最近更新</span><span style="color:#111827;font-weight:600;word-break:break-word;">2026-08-17</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Topics</span><span style="color:#111827;font-weight:600;word-break:break-word;">airtag · apple · bluetooth · find-my · location-tracker · macos</span></div></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">立即构建您自己的“AirTags”🏷！通过 Apple 庞大的“查找我的”网络跟踪个人蓝牙设备的框架。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 是一个通过 Apple 庞大的“查找我的”网络跟踪个人蓝牙设备的框架。使用它来创建您自己的跟踪标签，您可以将其附加到物理对象（钥匙圈、背包等）或将其集成到其他支持蓝牙的设备（例如笔记本电脑）中。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">什么是_OpenHaystack_？历史免责声明 如何使用_OpenHaystack_？系统要求 安装 使用 Apple 的“查找我的”网络如何工作？配对 丢失 寻找 搜索 如何追踪其他蓝牙设备？ OpenHaystack 移动作者参考许可证</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">什么是_OpenHaystack_？</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 是一款应用程序，可让您创建自己的配件，并由 Apple 的“查找我的”网络进行跟踪。您只需要一台 Mac 和一台 BBC micro:bit 或任何其他支持蓝牙的设备。通过使用该应用程序，您可以在地球上任何地方追踪您的配件，而无需蜂窝网络覆盖。附近的 iPhone 会发现您的配件，并在有网络连接时将其位置上传到 Apple 的服务器。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 是 Apple 的“查找我的网络”（或“离线查找”）的逆向工程和安全分析工作的结果。达姆施塔特工业大学安全移动网络实验室在 2019 年 6 月首次宣布离线查找后，开始分析该功能。通过这项工作，我们确定了 iPhone 设备如何找到 Apple 设备，即使它们处于离线状态。整个系统是蓝牙广告、公钥密码学和美分的巧妙结合。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 是实验性软件。该代码未经测试且不完整。例如，使用我们固件的 OpenHaystack 配件会广播固定的公钥，因此可以被附近的其他设备跟踪（这可能会在未来的版本中发生变化）。 OpenHaystack 不隶属于 Apple Inc.，也不受 Apple Inc. 认可。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">如何使用_OpenHaystack_？</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 由两个组件组成。首先，我们提供了一个 macOS 应用程序，可以显示您的个人蓝牙设备的最后报告位置。其次，固件映像使蓝牙设备能够广播信标，使 iPhone 可以发现它们。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 需要 macOS 11 (Big Sur)。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenHaystack 应用程序需要 Apple Mail 的自定义插件。它用于通过私有API从Apple服务器下载位置报告（技术解释：该插件继承了Apple Mail使用此API所需的权利）。因此，安装过程略有不同，并且需要您暂时禁用 Gatekeeper。我们的插件不会访问任何其他私人数据，例如电子邮件（请参阅源代码）。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">1. 从我们的 GitHub 页面下载预编译的二进制版本。 _替代方案：_通过 Xcode 从源代码构建应用程序。 2. 打开 OpenHaystack。这将要求您在`~/Library/Mail/Bundle`中安装邮件插件。 3. 打开终端并运行“sudo spctl --master-disable”，这将禁用 Gatekeeper 并允许我们的 Apple Mail 插件运行。 4. 打开苹果邮件。转到_首选项_→_常规_→_管理插件..._并激活_OpenHaystackMail.mailbu旁边的复选框</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/seemoo-lab/openhaystack" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#0F766E;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

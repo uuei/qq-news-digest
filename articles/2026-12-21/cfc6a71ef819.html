@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>网络广播被低估的乐趣 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../tech.html#item-cfc6a71ef819" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回科技资讯</a>
+    <span style="font-size:11.5px;color:#6B7280;">TechCrunch</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EFF6FF;color:#2563EB;font-size:11.5px;font-weight:700;">科技资讯</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">网络广播被低估的乐趣</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌1‌日‌ 周一 0‌5‌:‌3‌7 北京时间 · TechCrunch</div>
+    <div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">到 2026 年，无线电似乎是一种传统技术，其持续存在是一个令人费解的谜。为什么在 TikTok、Spotify、Instagram 和 YouTube 时代，还有人会为二战前几年鼎盛时期的广播格式费心呢？</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">然而，无论出于何种原因，收音机仍然是一件好东西，如果您仍在努力寻找最后一刻的节日礼物，它也是一个不错的礼物创意。对于那些屏幕疲劳和数字倦怠的人来说，广播可以提供一种更加被动、无屏幕的聆听体验——对于那些不断必须主动选择他们想要收听的内容类型的听众来说，这可能是一个很好的节奏改变。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">大约五年前，我收到了一台网络收音机——Ocean Digital WR-100 FM——作为礼物，现在我几乎每周都会使用它。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">当然，网络收音机（从技术上来说）与传统收音机完全不同。普通的收音机利用电磁波的奇异魔力来接收无线电台通过空气发射的不可见信号。与此同时，网络收音机仅使用您的 WiFi 连接到互联网，并利用当今大多数广播电台提供的数字流。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">然而，许多网络收音机都集成了传统的收音机。例如，Ocean Digital WR-100 配有内置 FM 调谐器，这意味着您还可以访问真正的广播频道。这为您提供了很多收听选项 - 事实上，您几乎可以收听世界上任何广播电台。 Ocean Digital WR-100 允许您按国家/地区选择电台，如果您在美国，则可以按州选择电台。该公司声称其无线电设备可访问全球 26,000 多个不同电台。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">虽然我的特定 Ocean Digital 设备有点过时，但较新的型号提供了更多便利和各种功能，可以让 2026 年收听广播的整个过程感觉更加现代。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">如果您想要一款小巧但美观的设备，英国音频公司 Ruark 的 R1 可能是您的最佳选择。该公司提供紧凑、直立的外形，使其适合大多数空间（例如床头柜和厨房柜台）。虽然 R1 最初于 2023 年发布，但 Ruark 在今年早些时候发布了其旗舰收音机的新限量版，其唯一的特点是其赤土色。与其他网络收音机一样，R1 不仅包括网络广播频道，还包括 FM 调谐器、Spotify Connect 集成、Amazon Music 和 Deezer。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">中国制造商 Choyong 于 9 月份发布了 LC100，它具有更复古的外形（它具有更传统的 90 年代收音机的外观），可以访问 50,000 个互联网连接的收音机频道，以及 3.5 英寸彩色显示屏。有点独特的是，这款收音机还配备了人工智能助手。用户被迫在菜单中寻找“人工智能按钮”，按下该按钮后，可以“访问 ChatGPT 以进行基于文本的对话和问题”。随你所欲！</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">REVO Superconnect Stereo 于 2023 年发布，但仍然是最受欢迎的网络收音机型号。 REVO 的外形是其更具吸引力的品质之一：其紧凑的木质和金属机身（与大多数其他收音机不幸的是由塑料制成）装有一个 15 瓦扬声器，集成了互联网、收音机和蓝牙。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Ocean Digital 的这款最新设备于 5 月发布，提供了更新的界面，包括可调光彩色屏幕和扩展的聆听能力。首先，它比 WR-100 提供更好的音质，配备 15 瓦扬声器（100 提供 3 瓦扬声器）。内置的播客搜索功能是一个很好的补充，而且，WR-393 还配备了遥控器，因此如果您懒得离开沙发，您可以在舒适的沙发垫上收听冲浪频道。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#2563EB;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

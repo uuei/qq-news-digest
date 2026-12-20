@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HiveForensics-AI/knolo-core：人工智能代理用于相互共享知识的开放框架。将知识打包到可移植、可验证的知识图像中，通过摘要固定它，通过 MCP 将其安装在本地，并证明使用了什么。本地优先、确定性、无需矢量数据库。 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../github.html#item-1b9f5bb779b4" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回GitHub 开源</a>
+    <span style="font-size:11.5px;color:#6B7280;">GitHub Trending</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#F0FDFA;color:#0F766E;font-size:11.5px;font-weight:700;">GitHub 开源</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">HiveForensics-AI/knolo-core：人工智能代理用于相互共享知识的开放框架。将知识打包到可移植、可验证的知识图像中，通过摘要固定它，通过 MCP 将其安装在本地，并证明使用了什么。本地优先、确定性、无需矢量数据库。</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌1‌9‌日‌ 周六 2‌1‌:‌0‌5 北京时间 · GitHub Trending</div>
+    <div style="margin:12px 0;padding:8px 12px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;"><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">主要语言</span><span style="color:#111827;font-weight:600;word-break:break-word;">JavaScript</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Stars</span><span style="color:#111827;font-weight:600;word-break:break-word;">301（今日 +12）</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Forks</span><span style="color:#111827;font-weight:600;word-break:break-word;">246</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">许可证</span><span style="color:#111827;font-weight:600;word-break:break-word;">Apache-2.0</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">最近更新</span><span style="color:#111827;font-weight:600;word-break:break-word;">2026-12-19</span></div><div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F3F4F6;font-size:12.5px;"><span style="color:#6B7280;min-width:74px;flex-shrink:0;">Topics</span><span style="color:#111827;font-weight:600;word-break:break-word;">agent-skills · ai-agents · deterministic-search · gemini-cli-extension · knolo · knowledge-bases</span></div></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">人工智能代理用来相互分享知识的开放框架。将知识打包到可移植、可验证的知识图像中，通过摘要固定它，通过 MCP 将其安装在本地，并证明使用了什么。本地优先、确定性、无需矢量数据库。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Knolo 是人工智能代理用来相互共享知识的开放框架：将其打包到便携式知识图像中，通过摘要固定它，在本地安装它，并证明使用了什么。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">一名代理将知识打包到一个文件中。另一个代理将该文件安装在其自己的计算机上。引脚是摘要。查询返回收据 ID 和状态根。收据文件保留在运行查询的计算机上。这是完整性检查。这并不意味着某个主张已得到证实。下一个代理根据其引脚检查已安装的图像。 Knolo 不调用模型，也不运行代理。简短的指南是两个代理分享知识。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">知识应该是一种可以检查、验证、迁移和运行的资产，而不是被困在应用程序中的不透明上下文。**</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">V6 · KAR · V5 知识图像 · V4 兼容 · 本地优先 · 确定性 · 可验证**</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这棵树是 Knolo 6.2.0。 V6 添加了 KAR：从 V5 知识图像和提交的证据图确定性检索最小证据集。 6.1.0 添加了可验证的成分。 6.2.0 添加了 Knolo Cortex：具有可验证痕迹的有限证据检索。楼主拥有任意型号。验证并不意味着答案是正确的。词汇检索、V5 图像和 V4 包保持不变。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">根“@knolo/core”条目不会加载 KAR。 `@knolo/core/experimental/kar` 仍然是此周期的兼容性条目。 “满意”是指满足了声明的证据要求。这并不意味着某个主张已得到证实。 “UNSATISFIED_EVIDENCE_REQUIREMENTS”表示未满足这些要求。这并不意味着该主张是错误的。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">已发布的“@knolo/core”是“6.2.6”。该树的核心包文件是“6.2.6”。 `6.2.1` 添加了可选的 `textQuery` 计划：保留的术语作为整个单词进行匹配。没有“textQuery”的 EQL“SEARCH”计划仍然需要每个术语作为子字符串，按对象 ID 顺序排列。 `@knolo/langchain`、`@knolo/llamaindex`、`@knolo/semantic-ollama` 和 `create-knolo-app` 保持 `6.2.1` 并依赖于 `@knolo/core` `^6.0.0`。该树的`@knolo/cli`包文件是`6.2.12`并且依赖于`@knolo/core``</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">此树中的“描述”字段命名上面的共享作业。 npm 仍然显示以前的描述，直到稍后发布。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">从 KAR 指南、组合指南、Cortex 指南、6.2.0 发行说明、“examples/kar-v6”、“examples/kar-coverage”、“examples/composition-v1”和“examples/cortex-v1”开始。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">下一代人工智能产品将在其知识层的质量和可信度上展开竞争。模型可能会很快改变；持久价值在围绕它们的证据、策略、检索行为、运行时状态和操作历史中积累。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">Knolo 为该层提供了中性基材：</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">可移植知识** — 将知识库打包为独立的知识映像，而不是专有的数据库导出。可验证状态** — 每个 V5 图像都具有确定性编码、域分隔的 SHA-256 根、有界部分和提交历史记录。可追踪的答案**——通过检索和代理执行来保留来源、块、声明、引文和证据身份。可重现的行为** — 使用确定性查询计划、收据、迁移记录和 ru</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#0F766E;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题 - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-86998bfe472f" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">The Verge AI</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 2‌0‌:‌1‌9 北京时间 · The Verge AI</div>
+    <div style="margin:12px 0;"><img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&amp;strip=all&amp;crop=0,0,100,100" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></div><div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenAI 声称 Birch 和 Swinnerton-Dyer 解决方案是在 Anthropic 声称破解黎曼假设几周后提出的。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀数学家一直未能解决的挑战。如果得到验证，它将为越来越多的突破性人工智能成就增添新的内容，这些成就迅速颠覆了该领域，让数学家们难以跟上。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">OpenAI 科学家丹·罗伯茨 (Dan Roberts) 在一篇措辞随意的 X 帖子中表示，该公司对其在线数学结果存储库进行了“千年更新”，声称已经找到了伯奇和斯温纳顿-戴尔猜想的解决方案。该猜想是七个千年奖问题之一，这些问题被广泛认为是该领域最艰巨的开放挑战之一。 Birch 和 Swinnerton-Dyer 猜想已经存在了大约 60 年，涉及描述椭圆曲线方程的解。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">与人工智能实验室的许多科学公告一样，OpenAI 声称的解决方案尚未得到独立验证。它包括一份 900 页的手稿，其中提到了一个未命名的内部 OpenAI 模型和用精益编程语言编写的计算证明，它允许在不遵循底层数学推理的情况下检查结果。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">该结果尚未被克莱数学研究所公开接受，该研究所负责管理千禧年奖，并为每解决一个问题提供 100 万美元的奖金。根据该研究所的规定，提出的解决方案必须发表并经受至少两年的审查才能考虑获奖，在此期间它必须“得到全球数学界的普遍接受”。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这一猜想可能是近几个月来第三个在未发布的前沿人工智能模型的帮助下落下的千年奖问题。九月份，OpenAI 声称已经解决了涉及流体流动的纳维-斯托克斯问题。十一月，人择数学家 Levent Alpöge 声称在克劳德的帮助下解决了黎曼猜想。黎曼假设于 1859 年首次提出，涉及素数的分布，被广泛认为是数学中最重要和最困难的未解决问题之一。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">与我交谈过的数学家以及那些公开发表意见的数学家一致认为，早期的结果似乎是成立的。然而，人工智能辅助解决方案是否有资格获得千年奖还有待观察。克莱研究所所长马丁·布里德森此前告诉 BBC 新闻，目前尚不清楚使用人工智能工具解决问题的数学家是否有资格获奖。他说，这些规则“是在人工智能时代之前制定的”。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">自该奖项设立以来的四分之一个世纪里，只有一个问题得到了正式解决：庞加莱猜想，一个涉及三维空间的拓扑问题。俄罗斯数学家格里戈里·佩雷尔曼 (Grigori Perelman) 在 2000 年代初解决了这个问题，但他却拒绝了 100 万美元的奖金。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这一相对低调的宣布，没有新闻稿或详细的文章，很大程度上让数学家们自己消化结果，与 OpenAI 之前宣布的千禧年奖以及今年早些时候公布的不那么令人震惊的数学结果的大张旗鼓（和争议）形成了鲜明的对比。它反映了人工智能实验室中似乎正在出现的一种规范。 Anthropic 在很大程度上将黎曼猜想的宣布留给了 Alpöge，他的随意语言和社交媒体帖子激怒了许多数学家。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">这一转变发生在数学家和其他科学家越来越多的批评之际，他们认为人工智能实验室产生的大量人工智能研究是草率的，审查和背景化结果的大部分负担都落在了科学界身上。这些结果如何产生、如何信任其他研究人员以及它们的成本如何缺乏透明度仍然是一个令人担忧的问题。其他学科也出现了类似的宣布科学进步的方法，本周 Anthropic 发布了一系列生物学“发现”。</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>

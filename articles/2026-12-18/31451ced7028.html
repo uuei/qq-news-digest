@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="date=no,telephone=no,address=no,email=no">
+<title>潜在空间推理逻辑的几何分解 - 每日热榜简报</title>
+</head>
+<body style="margin:0;padding:0;background:#F3F4F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;">
+<div style="max-width:680px;margin:0 auto;padding:12px 12px 36px 12px;">
+  <div style="margin-bottom:10px;">
+    <a href="../../index.html" style="font-size:13px;color:#4B5563;text-decoration:none;font-weight:600;">&larr; 返回本期简报总览</a>
+  </div>
+  <article style="background:#FFFFFF;border:1px solid #E5E7EB;border-top:4px solid #FF5500;border-radius:12px;padding:20px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <div style="margin-bottom:10px;">
+      <span style="display:inline-block;padding:2px 8px;background:#FEFCE8;color:#713F12;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:6px;">Hugging Face</span>
+      <span style="display:inline-block;padding:2px 7px;background:#EEF2FF;color:#3730A3;border-radius:4px;font-size:11.5px;font-weight:600;margin-right:6px;">外媒</span>
+      <span style="font-size:12px;color:#6B7280;">HF Daily Papers</span>
+    </div>
+    <h1 style="margin:0 0 8px 0;font-size:21px;line-height:1.4;font-weight:800;color:#111827;">潜在空间推理逻辑的几何分解</h1>
+    <div style="font-size:12px;color:#9CA3AF;margin-bottom:12px;">2​0​2​6年1​2月1​8日 周五 1​8:​4​3 北京时间 · 晚间版</div>
+    
+    
+    <div style="margin-top:8px;"><p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#1F2937;">潜在思想链 (CoT) 推理方法训练 LLM 进行连续潜在状态推理，将语言 CoT 代币减少到较小的固定预算。然而，许多潜在推理方法仅仅依赖于结果奖励目标，这些目标主要监督潜在链是否达到答案状态，而对推理空间本身几乎没有指导。在本文中，我们从全局推理几何的角度研究潜在推理。基于紧致奇异值分解，我们引入了潜在推理链的几何分解，将推理空间分为主方向和正交子空间。我们根据经验将两个几何对象与推理逻辑的不同方面联系起来：主方向与核心逻辑形式相关，而正交子空间与推理中的语义转换逻辑相关。此外，我们提出了一种基于几何分解的辅助目标，用于基于蒸馏的潜在推理。它将潜在推理链与语言CoT的主方向对齐，并在正交子空间中均匀扩展潜在推理链。我们从理论上和经验上表明，当中间状态收敛到推理空间中的“理想出口”时，结果奖励模型可能会导致病态推理，这会损害对困难问题的推理能力。相比之下，我们基于几何分解的目标减轻了潜在链收敛，扩展了正交子空间并为答案解码提供了更丰富的推理信息。 Llama 3 和 Qwen 3 模型的实验表明，在困难的数学推理设置上，Pass@1 相对于结果奖励方法平均提高了 12.7%--35.5%，验证了其有效性和几何可解释性。代码：https://github.com/Newiz430/Geometric-Decomposition</p></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #E5E7EB;">
+      <a href="https://huggingface.co/papers/2612.28819" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;background:#111827;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">查看原始新闻链接 &rarr;</a>
+      <div style="margin-top:8px;font-size:11.5px;color:#6B7280;word-break:break-all;">原文地址：<a href="https://huggingface.co/papers/2612.28819" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:none;">https://huggingface.co/papers/2612.28819</a></div>
+    </div>
+  </article>
+  <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9CA3AF;">每日热榜简报 · 中文速读页（由公开源自动翻译生成，版权归原作者所有）</div>
+</div>
+</body>
+</html>

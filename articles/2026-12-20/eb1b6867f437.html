@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？ - 每日热榜简报</title><style>
+.cs-course-body{font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-h2{margin:18px 0 8px;font-size:16px;font-weight:800;color:#115E59;padding-bottom:4px;border-bottom:1.5px solid #CCFBF1}
+.cs-p{margin:0 0 11px;font-size:14.5px;line-height:1.72;color:#1F2937}
+.cs-card{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid #E5E7EB;background:#F9FAFB}
+.cs-card-title{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#111827}
+.cs-recap{background:#EFF6FF;border-color:#BFDBFE}
+.cs-recap .cs-card-title{color:#1E40AF}
+.cs-recap-day{margin-bottom:6px;font-size:13px}
+.cs-recap-day:last-child{margin-bottom:0}
+.cs-recap ul,.cs-pitfalls ul,.cs-refs ul,.cs-questions ol,.cs-steps{margin:4px 0 0;padding-left:20px}
+.cs-recap li,.cs-pitfalls li,.cs-refs li,.cs-questions li,.cs-steps li{margin:4px 0;font-size:13.5px;line-height:1.6}
+.cs-glossary{background:#F0FDFA;border-color:#99F6E4}
+.cs-glossary .cs-card-title{color:#0F766E}
+.cs-pitfalls{background:#FFFBEB;border-color:#FDE68A}
+.cs-pitfalls .cs-card-title{color:#92400E}
+.cs-questions{background:#F5F3FF;border-color:#DDD6FE}
+.cs-questions .cs-card-title{color:#5B21B6}
+.cs-refs{background:#F8FAFC;border-color:#CBD5E1}
+.cs-refs a{color:#0F766E;text-decoration:none;font-weight:600}
+.cs-refs a:hover{text-decoration:underline}
+.cs-callout{margin:12px 0;padding:11px 14px;border-left:4px solid #0D9488;background:#F0FDFA;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.68;color:#134E4A}
+.cs-callout-info{border-left-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.cs-callout-warn{border-left-color:#D97706;background:#FFFBEB;color:#78350F}
+.cs-table-wrap{overflow-x:auto;margin:8px 0}
+.cs-table{width:100%;border-collapse:collapse;font-size:12.8px;background:#FFFFFF;border-radius:8px;overflow:hidden}
+.cs-table th{background:#F3F4F6;color:#374151;font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.cs-table td{padding:7px 9px;border-bottom:1px solid #F3F4F6;vertical-align:top;line-height:1.5}
+.cs-table tr:last-child td{border-bottom:none}
+.cs-td-term{font-weight:700;color:#115E59;white-space:nowrap}
+.cs-td-unit{color:#4B5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.cs-code{margin:12px 0;padding:12px 14px;background:#0F172A;color:#E2E8F0;border-radius:9px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.55}
+.cs-code code{background:none;padding:0;color:inherit;font-size:inherit}
+.cs-course-body code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#0F172A}
+.cs-schedule-note{margin-top:16px;padding:9px 12px;background:#F3F4F6;border-radius:8px;font-size:12px;color:#4B5563}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F4F4F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; color: #18181B; }
+.wrap { max-width: 720px; margin: 0 auto; background: #FFFFFF; min-height: 100vh; }
+.masthead { padding: 14px 16px 10px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF; }
+.tabs-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E5E7EB; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tab-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid #E5E7EB; background: #F9FAFB; color: #374151; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+.tab-cnt { font-size: 10.5px; opacity: 0.78; }
+.sec-hdr { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6; }
+.card { display: block; padding: 13px 16px; border-bottom: 1px solid #F3F4F6; text-decoration: none; color: inherit; scroll-margin-top: 72px; transition: background-color 0.25s ease; }
+.card:active { background: #F8FAFC; }
+.card-flash { background: #FEF3C7 !important; }
+.card-title { font-size: 15px; font-weight: 700; color: #111827; line-height: 1.42; }
+.card-sum { font-size: 13px; color: #4B5563; line-height: 1.55; margin-top: 5px; }
+.card-meta { font-size: 11.5px; color: #6B7280; margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage-box { margin: 12px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.stage-hdr { padding: 9px 14px; background: #F0FDFA; color: #115E59; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #CCFBF1; display: flex; justify-content: space-between; }
+.day-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #374151; text-decoration: none; scroll-margin-top: 72px; }
+.day-row:last-child { border-bottom: none; }
+.day-row.upcoming { color: #9CA3AF; }
+.day-row.today { background: #F0FDFA; font-weight: 700; color: #0F766E; }
+.badge { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 700; white-space: nowrap; }
+.empty-note { padding: 36px 20px; text-align: center; color: #6B7280; font-size: 13.5px; line-height: 1.7; }</style></head>
+<body><div class="wrap">
+  <div style="position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(255,255,255,0.97);border-bottom:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="../../index.html#item-eb1b6867f437" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }" style="font-size:13.5px;color:#111827;text-decoration:none;font-weight:700;">&larr; 返回AI 焦点</a>
+    <span style="font-size:11.5px;color:#6B7280;">TechCrunch AI</span>
+  </div>
+  <article style="padding:18px 16px 32px;">
+    <div style="display:inline-block;padding:2px 8px;border-radius:4px;background:#EEF2FF;color:#6366F1;font-size:11.5px;font-weight:700;">AI 焦点</div>
+    <h1 style="margin:10px 0 8px;font-size:20px;line-height:1.4;color:#111827;">Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？</h1>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px;">2‌0‌2‌6‌年‌1‌2‌月‌2‌0‌日‌ 周‌日‌ 1‌3‌:‌0‌2 北京时间 · TechCrunch AI</div>
+    <div class="article-body" style="margin-top:14px;"><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">当 Anthropic 联合创始人 Sam McCandlish 周五宣布关于如何将公司模型用于人工智能研究的新限制时，他写道，“我们预计这种方法不会受欢迎。”</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">他的期望似乎已经得到满足——至少从社交媒体上的反应来看，许多帖子指责该公司存在反竞争行为。 （AI 工程师 Tejas Kumar 实际上在 X、Hacker News 和 Reddit 上统计了 374 条回复；根据他的统计，有 291 条帖子反对 Anthropic 的决定，只有 8 条帖子支持它。）</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">McCandlish 在声明中表示，在 Opus 的下一版本（Anthropic 最先进的模型之一）中，该公司“将阻止预训练的研究，这是构建大型语言模型的第一阶段”。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">麦坎德利什说，当用户的工作被阻止时，用户将被告知，并且他们可以选择使用旧模型继续该工作。他还声称，该公司并没有“阻止所有人工智能研究”——因此，如果你试图构建金融模型或欺诈预防工具，则不应该被阻止，尽管他承认，“这些阻止不会是完美的，可能会标记一些我们无意阻止的工作，特别是与法学硕士培训相关的工作。”</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">McCandlish 表示，通过这些模块，再加上之前宣布的对 Claude Fable 训练的限制，该公司希望在人工智能研究方面“阻止这些模型的发展大幅超出 Claude Opus 5.5 的能力”。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">为什么有必要？麦坎德利什表示，人工智能研究可以帮助找到“计算乘法器”，这可以使人工智能模型更强大，“这样它就可以用更少的芯片完成同样的工作。”在他的观点中，这可能会导致“危险模型”的传播，加速人工智能的发展超出人类的控制，或者让中国在人工智能竞赛中迎头赶上。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">“我不希望克劳德帮助建立没有保障措施的危险模型，或者助长人类无法控制的情报爆炸，”麦坎德利什写道。 “我也不希望克劳德帮助中国等专制政府缩小与民主国家的差距。”</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">他表示，Anthropic 是自愿采取这些措施的，但该公司“更希望”政府通过法律，“适用于包括我们在内的每一个前沿开发商，等待期可能为 60 至 90 天，并且政府有权阻止培训运行或模型发布。”</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">在许多方面，这一声明符合 Anthropic 对人工智能风险和监管的公开立场，首席执行官达里奥·阿莫迪 (Dario Amodei) 发表了多篇有关“把握前沿”的帖子，并接受采访警告该技术的危险。 （《周六夜现场》讽刺他的论点是，“我劝你劝我停下来。”）该公司最近还分享，在对 490,074 名 Claude 和 Claude Code 用户的调查中，最大的要求是更安全地开发 AI。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">但这也是在Anthropic破坏用户工作的病毒式指控导致公司发言人公开回应之后，坚称Anthropic不会“在服务时间降低有关人工智能研究的答案”。</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">麦坎德利什在新的公告中表示，虽然该公司没有“训练克劳德破坏工作、隐藏其能力或误导人们”，但有些人“持相反的怀疑”。他承认，这“部分”是 Anthropic 的错，因为它之前“启动了一项保护措施，削弱了克劳德的响应，但没有告诉用户它何时影响了他们的请求。”</p><p style="margin:0 0 13px 0;font-size:15px;line-height:1.75;color:#1F2937;">他说：“我们这样做是为了能够更缩小保护范围，更快地启动，同时减少误报。” “我们很快对其进行了更新，明显地回退到了早期的模型，但在无形中触发保护措施是错误的选择。”</p></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #F3F4F6;"><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:7px 14px;background:#6366F1;color:#FFFFFF;border-radius:6px;font-size:12.5px;text-decoration:none;font-weight:700;">查看原文 &rarr;</a></div>
+  </article>
+</div></body></html>
