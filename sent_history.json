@@ -1,55 +1,319 @@
 {
   "version": 2,
   "retention_days": 7,
-  "updated_at": "2026-12-20T13:04:23+08:00",
+  "updated_at": "2026-12-20T20:20:28+08:00",
   "entries": {
-    "692183238b94b4c0a5ba201b": {
-      "ts": "2026-12-20T13:02:10+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Alpöge 称克劳德中断了黎曼证明清理工作"
-    },
     "77cf20d6ce22dc64e8bbadf1": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": false,
       "title": "OpenAI 发布 GPT-6.3 Astra"
     },
     "92ea0cdb557bf9346b6df811": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "体现流体智能的基准测试"
     },
     "c9ba0d084a8c3ac41eedda6d": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "FEAL：代理实验室的第一次考试"
     },
     "27fba84d023ffe16c66ca7c3": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "环绕声：通过持续 3D 调节从稀疏视图生成摄像机可控的 360° 视频"
     },
     "d971afb1f52da0782210d3f5": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "BSM Atlas：超越标准模型的力和物质"
     },
     "1fd94e066ee57f2c8b124e8c": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "能力前沿的培训：通过策略引导的任务合成自我改进搜索代理"
     },
     "60f994e781808e053e5f58fd": {
-      "ts": "2026-12-20T13:02:10+08:00",
+      "ts": "2026-12-20T20:19:09+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "打持久战：对抗性自我博弈以确保多回合安全"
+    },
+    "course-day-04": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "第 4/60 天 · Transformer 推理数学底座（GEMM/GEMV/QKV/RoPE/SwiGLU/MoE）"
+    },
+    "b5da7f48559cc58a80315250": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "google/GNM：参数化人体模型和感知堆栈的开放生态系统，从 GNM Head 开始。"
+    },
+    "d390ada539f900070b1fcaa5": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "ickn33/agentic-awesome-skills：超过 3,823 个可重复使用的 AI 代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。 AAS Core 添加了本地目录发现、代理拥"
+    },
+    "1b9f5bb779b4a6109e1f8db6": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "HiveForensics-AI/knolo-core：人工智能代理用于相互共享知识的开放框架。将知识打包到可移植、可验证的知识图像中，通过摘要固定它，通过 MCP 将其安装在本地，并证明使用了什么。本地优先、确定性、无需矢量数据库。"
+    },
+    "0b7f6d6dab3f04443f90db5b": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Claudnt：拒绝所有请求的聊天机器人"
+    },
+    "757db763452749c307831c91": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "mattpocock/技能：真正工程师的技能。直接来自我的 .agents 目录。"
+    },
+    "17285d0ea0c4b19fbbad664c": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。"
+    },
+    "2be46195bb5fad73c2866adf": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Leonxlnx/cinetic：由您的编码代理指导，通过代码进行电影发射影片和动作设计。"
+    },
+    "666be50c89ee02f720ca45ab": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "fastrepl/anarlog：用于私人会议的开源、本地优先的 AI 记事本。无机器人、本地 SQLite、BYOK 和原生 Rust/GPUI 替代格兰诺拉麦片。"
+    },
+    "29865dbfb12373d19ef73b7a": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "NVIDIA/Physicsnemo：PhysicsNeMo 是一个开源框架，用于研究、实施、训练和部署最先进的物理 AI 模型"
+    },
+    "86998bfe472fbdae95dc11eb": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题"
+    },
+    "89bb27362a022bea36032f4c": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "我让谷歌新的免费 G​​emini 代理帮我打电话——而且它确实有效"
+    },
+    "15cc1956e22d131e2c528864": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "序列雷达 - 第 996 期：人工智能停止等待我们的一周"
+    },
+    "dbeab74dcbdc96190cd94088": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "AI 编码代理重塑渗透测试：从 CLAUDEmd 规则到多代理侦察 + 视频"
+    },
+    "55e7b959a7612c3b6a533009": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Kello 筹集了由 Peak XV Partners 领投的 371 万美元种子资金"
+    },
+    "49125c2e24f6c6990c485e49": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "Show HN：一个可以深入兔子洞的网络浏览器"
+    },
+    "da6fbd19bba201b7a3500069": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "人工智能时代档案还能保持开放吗？"
+    },
+    "785854089b7c6b9b2c668bc8": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "TypeScript 的新 Content Mapper API 意义重大"
+    },
+    "5b31bb80305036e75833935a": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "我在 iPhone 上随意使用 OpenAI 的 Skydive，但我几乎跟不上"
+    },
+    "cdbca3e93e58ace4f49f4e5c": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "苹果最终可以将 Siri 变成一个设备上的人工智能代理，可以私下处理家务"
+    },
+    "f069bfb2cfa6df0abad3fd33": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "OpenAI 声称证明了 Birch 和 Swinnerton-Dyer Rank 猜想"
+    },
+    "39ec80fbdcfee3d4cb5c45f7": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "DeepSeek 正在构建限制访问的网络安全模型。真正的故事是谁来使用它。"
+    },
+    "b81c7ecbf4ab00b35a290ea9": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Inkling AI：思考机器的开放模型解释"
+    },
+    "792ae45931ff735c0698b6a7": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "“一些合法研究将被阻止”：Anthropic 增加了不受欢迎的新“安全保障”"
+    },
+    "ff312aa7931da14bf204c297": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "只需 60 美元，即可在一个地方终身使用 ChatGPT、Claude 和 Gemini - 仅限今天"
+    },
+    "4c87b11d67a97ca7f7063958": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Anthropic PBC (ANT) 推出 1 亿美元生物学资助和更广泛的企业人工智能推动"
+    },
+    "c8c39147cb8bf4c982188078": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "DeepSeek API 2026 年定价：非高峰期 0.15 美元/100 万美元，免费聊天"
+    },
+    "84f71a7d9ce709d6ada9a4a3": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Google Research 推出用于 Agentic LLM 微调的 Model Specializer"
+    },
+    "d8cc9ca9ca8913ec4b362e4e": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "AI 编码技巧 046 - 翻译 AI 的外星语言"
+    },
+    "ea2489b7563eba1406de747a": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "一名 AI 特工在贷方呆了 54 小时，以获取被盗的机器凭证"
+    },
+    "d9198dcdc5e721c2eab617a6": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "检测 ai 代理中重复的工具调用"
+    },
+    "f065ec8e0870c9cfc4b3e474": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "元模型/Muse-Glimmer-1.5-30B（图文转文字）"
+    },
+    "98f18c087082f52085b11a5a": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": true,
+      "title": "是什么导致 2026 年出现异常炎热和暴风雨？厄尔尼诺现象只是答案的一部分。"
+    },
+    "7e98e289686284429b5ce4ba": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "专栏 |今年我们了解到的关于大脑的 4 件令人惊讶且充满希望的事情"
+    },
+    "24de404f369d6b864f3fcf21": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Cloudflare 会阻止试图避免被指纹识别的用户"
+    },
+    "c26f944610112a54fd74fde0": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "美国在牛奶、牛肉中发现永久化学物质、污水污泥；淡化风险"
+    },
+    "81d8a7f1885f85389d721bb1": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "我们询问专业油漆工如何使用滚筒获得更整齐的边缘 - 以下是他们如何使用油漆工胶带"
+    },
+    "f460cdd57ace9e0939f19446": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "由于许多预订被取消，索尼准备在 2027 年“增强购物体验”"
+    },
+    "3950875813fb41ee335766b7": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "5 个有趣的礼物创意，送给喜欢小玩意的人"
+    },
+    "5608b96038c62c15678bb14f": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Xbox 下周将推出七款新游戏，其中包括《Warhounds》"
+    },
+    "2c52c143698237d1797902bd": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "美国存在便便问题，国会让情况变得更糟"
+    },
+    "75e5a66c059836d5c3d729c6": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "10 款最佳咖啡订阅 (2026)，经 Caffeine Hounds 测试"
+    },
+    "50342b964381fc911135d360": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "谷歌确认广泛搜索结果需要登录"
+    },
+    "ace5c11413916c1bb8419074": {
+      "ts": "2026-12-20T20:19:09+08:00",
+      "is_paywalled": true,
+      "has_full_text": false,
+      "title": "这款无屏幕数码相机让打印照片变​​得轻松"
+    },
+    "692183238b94b4c0a5ba201b": {
+      "ts": "2026-12-20T13:02:10+08:00",
+      "is_paywalled": false,
+      "has_full_text": false,
+      "title": "Alpöge 称克劳德中断了黎曼证明清理工作"
     },
     "44c7f44b4176a45f01861437": {
       "ts": "2026-12-20T13:02:10+08:00",
@@ -183,30 +447,6 @@
       "has_full_text": false,
       "title": "人为因素阻碍了克劳德的研究技能，让研究人员感到沮丧"
     },
-    "course-day-04": {
-      "ts": "2026-12-20T13:02:10+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "第 4/60 天 · Transformer 推理数学底座（GEMM/GEMV/QKV/RoPE/SwiGLU/MoE）"
-    },
-    "b5da7f48559cc58a80315250": {
-      "ts": "2026-12-20T13:02:10+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "google/GNM：参数化人体模型和感知堆栈的开放生态系统，从 GNM Head 开始。"
-    },
-    "d390ada539f900070b1fcaa5": {
-      "ts": "2026-12-20T13:02:10+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "ickn33/agentic-awesome-skills：超过 3,823 个可重复使用的 AI 代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI。 AAS Core 添加了本地目录发现、代理拥"
-    },
-    "1b9f5bb779b4a6109e1f8db6": {
-      "ts": "2026-12-20T13:02:10+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "HiveForensics-AI/knolo-core：人工智能代理用于相互共享知识的开放框架。将知识打包到可移植、可验证的知识图像中，通过摘要固定它，通过 MCP 将其安装在本地，并证明使用了什么。本地优先、确定性、无需矢量数据库。"
-    },
     "b5adfbd00b6e20d8b490db58": {
       "ts": "2026-12-20T13:02:10+08:00",
       "is_paywalled": false,
@@ -278,12 +518,6 @@
       "is_paywalled": false,
       "has_full_text": true,
       "title": "AMD 的 Venice SoC：畅游数据运河"
-    },
-    "0b7f6d6dab3f04443f90db5b": {
-      "ts": "2026-12-20T13:02:10+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "Claudnt：拒绝所有请求的聊天机器人"
     },
     "c11d33ffb2707c2815781cb3": {
       "ts": "2026-12-20T13:02:10+08:00",
@@ -951,29 +1185,11 @@
       "has_full_text": true,
       "title": "openai/插件：OpenAI 插件"
     },
-    "757db763452749c307831c91": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "mattpocock/技能：真正工程师的技能。直接来自我的 .agents 目录。"
-    },
     "744fa238915852fdfb864236": {
       "ts": "2026-12-19T11:58:17+08:00",
       "is_paywalled": false,
       "has_full_text": true,
       "title": "google-gemini/gemini-skills：Gemini API、SDK 和模型/代理交互的技能"
-    },
-    "17285d0ea0c4b19fbbad664c": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "commaai/openpilot：openpilot 是一个机器人操作系统。目前，它升级了 300 多辆支持的汽车的驾驶员辅助系统。"
-    },
-    "2be46195bb5fad73c2866adf": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "Leonxlnx/cinetic：由您的编码代理指导，通过代码进行电影发射影片和动作设计。"
     },
     "d4e2d3e40fb308bca332ed51": {
       "ts": "2026-12-19T11:58:17+08:00",
@@ -1011,23 +1227,11 @@
       "has_full_text": true,
       "title": "harness-hub/harness-leaderboard（docker）"
     },
-    "666be50c89ee02f720ca45ab": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": true,
-      "title": "fastrepl/anarlog：用于私人会议的开源、本地优先的 AI 记事本。无机器人、本地 SQLite、BYOK 和原生 Rust/GPUI 替代格兰诺拉麦片。"
-    },
     "6baa9d01c4e48d8cdd1c9254": {
       "ts": "2026-12-19T11:58:17+08:00",
       "is_paywalled": false,
       "has_full_text": false,
       "title": "vllm-project/vllm-ascend：华为 Ascend 上的 vLLM 社区维护的硬件插件"
-    },
-    "29865dbfb12373d19ef73b7a": {
-      "ts": "2026-12-19T11:58:17+08:00",
-      "is_paywalled": false,
-      "has_full_text": false,
-      "title": "NVIDIA/Physicsnemo：PhysicsNeMo 是一个开源框架，用于研究、实施、训练和部署最先进的物理 AI 模型"
     },
     "db657bc9ba448345e49544e3": {
       "ts": "2026-12-19T11:58:17+08:00",
