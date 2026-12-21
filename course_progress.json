@@ -1,15 +1,16 @@
 {
-  "next_day": 3,
+  "next_day": 4,
   "cycle": 1,
-  "last_day_sent": 2,
-  "last_topic": "内存层次与传输瓶颈（VRAM/HBM/SRAM/PCIe 与 Roofline）",
-  "last_run_at": "2026-12-20 22:00:00 CST",
-  "last_advance_date": "2026-12-20",
-  "last_advance_ts": "2026-12-20 22:00:00 CST",
+  "last_day_sent": 3,
+  "last_topic": "GPU 执行模型与并行术语（Thread/Warp/Block/Grid/SM/SIMT）",
+  "last_run_at": "2026-12-22 05:59:00 CST",
+  "last_advance_date": "2026-12-22",
+  "last_advance_ts": "2026-12-22 05:59:00 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
     "C1-D1",
-    "C1-D2"
+    "C1-D2",
+    "C1-D3"
   ]
 }
