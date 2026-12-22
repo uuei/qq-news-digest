@@ -1,16 +1,17 @@
 {
-  "next_day": 4,
+  "next_day": 5,
   "cycle": 1,
-  "last_day_sent": 3,
-  "last_topic": "GPU 执行模型与并行术语（Thread/Warp/Block/Grid/SM/SIMT）",
-  "last_run_at": "2026-12-22 05:59:00 CST",
-  "last_advance_date": "2026-12-22",
-  "last_advance_ts": "2026-12-22 05:59:00 CST",
+  "last_day_sent": 4,
+  "last_topic": "Transformer 推理数学底座（GEMM/GEMV/QKV/RoPE/SwiGLU/MoE）",
+  "last_run_at": "2026-12-23 04:17:42 CST",
+  "last_advance_date": "2026-12-23",
+  "last_advance_ts": "2026-12-23 04:17:42 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
     "C1-D1",
     "C1-D2",
-    "C1-D3"
+    "C1-D3",
+    "C1-D4"
   ]
 }
