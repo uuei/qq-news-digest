@@ -1,17 +1,18 @@
 {
-  "next_day": 5,
+  "next_day": 6,
   "cycle": 1,
-  "last_day_sent": 4,
-  "last_topic": "Transformer 推理数学底座（GEMM/GEMV/QKV/RoPE/SwiGLU/MoE）",
-  "last_run_at": "2026-12-23 04:17:42 CST",
-  "last_advance_date": "2026-12-23",
-  "last_advance_ts": "2026-12-23 04:17:42 CST",
+  "last_day_sent": 5,
+  "last_topic": "显存、批处理与服务核心指标（KV Cache/GQA/MLA/TTFT/TPOT）",
+  "last_run_at": "2026-12-24 03:51:59 CST",
+  "last_advance_date": "2026-12-24",
+  "last_advance_ts": "2026-12-24 03:51:59 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
     "C1-D1",
     "C1-D2",
     "C1-D3",
-    "C1-D4"
+    "C1-D4",
+    "C1-D5"
   ]
 }
