@@ -1,11 +1,11 @@
 {
-  "next_day": 6,
+  "next_day": 7,
   "cycle": 1,
-  "last_day_sent": 5,
-  "last_topic": "显存、批处理与服务核心指标（KV Cache/GQA/MLA/TTFT/TPOT）",
-  "last_run_at": "2026-12-24 03:51:59 CST",
-  "last_advance_date": "2026-12-24",
-  "last_advance_ts": "2026-12-24 03:51:59 CST",
+  "last_day_sent": 6,
+  "last_topic": "量化、编译与算子栈术语（PTQ/QAT/AWQ/GPTQ/Fusion/PTX/Triton）",
+  "last_run_at": "2026-12-25 03:52:37 CST",
+  "last_advance_date": "2026-12-25",
+  "last_advance_ts": "2026-12-25 03:52:37 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -13,6 +13,7 @@
     "C1-D2",
     "C1-D3",
     "C1-D4",
-    "C1-D5"
+    "C1-D5",
+    "C1-D6"
   ]
 }
