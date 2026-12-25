@@ -1,11 +1,11 @@
 {
-  "next_day": 7,
+  "next_day": 8,
   "cycle": 1,
-  "last_day_sent": 6,
-  "last_topic": "量化、编译与算子栈术语（PTQ/QAT/AWQ/GPTQ/Fusion/PTX/Triton）",
-  "last_run_at": "2026-12-25 03:52:37 CST",
-  "last_advance_date": "2026-12-25",
-  "last_advance_ts": "2026-12-25 03:52:37 CST",
+  "last_day_sent": 7,
+  "last_topic": "分布式并行术语（DP/TP/PP/EP/CP/ZeRO 与集合通信）",
+  "last_run_at": "2026-12-26 03:40:13 CST",
+  "last_advance_date": "2026-12-26",
+  "last_advance_ts": "2026-12-26 03:40:13 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -14,6 +14,7 @@
     "C1-D3",
     "C1-D4",
     "C1-D5",
-    "C1-D6"
+    "C1-D6",
+    "C1-D7"
   ]
 }
