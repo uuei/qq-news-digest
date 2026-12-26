@@ -1,11 +1,11 @@
 {
-  "next_day": 8,
+  "next_day": 9,
   "cycle": 1,
-  "last_day_sent": 7,
-  "last_topic": "分布式并行术语（DP/TP/PP/EP/CP/ZeRO 与集合通信）",
-  "last_run_at": "2026-12-26 03:40:13 CST",
-  "last_advance_date": "2026-12-26",
-  "last_advance_ts": "2026-12-26 03:40:13 CST",
+  "last_day_sent": 8,
+  "last_topic": "后训练与对齐术语（SFT/LoRA/DPO/GRPO/RLVR/蒸馏）",
+  "last_run_at": "2026-12-27 02:43:22 CST",
+  "last_advance_date": "2026-12-27",
+  "last_advance_ts": "2026-12-27 02:43:22 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -15,6 +15,7 @@
     "C1-D4",
     "C1-D5",
     "C1-D6",
-    "C1-D7"
+    "C1-D7",
+    "C1-D8"
   ]
 }
