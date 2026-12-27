@@ -1,11 +1,11 @@
 {
-  "next_day": 9,
+  "next_day": 10,
   "cycle": 1,
-  "last_day_sent": 8,
-  "last_topic": "后训练与对齐术语（SFT/LoRA/DPO/GRPO/RLVR/蒸馏）",
-  "last_run_at": "2026-12-27 02:43:22 CST",
-  "last_advance_date": "2026-12-27",
-  "last_advance_ts": "2026-12-27 02:43:22 CST",
+  "last_day_sent": 9,
+  "last_topic": "PD 分离、控制面与 Rust 基础设施术语",
+  "last_run_at": "2026-12-28 02:46:37 CST",
+  "last_advance_date": "2026-12-28",
+  "last_advance_ts": "2026-12-28 02:46:37 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -16,6 +16,7 @@
     "C1-D5",
     "C1-D6",
     "C1-D7",
-    "C1-D8"
+    "C1-D8",
+    "C1-D9"
   ]
 }
