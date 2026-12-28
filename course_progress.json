@@ -1,11 +1,11 @@
 {
-  "next_day": 10,
+  "next_day": 11,
   "cycle": 1,
-  "last_day_sent": 9,
-  "last_topic": "PD 分离、控制面与 Rust 基础设施术语",
-  "last_run_at": "2026-12-28 02:46:37 CST",
-  "last_advance_date": "2026-12-28",
-  "last_advance_ts": "2026-12-28 02:46:37 CST",
+  "last_day_sent": 10,
+  "last_topic": "阶段 0 结业自检：用一张图串起从文字到 GPU 的全链路",
+  "last_run_at": "2026-12-29 07:42:32 CST",
+  "last_advance_date": "2026-12-29",
+  "last_advance_ts": "2026-12-29 07:42:32 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -17,6 +17,7 @@
     "C1-D6",
     "C1-D7",
     "C1-D8",
-    "C1-D9"
+    "C1-D9",
+    "C1-D10"
   ]
 }
