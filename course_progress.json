@@ -1,11 +1,11 @@
 {
-  "next_day": 11,
+  "next_day": 12,
   "cycle": 1,
-  "last_day_sent": 10,
-  "last_topic": "阶段 0 结业自检：用一张图串起从文字到 GPU 的全链路",
-  "last_run_at": "2026-12-29 07:42:32 CST",
-  "last_advance_date": "2026-12-29",
-  "last_advance_ts": "2026-12-29 07:42:32 CST",
+  "last_day_sent": 11,
+  "last_topic": "H100 vs RTX 4090 真实硬件账本与理论极限心算",
+  "last_run_at": "2026-12-30 05:07:33 CST",
+  "last_advance_date": "2026-12-30",
+  "last_advance_ts": "2026-12-30 05:07:33 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -18,6 +18,7 @@
     "C1-D7",
     "C1-D8",
     "C1-D9",
-    "C1-D10"
+    "C1-D10",
+    "C1-D11"
   ]
 }
