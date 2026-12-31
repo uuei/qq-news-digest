@@ -1,11 +1,11 @@
 {
-  "next_day": 13,
+  "next_day": 14,
   "cycle": 1,
-  "last_day_sent": 12,
-  "last_topic": "Transformer 参数量与权重显存精确账本（7B/32B/70B）",
-  "last_run_at": "2026-12-31 04:37:48 CST",
-  "last_advance_date": "2026-12-31",
-  "last_advance_ts": "2026-12-31 04:37:48 CST",
+  "last_day_sent": 13,
+  "last_topic": "KV Cache 与激活显存预算表（并发 × 上下文矩阵）",
+  "last_run_at": "2027-01-01 04:50:19 CST",
+  "last_advance_date": "2027-01-01",
+  "last_advance_ts": "2027-01-01 04:50:19 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -20,6 +20,7 @@
     "C1-D9",
     "C1-D10",
     "C1-D11",
-    "C1-D12"
+    "C1-D12",
+    "C1-D13"
   ]
 }
