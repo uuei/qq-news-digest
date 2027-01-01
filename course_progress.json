@@ -1,11 +1,11 @@
 {
-  "next_day": 14,
+  "next_day": 15,
   "cycle": 1,
-  "last_day_sent": 13,
-  "last_topic": "KV Cache 与激活显存预算表（并发 × 上下文矩阵）",
-  "last_run_at": "2027-01-01 04:50:19 CST",
-  "last_advance_date": "2027-01-01",
-  "last_advance_ts": "2027-01-01 04:50:19 CST",
+  "last_day_sent": 14,
+  "last_topic": "算术强度 (AI) 实算：GEMM、GEMV 与 Attention 对比",
+  "last_run_at": "2027-01-02 05:13:29 CST",
+  "last_advance_date": "2027-01-02",
+  "last_advance_ts": "2027-01-02 05:13:29 CST",
   "paused": false,
   "advance_on_next_run": true,
   "completed_days": [
@@ -21,6 +21,7 @@
     "C1-D10",
     "C1-D11",
     "C1-D12",
-    "C1-D13"
+    "C1-D13",
+    "C1-D14"
   ]
 }
